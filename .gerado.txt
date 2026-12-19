@@ -4,6 +4,8 @@ catalogo-digital/index.html
 conteudos/a-arte-da-guerra/index.html
 conteudos/a-vaca-roxa/index.html
 conteudos/app-quero-cafe/index.html
+conteudos/arquivos-figma/index.html
+conteudos/artigos/index.html
 conteudos/como-fazer-amigos-e-influenciar-pessoas/index.html
 conteudos/design-para-quem-nao-e-designer/index.html
 conteudos/design-system/index.html
@@ -18,6 +20,7 @@ conteudos/hooked/index.html
 conteudos/index.html
 conteudos/leis-da-psicologia-aplicadas-a-ux/index.html
 conteudos/libraslingo/index.html
+conteudos/livros/index.html
 conteudos/login-sem-senha/index.html
 conteudos/matriz-csd/index.html
 conteudos/mostre-seu-trabalho/index.html

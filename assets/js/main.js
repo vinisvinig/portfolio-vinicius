@@ -303,47 +303,25 @@
     });
   }
 
-  /* ---------- Conteúdos: abas e categorias ---------- */
-  var tabs = document.querySelectorAll(".tab");
-  if (tabs.length) {
-    var params = new URLSearchParams(location.search);
-    var state = { aba: params.get("aba") || "", cat: params.get("categoria") || "" };
-    if (["", "livros", "figma"].indexOf(state.aba) < 0) state.aba = "";
+  /* ---------- Conteúdos: filtro por categoria ---------- */
+  var panel = document.querySelector(".panel");
+  var pillsBox = document.querySelector(".panel-pills");
+  if (panel && pillsBox) {
+    var cat = new URLSearchParams(location.search).get("categoria") || "";
     var apply = function (push) {
-      tabs.forEach(function (t) {
-        var on = t.getAttribute("data-aba") === state.aba;
-        t.classList.toggle("on", on); t.setAttribute("aria-selected", on);
-      });
-      document.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.getAttribute("data-aba") !== state.aba; });
-      document.querySelectorAll(".panel-pills").forEach(function (p) { p.hidden = p.getAttribute("data-for") !== state.aba; });
-      var pillsBox = document.querySelector('.panel-pills[data-for="' + state.aba + '"]');
-      var panel = document.querySelector('.panel[data-aba="' + state.aba + '"]');
-      if (pillsBox) {
-        var valid = false;
-        pillsBox.querySelectorAll(".pill").forEach(function (p) { if (p.getAttribute("data-cat") === state.cat) valid = true; });
-        if (!valid) state.cat = "";
-        pillsBox.querySelectorAll(".pill").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-cat") === state.cat); });
-      } else state.cat = "";
+      var valid = false;
+      pillsBox.querySelectorAll(".pill").forEach(function (p) { if (p.getAttribute("data-cat") === cat) valid = true; });
+      if (!valid) cat = "";
+      pillsBox.querySelectorAll(".pill").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-cat") === cat); });
       panel.querySelectorAll(".post").forEach(function (card) {
         var cs = (card.getAttribute("data-cats") || "").split("|");
-        card.hidden = !!state.cat && cs.indexOf(state.cat) < 0;
+        card.hidden = !!cat && cs.indexOf(cat) < 0;
       });
-      var sub = document.querySelector(".page-head .sub");
-      if (sub) sub.textContent = sub.getAttribute("data-sub-" + state.aba);
-      document.title = { "": "Artigos", figma: "Arquivos Figma", livros: "Livros que recomendo" }[state.aba] + " | Conteúdos";
       reveal(panel);
-      if (push) {
-        var q = new URLSearchParams();
-        if (state.aba) q.set("aba", state.aba);
-        if (state.cat) q.set("categoria", state.cat);
-        history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
-      }
+      if (push) history.replaceState(null, "", location.pathname + (cat ? "?categoria=" + encodeURIComponent(cat) : ""));
     };
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function () { state.aba = t.getAttribute("data-aba"); state.cat = ""; apply(true); });
-    });
-    document.querySelectorAll(".pill").forEach(function (p) {
-      p.addEventListener("click", function () { state.cat = p.getAttribute("data-cat"); apply(true); });
+    pillsBox.querySelectorAll(".pill").forEach(function (p) {
+      p.addEventListener("click", function () { cat = p.getAttribute("data-cat"); apply(true); });
     });
     apply(false);
   }
