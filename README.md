@@ -1,0 +1,99 @@
+# Portfólio Vinícius Souza Girardi
+
+Cópia do portfólio que estava no Framer, agora como site estático no GitHub Pages.
+Sem mensalidade, sem limite de CMS e com domínio próprio quando quiser.
+
+Endereço atual: https://vinisvinig.github.io/portfolio-vinicius/
+
+## Como funciona
+
+- Os textos ficam em `content/`, um arquivo `.md` por item.
+- O `build.py` transforma tudo em páginas HTML dentro de `_site/`.
+- A cada push na `main` (e todo dia às 9h, horário de Brasília) o GitHub roda o build e publica sozinho.
+
+```
+content/
+  artigos/   um .md por artigo
+  livros/    um .md por livro
+  figma/     um .md por arquivo do Figma Community
+  projetos/  um .md por estudo de caso
+  sobre.json textos da página Sobre
+assets/      imagens, fontes, animações (Lottie), CSS e JS
+site.json    endereço do site, e-mail, link do currículo, Google Analytics
+```
+
+## Publicar um artigo novo
+
+1. Coloque a imagem de capa em `assets/img/` (ex.: `minha-capa.jpg`).
+2. Crie `content/artigos/meu-artigo.md` (o nome do arquivo vira o endereço `/conteudos/meu-artigo`):
+
+```
+---
+titulo: Título do artigo
+tag: Pesquisa
+categorias: Pesquisa, Processo
+leitura: 3 min de leitura
+data: 2026-12-30
+capa: minha-capa.jpg
+capa_alt: Descrição da imagem
+resumo: Uma ou duas frases que aparecem no card.
+---
+
+Texto em Markdown. ## para subtítulo, **negrito**, - lista,
+![descrição](/assets/img/outra-imagem.jpg) para imagem no meio do texto.
+```
+
+3. Faça commit e push. Pronto.
+
+Dica: se a `data` for no futuro, o artigo fica agendado e aparece sozinho nesse dia às 9h.
+Para esconder um item sem apagar, use `rascunho: sim`.
+
+Categorias: as pílulas fixas são Pesquisa, Usabilidade, Processo, Produto, Dados, Design System e IA.
+Uma categoria nova escrita no campo `categorias` vira pílula automaticamente.
+
+## Publicar um livro
+
+`content/livros/nome-do-livro.md`:
+
+```
+---
+titulo: Nome do livro
+autor: Nome do autor
+categorias: UX e Design, Negócios e estratégia
+ordem: 20
+capa: capa-do-livro.jpg
+link_amazon: https://www.amazon.com.br/s?k=Nome+do+livro&i=stripbooks&tag=vinisvinig-20
+video_linkedin: (opcional) link do post no LinkedIn
+video_embed: (opcional) https://www.linkedin.com/embed/feed/update/urn:li:activity:ID
+sobre_o_autor: Um parágrafo sobre quem escreveu.
+---
+
+Por que eu recomendo (esse texto aparece no card e na página do livro).
+```
+
+Campo vazio some da página (sem vídeo, sem botão da Amazon etc.).
+
+## Arquivo do Figma
+
+`content/figma/nome.md` com `titulo`, `data`, `capa`, `link_figma` e o texto curto embaixo.
+
+## Testar no computador
+
+```
+pip install markdown
+BASE= python3 build.py --serve
+```
+
+Abra http://localhost:8000
+
+## Domínio próprio (.com.br)
+
+1. Registre o domínio (Registro.br).
+2. No `site.json`: `"url": "https://seudominio.com.br"`, `"base": ""` e `"dominio": "seudominio.com.br"`.
+3. No Registro.br, aponte o DNS para o GitHub Pages (4 registros A: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, e CNAME `www` para `vinisvinig.github.io`).
+4. Em Settings > Pages do repositório, preencha o domínio e marque "Enforce HTTPS".
+
+## Formulário de contato
+
+Usa o FormSubmit (grátis, sem cadastro). Na primeira mensagem enviada pelo site, chega um e-mail
+de confirmação para vini.girardi14@gmail.com: é só clicar em "Activate" uma vez.

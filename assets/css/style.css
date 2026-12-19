@@ -1,0 +1,354 @@
+/* Portfólio Vinícius Souza Girardi - estilos */
+@font-face{font-family:"Gaegu Regular";src:url(../fonts/gaegu-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gaegu Bold";src:url(../fonts/gaegu-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gaegu";src:url(../fonts/gaegu-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Gaegu";src:url(../fonts/gaegu-regular.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Solway";src:url(../fonts/solway-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --text:#474747; --muted:#62657a; --accent:#6366f1; --accent-soft:#e0e7ff;
+  --nav-icon:#b8bbd2; --dot:#eaeaf1;
+  --green:#b8ffc6; --yellow:#faefcc; --blue:#94e6ff; --pink:#ffa3a3; --orange:#ffe5a3; --purple:#cda3ff; --lemon:#fbff94;
+  --sticky-shadow:rgba(64,49,160,.28) 0 20px 10px -14px;
+  --nav-shadow:rgba(114,98,218,.12) 0 .64px 1.4px -.94px, rgba(114,98,218,.11) 0 1.93px 4.25px -1.88px, rgba(114,98,218,.09) 0 5.1px 11.2px -2.8px, rgba(114,98,218,.05) 0 16px 35px -3.75px;
+  --btn-shadow:rgba(114,98,218,.19) 0 .64px 2.17px -1px, rgba(114,98,218,.17) 0 1.93px 6.57px -2px, rgba(114,98,218,.13) 0 5.1px 17.4px -3px, rgba(114,98,218,.03) 0 16px 54px -4px, inset 0 -3px 3px rgba(114,98,218,.08);
+  --w:720px; --ease:cubic-bezier(.44,0,.56,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:"Gaegu Regular","Gaegu",system-ui,sans-serif;font-size:20px;line-height:1.4;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle fill='%23eaeaf1' cx='3' cy='3' r='1.5'/%3E%3C/svg%3E") repeat;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Solway",serif;font-weight:700;margin:0;color:var(--text)}
+p{margin:0}
+.wrap{width:min(var(--w),100% - 48px);margin:0 auto}
+main{min-height:100vh;padding-bottom:180px}
+
+/* ---------- Animações de entrada ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.rv-s{transform:scale(.6) rotate(var(--r,0deg))}
+.rv.in{opacity:1;transform:none}
+.rv.rv-s.in{transform:rotate(var(--r,0deg))}
+.no-js .rv{opacity:1;transform:none}
+
+/* ---------- Navegação (dock) ---------- */
+.dock{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;padding:16px;background:#fff;border-radius:24px;box-shadow:var(--nav-shadow)}
+.dock .sep{width:2px;height:67px;background:rgba(184,187,210,.28);border-radius:2px}
+.nb{position:relative;width:64px;height:64px;border-radius:24px;background:#fff;box-shadow:var(--btn-shadow);display:grid;place-items:center;color:var(--nav-icon);border:0;padding:0;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+.nb svg{width:30px;height:30px}
+.nb:hover,.nb:focus-visible{transform:translateY(-10px) scale(1.06);color:var(--text);outline:none}
+.nb .lbl{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,6px);background:#fff;color:var(--muted);font:600 16px/1 Poppins,sans-serif;padding:8px 14px;border-radius:12px;box-shadow:var(--btn-shadow);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+.nb:hover .lbl,.nb:focus-visible .lbl{opacity:1;transform:translate(-50%,0)}
+.nb .dot{position:absolute;top:calc(100% + 10px);left:50%;width:12px;height:6px;margin-left:-6px;border-radius:3px;background:#3a3b2c;opacity:0;transition:opacity .2s}
+.nb:hover .dot,.nb:focus-visible .dot{opacity:1}
+.mnav{display:none}
+
+/* ---------- Busca ---------- */
+.srch{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding-top:22vh;background:rgba(40,40,40,.45)}
+.srch.open{display:flex;animation:fade .2s}
+.srch-box{width:min(500px,92vw);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:Poppins,sans-serif;transform-origin:50% 100%;animation:pop .25s cubic-bezier(.3,1.4,.5,1)}
+.srch-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}
+.srch-in svg{width:18px;height:18px;color:#999;flex:none}
+.srch-in input{flex:1;border:0;outline:0;font:500 15px Poppins,sans-serif;color:#333;background:none}
+.srch-clear{border:0;background:#999;color:#fff;width:16px;height:16px;border-radius:50%;font-size:11px;line-height:16px;cursor:pointer;padding:0}
+.srch-res{max-height:min(420px,55vh);overflow:auto}
+.srch-res a{display:block;padding:12px 18px}
+.srch-res a:hover,.srch-res a.sel{background:#f3f3f3}
+.srch-res b{display:block;font-weight:500;font-size:15px;color:#333}
+.srch-res small{font-size:11px;color:#999}
+.srch-empty{padding:18px;font-size:14px;color:#999}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}}
+
+/* ---------- Elementos comuns ---------- */
+.crumbs{display:flex;gap:10px;font:700 24px/1.2 "Gaegu",sans-serif;color:var(--text);flex-wrap:wrap}
+.crumbs a{font-family:"Gaegu Bold"}
+.crumbs a:hover{color:var(--accent)}
+.crumbs .now{color:var(--muted)}
+.page-head{padding-top:120px}
+.page-head h1{font-size:44px;line-height:1.2;margin-top:64px}
+.page-head .sub{margin-top:22px;font-size:20px;line-height:28px}
+.sec-title{display:flex;align-items:center;justify-content:center;gap:32px}
+.sec-title h2{font-size:32px;line-height:1.2}
+.sec-title svg{width:87px;height:5px}
+.txt-link{display:inline-flex;align-items:flex-start;gap:0;font:400 24px/1.2 "Gaegu Bold",sans-serif;color:var(--text);position:relative;padding-bottom:6px}
+.txt-link .fx{width:32px;height:43px;margin:-24px 0 0 -2px}
+.txt-link .ul{position:absolute;left:0;bottom:-10px;width:calc(100% - 26px);height:18px;opacity:0}
+.txt-link:hover .ul{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:16px}
+.chip{border:2px solid var(--text);border-radius:16px;padding:6px 14px;font:700 24px/1.2 "Gaegu",sans-serif;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+.sticky{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;text-align:center;font:700 20px/1.2 "Gaegu",sans-serif;color:var(--text);box-shadow:var(--sticky-shadow);padding:14px;transform:rotate(var(--r,0deg))}
+.sticky.rv{transform:scale(.6) rotate(var(--r,0deg))}
+.sticky.rv.in{transform:rotate(var(--r,0deg))}
+.sticky:hover{z-index:3}
+.socials{display:flex;gap:12px}
+.soc{width:40px;height:40px;border:2px solid var(--text);border-radius:16px;display:grid;place-items:center;color:var(--text);transition:background .2s,color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.soc svg{width:24px;height:24px}
+.soc:hover{background:var(--text);color:#fff;transform:translateY(-3px)}
+
+/* ---------- Home ---------- */
+.hero{position:relative;height:972px;display:flex;align-items:center;justify-content:center}
+.hero-in{position:relative;text-align:center;margin-top:-80px}
+.hero h1{font-size:50px;line-height:1.2}
+.hero .role{font:400 24px/1.2 "Gaegu Bold",sans-serif;color:var(--muted);margin-top:4px}
+.hero .doodle{position:absolute;left:-121px;top:-125px;width:204px;height:242px;pointer-events:none}
+.hero .st1{width:130px;height:130px;background:var(--green);left:357px;top:152px;--r:16deg}
+.hero .st2{width:130px;height:130px;background:var(--yellow);left:462px;top:57px;--r:-6deg;font:700 52px/1 Poppins,sans-serif}
+.home-sec{padding-top:200px}
+.about-grid{display:grid;grid-template-columns:1fr 375px;gap:30px;margin-top:100px;width:min(720px,100% - 48px);margin-left:auto;margin-right:auto}
+.me{position:relative;height:960px}
+.me .photo{position:absolute;left:96px;top:45px;width:119px;height:119px;border-radius:50%;object-fit:cover}
+.me .rays{position:absolute;left:79px;top:13px;width:48px;height:53px}
+.me .arrow{position:absolute;left:61px;top:157px;width:69px;height:81px}
+.me .me-lbl{position:absolute;left:130px;top:210px;font:700 32px/1.2 "Gaegu",sans-serif}
+.me .sticky{width:130px;height:130px}
+.about-col h3{font-size:24px;line-height:1.2;margin-bottom:24px}
+.about-col .blk{margin-bottom:48px}
+.job{margin-bottom:24px}
+.job h4{font-size:20px;line-height:28px}
+.job .meta{display:flex;gap:16px;font-size:18px;margin:8px 0}
+.job .meta b{font:400 18px/1.2 "Gaegu Bold",sans-serif}
+.job .meta span{font:700 18px/1.2 "Gaegu",sans-serif;color:var(--muted)}
+.job p,.job li{font-size:18px;line-height:1.2;color:var(--muted)}
+.about-col .cv{margin-left:34px}
+
+/* Cards de projeto */
+.pcards{display:flex;flex-direction:column;gap:64px;align-items:center;margin-top:100px}
+.pcard{position:relative;display:flex;width:700px;max-width:calc(100% - 32px);height:284px;background:#fff;border-radius:16px}
+.pcard .frame{position:absolute;inset:-9px -5px -9px -11px;pointer-events:none}
+.pcard .frame svg{width:100%;height:100%}
+.pcard .frame-l{position:absolute;left:-40px;top:-30px;width:780px;height:356px;pointer-events:none;opacity:0}
+.pcard .spk{position:absolute;width:32px;height:43px;pointer-events:none;opacity:0}
+.pcard .spk.a{left:-28px;top:-34px}
+.pcard .spk.b{right:-28px;top:-30px;transform:scaleX(-1)}
+.pcard:hover .frame-l,.pcard:hover .spk{opacity:1}
+.pcard:hover .frame.static{opacity:0}
+.pcard .pimg{position:relative;width:268px;height:268px;margin:8px;flex:none;overflow:hidden}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pcard:hover .pimg img{transform:scale(1.04)}
+.label{position:absolute;left:21px;bottom:24px;background:#fff;border-radius:4px;padding:2px 4px;font:700 16px/1.2 Poppins,sans-serif;letter-spacing:3.2px;color:var(--muted)}
+.pcard .pinfo{display:flex;flex-direction:column;justify-content:center;padding:0 56px 0 56px;gap:24px}
+.pcard h3{font-size:24px;line-height:1.2}
+.pcard p{font-size:20px;line-height:24px;color:var(--muted)}
+.center-cta{display:flex;justify-content:center;margin-top:100px}
+
+/* Contato */
+.contact{margin-top:100px;text-align:center}
+.mail{font:300 38px/1.2 "Gaegu",sans-serif;display:inline-block}
+.mail:hover{color:var(--accent)}
+.contact .socials{justify-content:center;margin-top:24px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:100px;text-align:left}
+.form input,.form textarea{width:100%;border:2px solid var(--text);border-radius:16px;background:#fff;padding:12px 16px;font:400 20px/1.3 "Gaegu Regular",sans-serif;color:var(--text);outline:none;transition:box-shadow .2s}
+.form input{height:50px}
+.form textarea{grid-column:1/-1;height:100px;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:#b8bbd2}
+.form input:focus,.form textarea:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.form button{grid-column:1/-1;height:40px;border:0;border-radius:16px;background:var(--text);color:#fff;font:400 20px/1 "Gaegu Regular",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.form button:hover{background:#333}
+.form button:active{transform:scale(.98)}
+.form.shake{animation:shake .4s}
+.form-msg{grid-column:1/-1;text-align:center;font-size:20px;min-height:28px}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* Cards de post */
+.posts{display:flex;flex-direction:column;gap:48px;align-items:center;margin-top:64px}
+.post{position:relative;display:block;width:680px;max-width:calc(100% - 16px);background:#fff;border-radius:16px;padding:32px 40px 36px}
+.post .frame{position:absolute;inset:-8px;pointer-events:none}
+.post .frame svg{width:100%;height:100%}
+.post .cover{width:100%;height:240px;border-radius:10px;object-fit:cover;border:1px solid var(--text);transition:transform .4s var(--ease)}
+
+.post:hover .cover{transform:scale(1.015)}
+.post .meta{display:flex;align-items:center;gap:16px;margin-top:23px;flex-wrap:wrap}
+.post .tag{font:700 14px/1.2 Poppins,sans-serif;letter-spacing:1.4px;color:var(--muted);padding:0 6px}
+.post .read{font-size:18px;color:var(--muted)}
+.post h3{font-size:24px;line-height:1.2;margin-top:24px}
+.post .sum{margin-top:9px;font-size:20px;line-height:28px}
+.post .go{display:inline-block;margin-top:34px;font:700 22px/1.2 "Gaegu",sans-serif;color:var(--accent);transition:transform .2s}
+.post:hover .go{transform:translateX(6px)}
+.post.book{display:flex;gap:40px;padding:32px 40px}
+.post.book .bcover{width:150px;flex:none;align-self:flex-start;border-radius:10px;border:2px solid var(--text);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.post.book:hover .bcover{transform:rotate(-3deg) scale(1.03)}
+.post.book .cats{font:700 13px/1.4 Poppins,sans-serif;color:var(--muted)}
+.post.book h3{margin-top:10px}
+.post.book .author{font-size:18px;color:var(--muted);margin-top:8px}
+.post.book .sum{font-size:18px;line-height:26px}
+.post.book .go{margin-top:24px}
+
+/* Conteúdos: abas e filtros */
+.post.fig .cover{border:2px solid var(--text)}
+.tabs-box{margin-top:200px;display:flex;flex-direction:column;gap:20px;padding:0 20px}
+.tabs{display:flex;gap:30px;flex-wrap:wrap}
+.tab{border:2px solid var(--text);border-radius:10px;padding:8px 16px;font:700 24px/1.2 "Gaegu",sans-serif;background:#fff;color:var(--text);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:10px 24px}
+.pill{display:inline-flex;align-items:center;gap:11px;border:2px solid var(--text);border-radius:8px;padding:4px 12px;font:700 22px/1.2 "Gaegu",sans-serif;background:#fff;color:var(--text);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pill .n{font:700 13px/1.2 Poppins,sans-serif;color:var(--accent);background:#fff;border-radius:4px;padding:0 5px;min-width:18px;text-align:center}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.on .n{background:var(--accent-soft)}
+.panel[hidden]{display:none}
+.panel .posts{margin-top:100px}
+.post[hidden]{display:none}
+
+/* Páginas de detalhe */
+.detail{padding-top:250px}
+.detail h1{font-size:44px;line-height:1.2;margin-top:64px}
+.detail .lead{margin-top:24px;font-size:20px;line-height:28px}
+.art-cover{width:100%;aspect-ratio:720/400;object-fit:cover;border-radius:10px;margin-top:100px;border:2px solid var(--text)}
+.art-info{margin-top:48px;display:flex;flex-direction:column;gap:16px}
+.cats-line{font:700 13px/1.4 Poppins,sans-serif;color:var(--muted)}
+.dl{display:flex;gap:8px;font-size:18px;color:var(--muted)}
+.rich{margin-top:56px;font-size:20px;line-height:28px}
+.rich>*+*{margin-top:20px}
+.rich h2{font-size:32px;line-height:1.2;margin-top:56px}
+.rich h3{font-size:24px;line-height:1.2;margin-top:40px}
+.rich h4{font-size:20px;line-height:1.4;margin-top:32px}
+.rich h2:first-child,.rich h3:first-child{margin-top:0}
+.rich ul,.rich ol{padding-left:24px}
+.rich li+li{margin-top:8px}
+.rich strong{font-family:"Gaegu Bold";font-weight:400}
+.rich a{color:var(--accent);text-decoration:underline}
+.rich img{width:100%;height:auto;border-radius:16px;margin:40px 0}
+.rich table{width:100%;border-collapse:collapse;font-size:18px}
+.rich td,.rich th{border:1px solid #d7d8e2;padding:8px 12px;text-align:left;vertical-align:top}
+.rich th{font-family:"Gaegu Bold";font-weight:400;background:#f6f6fa}
+.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:120px}
+.proj-img{width:100%;height:400px;object-fit:cover;margin:100px 0}
+.proj-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-84px 0 100px}
+.proj-pair img{width:100%;height:400px;object-fit:cover}
+.book-top{display:flex;gap:40px;margin-top:100px}
+.book-top .bcover{width:240px;flex:none;align-self:flex-start;border-radius:10px;border:2px solid var(--text)}
+.book-top h2{font-size:24px;margin:16px 0}
+.btn-amz{display:inline-flex;align-items:center;margin-top:24px;background:var(--accent);color:#fff;border-radius:12px;padding:12px 24px;font:700 24px/1 "Gaegu",sans-serif;transition:transform .2s,box-shadow .2s}
+.btn-amz:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(99,102,241,.35)}
+.bsec{margin-top:72px}
+.bsec h2{font-size:24px;line-height:1.2}
+.bsec .who{font:700 22px/1 "Gaegu",sans-serif;margin:14px 0 17px}
+.video{margin-top:18px;width:504px;max-width:100%;height:860px;border:2px solid var(--text);border-radius:16px;overflow:hidden;background:#fff}
+.video iframe{width:100%;height:100%;border:0}
+.acc-link{display:inline-block;margin-top:20px;font:700 22px/1.2 "Gaegu",sans-serif;color:var(--accent)}
+.acc-link:hover{text-decoration:underline}
+.cta-box{margin-top:96px;border:2px solid var(--text);border-radius:16px;padding:32px 40px 40px;background:#fff}
+.cta-box h2{font-size:24px}
+.fig-cover{width:100%;border-radius:10px;border:2px solid var(--text);margin-top:100px}
+
+/* Sobre */
+.detail.proj{padding-top:220px}
+.detail.proj .crumbs .now{text-transform:capitalize}
+.sobre-wrap{padding-top:150px}
+.sobre-h1{font-size:44px;line-height:1.2;margin-top:64px;text-align:center}
+.sobre-img{position:relative;margin-top:150px}
+.sobre-img img{width:100%;height:400px;object-fit:cover;border-radius:16px}
+.sobre-img .fx{position:absolute;right:-30px;top:-28px;width:43px;height:40px}
+.sobre-st{position:relative;height:150px;margin-top:-22px}
+.sobre-st .sticky{width:130px;height:130px}
+.sobre-sec{margin-top:80px}
+.sobre-sec h2{font-size:24px;line-height:1.2}
+.sobre-sec .head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.sobre-sec .rich{margin-top:24px}
+.xp{display:grid;grid-template-columns:48px 1fr;gap:14px;margin-top:64px}
+.xp img{width:48px;height:49px;object-fit:contain;margin-top:6px}
+.xp .job p,.xp .job li{font-size:18px;line-height:1.2}
+.xp .job ul{margin:4px 0 0;padding-left:20px}
+.comp{margin-top:48px}
+.comp h3{font-size:20px;line-height:28px}
+.comp p{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.2}
+.edu{display:grid;grid-template-columns:48px 1fr;gap:14px;margin-top:48px}
+.edu img{width:48px;height:49px;object-fit:contain}
+.edu h3{font-size:20px;line-height:28px}
+.edu .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:18px}
+.edu .meta b{font:700 18px/1.2 "Gaegu",sans-serif}
+.edu .meta span{font:700 18px/1.2 "Gaegu",sans-serif;color:var(--muted)}
+
+/* 404 */
+.nf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-bottom:180px}
+.nf h1{font-size:44px}
+.nf p{font:700 24px/1.2 "Gaegu Bold",sans-serif;color:var(--muted)}
+.nf .txt-link{margin-top:30px}
+
+/* ---------- Tablet / celular ---------- */
+@media (max-width:1199px){
+  .about-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:809px){
+  body{font-size:18px}
+  .dock{display:none}
+  .mnav{display:block;position:fixed;top:24px;right:24px;z-index:60}
+  .mnav-btn{width:64px;height:64px;border-radius:24px;background:#fff;border:0;box-shadow:var(--btn-shadow);display:grid;place-items:center;color:var(--nav-icon);cursor:pointer}
+  .mnav-btn svg{width:30px;height:30px}
+  .mnav-menu{position:fixed;inset:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:flex-end;gap:16px;padding:104px 24px 24px}
+  .mnav.open .mnav-menu{display:flex}
+  .mnav.open .mnav-btn{position:relative;z-index:2}
+  .mnav-menu a{display:flex;align-items:center;gap:16px;font:600 16px Poppins,sans-serif;color:var(--muted);opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .3s}
+  .mnav.open .mnav-menu a{opacity:1;transform:none}
+  .mnav-menu a span.nb{flex:none}
+  .wrap{width:calc(100% - 48px)}
+  .page-head{padding-top:250px}
+  .page-head h1{font-size:32px;margin-top:64px}
+  .hero{height:auto;min-height:0;max-height:none;padding:400px 0 200px;flex-direction:column;justify-content:flex-start}
+  .hero-in{margin-top:0;width:calc(100% - 48px)}
+  .hero h1{font-size:32px}
+  .hero .doodle{display:none}
+  .hero .sts{position:relative;height:260px;width:100%;margin-top:60px}
+  .hero .st1{left:calc(50% - 106px);top:143px}
+  .hero .st2{left:calc(50% - 1px);top:48px}
+  .home-sec{padding-top:120px}
+  .sec-title svg{display:none}
+  .sec-title h2{font-size:26px}
+  .about-grid{display:flex;flex-direction:column;align-items:center;margin-top:100px;gap:0;width:100%;padding:0 15px}
+  .me{width:288px;height:930px;order:-1}
+  .me .sticky{left:var(--mx);top:var(--my)}
+  .about-col{text-align:center;width:100%}
+  .about-col h3{font-size:20px}
+  .about-col .socials,.about-col .chips{justify-content:center}
+  .job .meta{justify-content:center}
+  .about-col .cv{margin:0}
+  .pcards{gap:48px;margin-top:64px}
+  .pcard{flex-direction:column;width:284px;height:auto;padding-bottom:24px}
+  .pcard .pimg{border-radius:8px}
+  .pcard .pinfo{padding:16px 6px 0;text-align:center}
+  .pcard .pinfo p{display:none}
+  .pcard h3{font-size:21px}
+  .pcard .frame-l{display:none}
+  .mail{font-size:28px}
+  .form{grid-template-columns:1fr;margin-top:60px}
+  .tabs-box{margin-top:120px;padding:0}
+  .tabs{gap:14px 30px}
+  .post{padding:32px 40px 36px;width:calc(100% - 16px);max-width:none;margin:0}
+  .post .cover{height:180px}
+  .post h3{font-size:20px}
+  .post.book{flex-direction:column;gap:20px}
+  .detail{padding-top:230px}
+  .detail h1{font-size:32px;margin-top:60px}
+  .art-cover{margin-top:60px}
+  .rich h2{font-size:26px}
+  .rich h3{font-size:20px}
+  .proj-hero{height:auto;aspect-ratio:1/1;margin-top:60px}
+  .proj-img{height:260px;margin:48px 0}
+  .proj-pair{grid-template-columns:1fr;margin:-32px 0 48px}
+  .proj-pair img{height:260px}
+  .book-top{flex-direction:column}
+  .book-top .bcover{width:200px}
+  .video{height:640px}
+  .sobre-img{margin-top:120px;margin-left:-24px;margin-right:-24px}
+  .sobre-img img{border-radius:0}
+  .sobre-img .fx{display:none}
+  .sobre-st{height:330px}
+  .sticky[style*='--mx']{left:var(--mx);top:var(--my)}
+  .sobre-sec .head{flex-direction:column;align-items:flex-start}
+  .detail.proj{padding-top:230px}
+  .sobre-wrap{padding-top:288px}
+  .sobre-h1{font-size:32px;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .sticky.rv{transform:rotate(var(--r,0deg))}
+}

@@ -1,0 +1,137 @@
+{
+ "nome": "Vinícius Souza Girardi",
+ "descricao": "Vinícius Souza Girardi é Product Designer com experiência em produtos digitais de saúde, educação, serviços e entretenimento, atuando do discovery ao handoff.",
+ "foto": "bW3iqtfLb8AhgCDHTSJXgUk80U.jpg",
+ "foto_alt": "Wireframes desenhados à mão num tablet",
+ "stickies": [
+  {
+   "texto": "<b style='font:700 35px/1.2 Gaegu Bold'>+2,5M</b>trabalha&shy;dores",
+   "cor": "orange",
+   "x": 76,
+   "y": -3,
+   "r": -3,
+   "mx": 38,
+   "my": 0
+  },
+  {
+   "texto": "<span style='font-size:35px;line-height:1.1'>+5 anos</span>",
+   "cor": "orange",
+   "x": 225,
+   "y": 5,
+   "r": 5,
+   "mx": 183,
+   "my": 0
+  },
+  {
+   "texto": "<svg class='pin' viewBox='-2 -2 25 38' width='25' height='38' aria-hidden='true'><path d='M11.2499 33.5C11.2499 33.5 -12.0101 0.5 9.89994 0.5C31.8099 0.5 11.2499 33.5 11.2499 33.5Z' stroke='#474747' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='10.3' cy='10.6' r='3.6' stroke='#474747' stroke-width='2.5' fill='none'/></svg>Brasil, RS Remoto",
+   "cor": "blue",
+   "x": 372,
+   "y": 0,
+   "r": 0,
+   "mx": 53,
+   "my": 188
+  },
+  {
+   "texto": "Disponível para contratação",
+   "cor": "green",
+   "x": 518,
+   "y": 7,
+   "r": 4,
+   "mx": 171,
+   "my": 158
+  }
+ ],
+ "sobre_html": "<p>Sou Product Designer (UX/UI) com 5+ anos em produtos digitais B2C e B2B: e-commerce de ingressos, saúde e educação. Hoje sou o único Product Designer da Uhuu.com, onde liderei a Nova Experiência de compra, o novo login e o Design System criado do zero.</p><p>No SESI-RS, liderei o UX do Mentis360, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional. Também desenhei o app Meu SESI RS: MVP em 7 dias, testado com 300+ alunos da EJA e 500+ downloads no primeiro dia.</p><p>Como trabalho: uso pesquisa e dados (GA4, Hotjar, Mouseflow) para entender o problema, <strong>protótipos funcionais com IA</strong> (Kiro + Claude) para testar cedo com usuários, e minha formação em desenvolvimento para <strong>conversar de igual com engenharia</strong>.</p>",
+ "habilidades": [
+  "Discovery",
+  "UX Research",
+  "Product Strategy",
+  "Usabilidade",
+  "Design Systems",
+  "Acessibilidade",
+  "Métricas de produto",
+  "Motion",
+  "SEO",
+  "Power BI",
+  "Figma"
+ ],
+ "experiencia": [
+  {
+   "empresa": "Uhuu.com",
+   "logo": "Y2YMokc09e8BKJn2qAwPRhim0zk.svg",
+   "cargo": "Product Designer",
+   "periodo": "Abril 2026 - Atual",
+   "html": "<p>Atuo como único Product Designer da Uhuu.com, e-commerce brasileiro de venda de ingressos, em experiências B2C e B2B. Meu trabalho cobre discovery, análise de dados, arquitetura de jornadas, prototipagem, Design System e colaboração com produto e engenharia.</p><p style='margin-top:20px'><strong>Principais frentes:</strong></p><ul><li>Nova Experiência: liderei o UX do novo site sobre um funil de 8 mi de visitantes que convertia 2,1% da página do evento até a compra, da análise de dados (GA4, Hotjar, Mouseflow e 243 relatos de clientes) a um protótipo funcional em código. Testes com 8 pessoas em 4 rodadas: 4,2/5 de facilidade e 27 de 33 problemas corrigidos antes do lançamento. Propus o combo automático, com cortesia ao atingir uma quantidade de ingressos, que superou os pacotes separados nos testes e foi aprovado para desenvolvimento.</li><li>Autenticação: redesenhei em 7 semanas login, cadastro, recuperação de acesso e perfil, num fluxo com 50% de perda entre login e carrinho e 4.788 chamados de suporte sobre conta em 6 meses. Os dados (92% compram no máximo uma vez) levaram ao acesso por Magic Link.</li><li>Design System: criado do zero, com 2.600+ componentes e variantes, 231 variáveis e documentação. Layouts 50-60% mais rápidos.</li><li>Discovery dos relatórios da plataforma com marketing, operações, financeiro e produtores de eventos.</li></ul>"
+  },
+  {
+   "empresa": "SESI-RS",
+   "logo": "JDqmcz1W2CqYMXLA5hkvVz5jus.png",
+   "cargo": "Product Designer (UX/UI)",
+   "periodo": "Janeiro 2023 - Abril 2026",
+   "html": "<p>Atuei em produtos de saúde mental, educação e serviços, conduzindo discovery, pesquisa em campo, prototipagem, validação e acompanhamento da implementação. Trabalhei em parceria com POs, desenvolvimento, QA, especialistas de domínio e fornecedores.</p><p style='margin-top:20px'><strong>Projetos selecionados:</strong></p><ul><li>Mentis360: liderei o UX, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional. Jornadas, resultados individuais, dashboards e calculadora de ROI. Validado com ~300 trabalhadores da Fruki, é a solução de saúde mental do SESI Viva+ (2,5 mi de trabalhadores em 2024). Treinei um designer gráfico em Figma e UX, que passou a produzir as telas.</li><li>Meu SESI RS: Design Sprint e protótipo de um app com 20+ serviços. MVP em 7 dias, testado com 300+ alunos da EJA e 500+ downloads no primeiro dia.</li><li>Linhas de Cuidado: experiência para profissionais de saúde criarem e acompanharem planos terapêuticos digitais. Piloto com 700+ atendimentos, apresentado na Fiesp em 2026.</li><li>Design Systems: participei da criação de 4 design systems, 3 deles como responsável, com 70+ componentes, padrões reutilizáveis e WCAG 2.1 AA.</li></ul>"
+  },
+  {
+   "empresa": "SESI-RS",
+   "logo": "JDqmcz1W2CqYMXLA5hkvVz5jus.png",
+   "cargo": "Estágio em TI",
+   "periodo": "Setembro 2021 - Janeiro 2023",
+   "html": "<p>Atuei em projetos digitais de aquisição e comunicação, com landing pages, SEO, e-mail marketing, dashboards e análise de desempenho. Essa experiência ampliou minha capacidade de conectar design, dados e objetivos de negócio.</p>"
+  }
+ ],
+ "competencias": [
+  [
+   "Discovery e pesquisa",
+   "Entrevistas, testes de usabilidade, testes A/B, protótipos funcionais, análise heurística, benchmarking e síntese de insights."
+  ],
+  [
+   "Estratégia de produto",
+   "Definição de problemas, priorização, jornadas, Design Sprint, Lean Inception e PBB."
+  ],
+  [
+   "UX e Interaction Design",
+   "Arquitetura de informação, fluxos, wireframes, prototipagem e validação."
+  ],
+  [
+   "UI e sistemas",
+   "Interface de alta fidelidade, Design Systems, responsividade e acessibilidade."
+  ],
+  [
+   "Dados e otimização",
+   "Google Analytics, Hotjar, Power BI, métricas de produto e SEO."
+  ],
+  [
+   "Colaboração técnica",
+   "Handoff, documentação e conhecimento de HTML, CSS e JavaScript para diálogo com engenharia."
+  ],
+  [
+   "Ferramentas complementares",
+   "Figma, Miro, Notion, RD Station, Mouseflow e IA (Kiro, Claude e ChatGPT) para prototipagem funcional e síntese de pesquisa."
+  ]
+ ],
+ "formacao": [
+  {
+   "escola": "Unicesumar",
+   "curso": "Pós-graduação em Design de UX",
+   "periodo": "Fevereiro 2025 - Fevereiro 2026",
+   "logo": "ZSx85I7Oz83anQ2HGTQjDqDcg.png"
+  },
+  {
+   "escola": "Cesuca",
+   "curso": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+   "periodo": "Agosto 2021 - Junho 2024",
+   "logo": "W8Qq33IApL7qJlsNbBrRy0cfx48.png"
+  },
+  {
+   "escola": "University of California San Diego, via Coursera",
+   "curso": "Interaction Design Specialization",
+   "periodo": "Novembro 2025 - Março 2026",
+   "logo": "y5T3USxtZZKEps37eEv8VSRNqw.png"
+  },
+  {
+   "escola": "Google, via Coursera",
+   "curso": "Google UX Design Professional Certificate",
+   "periodo": "Maio 2025 - Outubro 2025",
+   "logo": "sjTRlXFcykfqeNHYqx8ea087CI.png"
+  }
+ ]
+}

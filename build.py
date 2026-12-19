@@ -1,0 +1,564 @@
+#!/usr/bin/env python3
+"""Gera o site estático do portfólio a partir da pasta content/.
+
+Uso:
+    pip install markdown
+    python3 build.py            # gera a pasta _site/
+    python3 build.py --serve    # gera e abre um servidor local em http://localhost:8000
+
+Configuração: veja site.json (endereço do site e caminho base).
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).parent
+CONTENT = ROOT / "content"
+OUT = ROOT / "_site"
+CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+BASE = CFG["base"].rstrip("/")          # "" quando estiver num domínio próprio
+SITE_URL = CFG["url"].rstrip("/")
+TZ = dt.timezone(dt.timedelta(hours=-3))  # horário de Brasília
+TODAY = dt.datetime.now(TZ).date()
+
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+         "setembro", "outubro", "novembro", "dezembro"]
+MESES_C = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
+
+ART_CATS = ["Pesquisa", "Usabilidade", "Processo", "Produto", "Dados", "Design System", "IA"]
+BOOK_CATS = ["UX e Design", "Negócios e estratégia", "Comportamento e comunicação",
+             "Criatividade e carreira", "Reflexão e vida"]
+
+# ------------------------------------------------------------------ utilidades
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def parse(path):
+    """Lê um .md com cabeçalho '--- chave: valor ---' e devolve (meta, corpo)."""
+    raw = path.read_text(encoding="utf-8")
+    meta, body = {}, raw
+    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", raw, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.startswith("#"):
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        body = m.group(2)
+    meta["slug"] = path.stem
+    return meta, body.strip()
+
+
+def md(text):
+    return markdown.markdown(text, extensions=["tables", "sane_lists"])
+
+
+def date_of(s):
+    try:
+        return dt.date.fromisoformat(s)
+    except Exception:
+        return None
+
+
+def data_curta(d):
+    return f"{d.day} de {MESES_C[d.month-1]} de {d.year}" if d else ""
+
+
+def data_longa(d):
+    return f"{d.day} de {MESES[d.month-1]} de {d.year}" if d else ""
+
+
+def cats(s):
+    return [c.strip() for c in (s or "").split(",") if c.strip()]
+
+
+def yes(v):
+    return str(v).lower() in ("sim", "true", "1", "yes")
+
+
+def img(name):
+    if not name:
+        return ""
+    return name if name.startswith(("http", "/")) else f"/assets/img/{name}"
+
+
+def icon(name):
+    svg = (ROOT / "assets" / "icons" / f"{name}.svg").read_text()
+    return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
+
+
+def lottie(name, cls="", attrs=""):
+    return f'<span class="lt {cls}" data-lottie="{name}" {attrs}></span>'
+
+
+# Traços desenhados à mão (copiados do site no Framer)
+LINE_A = '<svg viewBox="-2 -2 87 5" aria-hidden="true"><path d="M0 1C28.3716 0.0219165 55.3311 -0.240563 83 0.220849" stroke="#474747" stroke-linecap="round" stroke-width="3" fill="none"/></svg>'
+LINE_B = '<svg viewBox="-2 -2 87 5" aria-hidden="true"><path d="M0 0.900695C27.6667 1.17653 55.3401 0.878178 83 0" stroke="#474747" stroke-linecap="round" stroke-width="3" fill="none"/></svg>'
+FRAME = '<svg viewBox="-2 -2 691 294" preserveAspectRatio="none" aria-hidden="true"><path d="M4.40977 289.45C-3.10023 200.92 12.0598 90.19 9.47976 0.840024C87.2098 -1.15998 588.89 6.26002 666.64 6.46002C672.98 6.48002 679.42 6.43002 685.51 4.68002C685.88 88.15 685.73 192.05 686.11 275.52C686.11 277.17 685.79 279.28 684.19 279.67C602.9 275.67 98.3798 278.98 17.3498 286.6C11.7498 287.13 6.09977 287.68 0.509766 287.01" stroke="#474747" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>'
+PIN = '<svg class="pin" viewBox="-2 -2 25 38" width="25" height="38" aria-hidden="true"><path d="M11.2499 33.5C11.2499 33.5 -12.0101 0.5 9.89994 0.5C31.8099 0.5 11.2499 33.5 11.2499 33.5Z" stroke="#474747" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.3" cy="10.6" r="3.6" stroke="#474747" stroke-width="2.5" fill="none"/></svg>'
+
+
+def sec_title(text, tag="h2"):
+    return f'<div class="sec-title rv">{LINE_A}<{tag}>{esc(text)}</{tag}>{LINE_B}</div>'
+
+
+def txt_link(text, href, ext=False):
+    t = ' target="_blank" rel="noopener"' if ext else ""
+    return (f'<a class="txt-link" href="{esc(href)}"{t}><span>{esc(text)}</span>'
+            f'{lottie("lines", "fx", "data-play=hover")}{lottie("underline", "ul", "data-play=hover-once")}</a>')
+
+
+# ------------------------------------------------------------------ conteúdo
+def load(folder):
+    items = []
+    for p in sorted((CONTENT / folder).glob("*.md")):
+        meta, body = parse(p)
+        meta["body"] = body
+        items.append(meta)
+    return items
+
+
+projetos = sorted(load("projetos"), key=lambda m: int(m.get("ordem", 99)))
+projetos = [p for p in projetos if not yes(p.get("rascunho", "nao"))]
+
+artigos_todos = load("artigos")
+for a in artigos_todos:
+    a["_d"] = date_of(a.get("data", ""))
+artigos = [a for a in artigos_todos
+           if not yes(a.get("rascunho", "nao")) and (a["_d"] is None or a["_d"] <= TODAY)]
+artigos.sort(key=lambda a: a["slug"])
+artigos.sort(key=lambda a: a["_d"] or dt.date.min, reverse=True)
+
+livros = sorted([b for b in load("livros") if not yes(b.get("rascunho", "nao"))],
+                key=lambda b: int(b.get("ordem", 999)))
+figma = [f for f in load("figma") if not yes(f.get("rascunho", "nao"))]
+for f in figma:
+    f["_d"] = date_of(f.get("data", ""))
+figma.sort(key=lambda f: f["slug"])
+figma.sort(key=lambda f: f["_d"] or dt.date.min, reverse=True)
+
+# ------------------------------------------------------------------ layout
+NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/conteudos"),
+       ("Sobre", "user", "/sobre"), ("Contato", "envelope-simple-open", "/#contato")]
+LINKEDIN = "https://www.linkedin.com/in/vinicius-souza-girardi"
+SOCIAL = [("LinkedIn", "s-linkedin-logo", LINKEDIN),
+          ("Figma", "s-figma-logo", "https://www.figma.com/@viniciusgirardi"),
+          ("Behance", "s-behance-logo", "https://www.behance.net/vingirardi"),
+          ("GitHub", "s-github-logo", "https://github.com/vinisvinig"),
+          ("Currículo em PDF", "s-file-pdf", CFG["curriculo"])]
+
+
+def socials(which=None):
+    items = SOCIAL if which is None else [s for s in SOCIAL if s[0] in which]
+    return '<div class="socials">' + "".join(
+        f'<a class="soc" href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}" title="{esc(n)}">{icon(i)}</a>'
+        for n, i, u in items) + "</div>"
+
+
+def nav(current):
+    btns = []
+    for label, ic, href in NAV:
+        cur = " cur" if href == current else ""
+        btns.append(f'<a class="nb{cur}" href="{href}" aria-label="{label}">{icon(ic)}<span class="lbl">{label}</span><span class="dot"></span></a>')
+    btns.append(f'<button class="nb js-search" type="button" aria-label="Busca">{icon("magnifying-glass")}<span class="lbl">Busca</span><span class="dot"></span></button>')
+    btns.append('<span class="sep"></span>')
+    btns.append(f'<a class="nb" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{icon("linkedin-logo")}<span class="lbl">LinkedIn</span><span class="dot"></span></a>')
+    mob = "".join(f'<a href="{h}">{l}<span class="nb">{icon(i)}</span></a>' for l, i, h in NAV)
+    mob += f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn<span class="nb">{icon("linkedin-logo")}</span></a>'
+    return (f'<nav class="dock" aria-label="Navegação">{"".join(btns)}</nav>'
+            f'<div class="mnav"><button class="mnav-btn" type="button" aria-label="Abrir menu" aria-expanded="false">'
+            f'<span class="i-open">{icon("list")}</span><span class="i-close" hidden>{icon("x")}</span></button>'
+            f'<div class="mnav-menu">{mob}</div></div>')
+
+
+SEARCH = ('<div class="srch" role="dialog" aria-modal="true" aria-label="Busca"><div class="srch-box">'
+          '<label class="srch-in">' + "{ICON}" + '<input type="search" placeholder="Buscar no site..." autocomplete="off">'
+          '<button class="srch-clear" type="button" aria-label="Limpar" hidden>×</button></label>'
+          '<div class="srch-res"></div></div></div>')
+
+
+def page(path, title, body, desc=None, current=None, image=None, og_type="website"):
+    desc = desc or CFG["descricao"]
+    url = SITE_URL + (path if path.endswith("/") else path + "/")
+    image = SITE_URL + (image or "/assets/img/og-home.jpg")
+    ga = CFG.get("google_analytics", "")
+    ga_tag = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>') if ga else ""
+    doc = f"""<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/m5OH4SGAeWz7lH0QeiYY1nLUFvI.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/img/b52LKfNRv7TsCEMdbVGzmG5mMb8.png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/gaegu-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";</script>
+{ga_tag}
+</head>
+<body>
+<main>
+{body}
+</main>
+{nav(current)}
+{SEARCH.replace("{ICON}", icon("magnifying-glass"))}
+<script src="/assets/js/lottie.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+    write(path, doc)
+
+
+def fix_paths(doc):
+    """Coloca o caminho base em todos os links internos (href="/..." e src="/...")."""
+    if BASE:
+        doc = re.sub(r'(href|src|content|action)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', doc)
+        doc = doc.replace('window.SITE_BASE=""', f'window.SITE_BASE="{BASE}"')
+        doc = doc.replace(f'content="{BASE}{SITE_URL}', f'content="{SITE_URL}')
+    return doc
+
+
+def write(path, doc):
+    target = OUT / path.strip("/") / "index.html" if path not in ("/404",) else OUT / "404.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    doc = fix_paths(doc)
+    # canonical/og com URL completa não recebem BASE duas vezes
+    if BASE:
+        doc = doc.replace(f'"{BASE}{SITE_URL}', f'"{SITE_URL}')
+    target.write_text(doc, encoding="utf-8")
+
+
+def crumbs(*parts):
+    out = []
+    for i, (label, href) in enumerate(parts):
+        if i:
+            out.append("<span>/</span>")
+        out.append(f'<a href="{href}">{esc(label)}</a>' if href else f'<span class="now">{esc(label)}</span>')
+    return f'<nav class="crumbs rv" aria-label="Você está em">{"".join(out)}</nav>'
+
+
+# ------------------------------------------------------------------ componentes
+def project_card(p):
+    return f"""<a class="pcard rv" href="/{p['slug']}">
+<span class="frame static">{FRAME}</span>
+{lottie("card", "frame-l", "data-play=hover-once")}
+{lottie("lines", "spk a", "data-play=hover")}{lottie("lines", "spk b", "data-play=hover")}
+<span class="pimg"><img src="{img(p.get('imagem1'))}" alt="{esc(p.get('imagem1_alt',''))}" loading="lazy"><span class="label">{esc(p.get('rotulo',''))}</span></span>
+<span class="pinfo"><h3>{esc(p['titulo'])}</h3><p>{esc(p.get('descricao',''))}</p></span>
+</a>"""
+
+
+def article_card(a, hidden=False):
+    c = cats(a.get("categorias"))
+    return f"""<a class="post rv" href="/conteudos/{a['slug']}" data-cats="{esc('|'.join(c))}"{' hidden' if hidden else ''}>
+<span class="frame">{FRAME}</span>
+<img class="cover" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}" loading="lazy">
+<span class="meta"><span class="tag">{esc(a.get('tag') or (c[0] if c else ''))}</span><span class="read">{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_curta(a['_d'])}</time></span>
+<h3>{esc(a['titulo'])}</h3>
+<p class="sum">{esc(a.get('resumo',''))}</p>
+<span class="go">Ler post →</span>
+</a>"""
+
+
+def book_card(b):
+    c = cats(b.get("categorias"))
+    return f"""<a class="post book rv" href="/conteudos/{b['slug']}" data-cats="{esc('|'.join(c))}">
+<span class="frame">{FRAME}</span>
+<img class="bcover" src="{img(b.get('capa'))}" alt="Capa do livro {esc(b['titulo'])}" loading="lazy">
+<span class="binfo"><span class="cats">{esc(', '.join(c))}</span>
+<h3>{esc(b['titulo'])}</h3>
+<p class="author">{esc(b.get('autor',''))}</p>
+<p class="sum">{esc(b['body'])}</p>
+<span class="go">Ver livro →</span></span>
+</a>"""
+
+
+def figma_card(f):
+    return f"""<a class="post fig rv" href="{esc(f.get('link_figma') or '/conteudos/' + f['slug'])}" target="_blank" rel="noopener">
+<span class="frame">{FRAME}</span>
+<img class="cover" src="{img(f.get('capa'))}" alt="{esc(f['titulo'])}" loading="lazy">
+<h3>{esc(f['titulo'])}</h3>
+<p class="sum">{esc(f['body'])}</p>
+<span class="go">Abrir no Figma →</span>
+</a>"""
+
+
+def contact_form():
+    return f"""<form class="form rv" action="https://formsubmit.co/{CFG['email']}" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Nova mensagem pelo portfólio">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="text" name="nome" placeholder="Seu Nome" required aria-label="Seu nome">
+<input type="email" name="email" placeholder="Endereço de E-mail" required aria-label="Seu e-mail">
+<textarea name="mensagem" placeholder="Mensagem" required aria-label="Mensagem"></textarea>
+<button type="submit">Enviar</button>
+<p class="form-msg" role="status"></p>
+</form>"""
+
+
+# ------------------------------------------------------------------ páginas
+def build_home():
+    feat = [p for p in projetos if yes(p.get("destaque"))][:4]
+    st = [("+2,5 mi de trabalha&shy;dores", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
+          ("R$ 1M em edital", "orange", 24, 446, -7, 468), (PIN + "Brasil, RS Remoto", "blue", 138, 504, 115, 528),
+          ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778)]
+    stickies = "".join(f'<div class="sticky rv rv-s" style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;background:var(--{c})">{t}</div>' for t, c, x, y, mx, my in st)
+    body = f"""
+<section class="hero">
+  <div class="hero-in">
+    {lottie("hero", "doodle", "data-play=load")}
+    <h1 class="rv">Olá, sou o Vinícius</h1>
+    <p class="role rv">Product Designer (UX/UI)<br>+2,5 mi de trabalhadores na plataforma</p>
+    <div class="sts">
+      <div class="sticky st2 rv rv-s">👋</div>
+      <div class="sticky st1 rv rv-s">Disponível para contratação</div>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec" id="sobre">
+  {sec_title("Sobre")}
+  <div class="about-grid">
+    <div class="me">
+      {lottie("lines", "rays", "data-play=view")}
+      <img class="photo rv" src="/assets/img/bxTwnywPCCUH3K2gcZp6jXOJM4.jpg" alt="Foto do Vinícius">
+      {lottie("arrow", "arrow", "data-play=view")}
+      <p class="me-lbl rv">Esse sou eu</p>
+      {stickies}
+    </div>
+    <div class="about-col">
+      <div class="blk rv"><h3>Links</h3>{socials(["LinkedIn", "Figma", "Currículo em PDF"])}</div>
+      <div class="blk rv"><h3>Habilidades</h3><div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in ["Discovery","UX Research","Product Strategy","Usabilidade","Design Systems","Acessibilidade","Métricas de produto"])}</div></div>
+      <div class="blk"><h3 class="rv">Experiência</h3>
+        <div class="job rv"><h4>Uhuu.com</h4><p class="meta"><b>Product Designer</b><span>2026 - Atualmente</span></p><p>Único Product Designer do e-commerce de ingressos: Nova Experiência, autenticação e Design System criado do zero.</p></div>
+        <div class="job rv"><h4>SESI-RS</h4><p class="meta"><b>Product Designer (UX/UI)</b><span>2023 - 2026</span></p><p>Liderei o UX do Mentis360 (edital de R$ 1 mi, entregue ao SESI Nacional), app Meu SESI RS e 4 design systems, com pesquisa em campo.</p></div>
+        <div class="cv rv">{txt_link("Baixar Currículo", CFG["curriculo"], True)}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec" id="projetos">
+  {sec_title("Projetos")}
+  <div class="pcards">{''.join(project_card(p) for p in feat)}</div>
+  <div class="center-cta rv">{txt_link("Ver todos os projetos", "/projetos")}</div>
+</section>
+
+<section class="home-sec" id="contato">
+  {sec_title("Contato")}
+  <div class="contact wrap">
+    <a class="mail rv" href="mailto:{CFG['email']}">{CFG['email']}</a>
+    <div class="rv">{socials()}</div>
+    {contact_form()}
+  </div>
+</section>
+
+<section class="home-sec" id="conteudos">
+  {sec_title("Conteúdos")}
+  <p class="wrap rv" style="text-align:center;font-size:24px;line-height:1.2;color:var(--muted);margin-top:40px">{esc(CFG['sub_conteudos'])}</p>
+  <div class="posts">{''.join(article_card(a) for a in artigos[:3])}</div>
+  <div class="center-cta rv">{txt_link("Ver mais", "/conteudos")}</div>
+</section>
+"""
+    page("/", CFG["titulo"], body, current="/")
+
+
+def build_projetos():
+    body = f"""<div class="wrap page-head">{crumbs(("Início", "/"), ("Projetos", None))}
+<h1 class="rv">Projetos</h1><p class="sub rv">Os melhores projetos selecionados</p></div>
+<div class="pcards" style="margin-top:150px">{''.join(project_card(p) for p in projetos)}</div>"""
+    page("/projetos", "Projetos", body, current="/projetos")
+
+    for p in projetos:
+        secs = (p["body"].split("<!-- secao -->") + ["", "", ""])[:3]
+        i = lambda k: (f'<img class="proj-img rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}" loading="lazy">' if p.get(f"imagem{k}") else "")
+        pair = ""
+        if p.get("imagem3") or p.get("imagem4"):
+            pair = '<div class="proj-pair">' + "".join(
+                f'<img class="rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}" loading="lazy">'
+                for k in (3, 4) if p.get(f"imagem{k}")) + "</div>"
+        hero = f'<img class="proj-hero rv" src="{img(p.get("imagem1"))}" alt="{esc(p.get("imagem1_alt",""))}">' if p.get("imagem1") else ""
+        body = f"""<article class="wrap detail proj">{crumbs(("Projetos", "/projetos"), (p['slug'], None))}
+<h1 class="rv">{esc(p['titulo'])}</h1><p class="lead rv">{esc(p.get('descricao',''))}</p>
+{hero}
+<div class="rich rv">{md(secs[0])}</div>
+{i(2)}{pair}
+<div class="rich rv">{md(secs[1])}</div>
+{i(5)}
+<div class="rich rv">{md(secs[2])}</div>
+</article>"""
+        page(f"/{p['slug']}", f"{p['titulo']} - Projeto", body, desc=p.get("descricao"), current="/projetos",
+             image=img(p.get("imagem1")) if p.get("imagem1", "").endswith((".jpg", ".png", ".webp")) else None)
+
+
+def pills(items, fixed):
+    counts = {}
+    for it in items:
+        for c in cats(it.get("categorias")):
+            counts[c] = counts.get(c, 0) + 1
+    order = fixed + sorted(c for c in counts if c not in fixed)
+    out = [f'<button class="pill on" type="button" data-cat="">Todos <span class="n">{len(items)}</span></button>']
+    out += [f'<button class="pill" type="button" data-cat="{esc(c)}">{esc(c)} <span class="n">{counts.get(c,0)}</span></button>' for c in order if counts.get(c)]
+    return f'<div class="pills" role="group" aria-label="Filtrar por categoria">{"".join(out)}</div>'
+
+
+def build_conteudos():
+    body = f"""<div class="wrap page-head">{crumbs(("Início", "/"), ("Conteúdos", None))}
+<h1 class="rv">Conteúdos</h1><p class="sub rv" data-sub-="{esc(CFG['sub_conteudos'])}" data-sub-figma="Arquivos que eu fiz no Figma e deixo de graça na Figma Community. É só abrir e duplicar." data-sub-livros="Livros que me ajudaram a pensar melhor como designer, e por que eu recomendo cada um.">{esc(CFG['sub_conteudos'])}</p>
+<div class="tabs-box rv">
+<div class="tabs" role="tablist">
+<button class="tab on" role="tab" type="button" data-aba="">Artigos</button>
+<button class="tab" role="tab" type="button" data-aba="figma">Arquivos Figma</button>
+<button class="tab" role="tab" type="button" data-aba="livros">Livros que recomendo</button>
+</div>
+<div class="panel-pills" data-for="">{pills(artigos, ART_CATS)}</div>
+<div class="panel-pills" data-for="livros" hidden>{pills(livros, BOOK_CATS)}</div>
+</div></div>
+<div class="panel" data-aba=""><div class="posts">{''.join(article_card(a) for a in artigos)}</div></div>
+<div class="panel" data-aba="figma" hidden><div class="posts">{''.join(figma_card(f) for f in figma)}</div></div>
+<div class="panel" data-aba="livros" hidden><div class="posts">{''.join(book_card(b) for b in livros)}</div></div>"""
+    page("/conteudos", "Conteúdos", body, desc=CFG["sub_conteudos"], current="/conteudos")
+
+    for a in artigos:
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Artigos", "/conteudos"))}
+<h1 class="rv">{esc(a['titulo'])}</h1>
+<img class="art-cover rv" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}">
+<div class="art-info rv"><p class="cats-line">{esc(a.get('categorias',''))}</p>
+<p class="dl"><span>{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_longa(a['_d'])}</time></p>
+<p class="lead" style="margin-top:8px">{esc(a.get('resumo',''))}</p></div>
+<div class="rich">{md(a['body'])}</div>
+</article>"""
+        page(f"/conteudos/{a['slug']}", f"{a['titulo']} | Conteúdos", body, desc=a.get("resumo"),
+             current="/conteudos", image=img(a.get("capa")), og_type="article")
+
+    for b in livros:
+        amz = b.get("link_amazon", "")
+        btn = f'<a class="btn-amz" href="{esc(amz)}" target="_blank" rel="noopener sponsored">Comprar na Amazon →</a>' if amz else ""
+        video = ""
+        if b.get("video_embed"):
+            video = f"""<section class="bsec rv"><h2>Meu vídeo sobre o livro</h2>
+<div class="video"><iframe src="{esc(b['video_embed'])}" title="Vídeo do Vinícius sobre {esc(b['titulo'])} no LinkedIn" loading="lazy" allowfullscreen></iframe></div>
+{f'<a class="acc-link" href="{esc(b["video_linkedin"])}" target="_blank" rel="noopener">Abrir no LinkedIn →</a>' if b.get('video_linkedin') else ''}</section>"""
+        about = f"""<section class="bsec rv"><h2>Quem escreveu</h2><p class="who">{esc(b.get('autor',''))}</p><p>{esc(b.get('sobre_o_autor',''))}</p></section>""" if b.get("sobre_o_autor") else ""
+        cta = f'<section class="cta-box rv"><h2>Ficou com vontade de ler?</h2>{btn}</section>' if amz else ""
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Livros", "/conteudos?aba=livros"))}
+<h1 class="rv">{esc(b['titulo'])}</h1><p class="lead rv">{esc(b.get('autor',''))}</p>
+<div class="book-top rv"><img class="bcover" src="{img(b.get('capa'))}" alt="Capa do livro {esc(b['titulo'])}">
+<div><p class="cats-line">{esc(b.get('categorias',''))}</p><h2>Por que eu recomendo</h2><div class="rich" style="margin-top:0">{md(b['body'])}</div>{btn}</div></div>
+{about}{video}{cta}
+</article>"""
+        page(f"/conteudos/{b['slug']}", f"{b['titulo']} | Livros que recomendo", body, desc=b["body"][:160],
+             current="/conteudos", image=img(b.get("capa")))
+
+    for f in figma:
+        link = f.get("link_figma", "")
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Arquivos Figma", "/conteudos?aba=figma"))}
+<h1 class="rv">{esc(f['titulo'])}</h1>
+{f'<img class="fig-cover rv" src="{img(f.get("capa"))}" alt="{esc(f["titulo"])}">' if f.get('capa') else ''}
+<div class="rich rv">{md(f['body'])}</div>
+{f'<a class="btn-amz rv" href="{esc(link)}" target="_blank" rel="noopener">Abrir no Figma →</a>' if link else ''}
+</article>"""
+        page(f"/conteudos/{f['slug']}", f"{f['titulo']} | Arquivos Figma", body, desc=f["body"][:160],
+             current="/conteudos", image=img(f.get("capa")))
+
+
+def build_sobre():
+    S = json.loads((CONTENT / "sobre.json").read_text(encoding="utf-8"))
+    st = "".join(f'<div class="sticky rv rv-s" style="--x:{s["x"]}px;--y:{s["y"]}px;--mx:{s["mx"]}px;--my:{s["my"]}px;--r:{s.get("r",0)}deg;background:var(--{s["cor"]})">{s["texto"]}</div>'
+                 for s in S["stickies"])
+    xp = "".join(f"""<div class="xp rv"><img src="{img(j['logo'])}" alt="{esc(j['empresa'])}" loading="lazy"><div class="job"><h4>{esc(j['empresa'])}</h4>
+<p class="meta"><b>{esc(j['cargo'])}</b><span>{esc(j['periodo'])}</span></p>{j['html']}</div></div>""" for j in S["experiencia"])
+    comp = "".join(f'<div class="comp rv"><h3>{esc(c[0])}</h3><p>{esc(c[1])}</p></div>' for c in S["competencias"])
+    edu = "".join(f"""<div class="edu rv"><img src="{img(e['logo'])}" alt="" loading="lazy"><div><h3>{esc(e['escola'])}</h3>
+<p class="meta"><b>{esc(e['curso'])}</b><span>{esc(e['periodo'])}</span></p></div></div>""" for e in S["formacao"])
+    cv = txt_link("Baixar Currículo", CFG["curriculo"], True)
+    body = f"""<div class="wrap sobre-wrap">{crumbs(("Início", "/"), ("Sobre", None))}
+<h1 class="rv sobre-h1">{esc(S['nome'])}</h1>
+<div class="sobre-img rv"><img src="{img(S['foto'])}" alt="{esc(S.get('foto_alt',''))}">{lottie("lines", "fx", "data-play=view")}</div>
+<div class="sobre-st">{st}</div>
+<section class="sobre-sec"><h2 class="rv">Sobre mim</h2><div class="rich rv">{S['sobre_html']}</div>
+<div class="chips rv" style="margin-top:32px">{''.join(f'<span class="chip">{esc(c)}</span>' for c in S['habilidades'])}</div></section>
+<section class="sobre-sec" style="margin-top:200px"><div class="head rv"><h2>Experiência</h2>{cv}</div>{xp}</section>
+<section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Competências</h2>{cv}</div>{comp}</section>
+<section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Formação selecionada</h2>{cv}</div>{edu}</section>
+<section class="sobre-sec" style="margin-top:140px" id="contato"><h2 class="rv">Faça Contato</h2>
+<div class="contact" style="text-align:left;margin-top:48px"><a class="mail rv" href="mailto:{CFG['email']}">{CFG['email']}</a>
+<div class="rv" style="margin-top:24px">{socials()}</div>{contact_form()}</div></section>
+</div>"""
+    page("/sobre", "Sobre", body, desc=S["descricao"], current="/sobre",
+         image=img(S["foto"]))
+
+
+def build_404():
+    body = f"""<div class="nf"><h1>404</h1><p>Essa página não existe.</p>{txt_link("Voltar para o início", "/")}</div>"""
+    page("/404", "404", body, desc="Página não encontrada.")
+
+
+def build_search_and_sitemap():
+    def plain(s):
+        s = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", s)
+        s = re.sub(r"<[^>]+>|[#*_>|`\[\]()-]", " ", s)
+        return re.sub(r"\s+", " ", s).strip()[:1500]
+    idx = [{"t": "Início", "u": "/", "x": "Product Designer UX UI Vinícius"},
+           {"t": "Projetos", "u": "/projetos", "x": ""},
+           {"t": "Conteúdos", "u": "/conteudos", "x": "artigos livros figma"},
+           {"t": "Sobre", "u": "/sobre", "x": "experiência formação currículo"}]
+    idx += [{"t": p["titulo"], "u": f"/{p['slug']}", "x": plain(p.get("descricao", "") + " " + p["body"])} for p in projetos]
+    idx += [{"t": a["titulo"], "u": f"/conteudos/{a['slug']}", "x": plain(a.get("resumo", "") + " " + a.get("categorias", "") + " " + a["body"])} for a in artigos]
+    idx += [{"t": b["titulo"], "u": f"/conteudos/{b['slug']}", "x": plain(b.get("autor", "") + " " + b["body"])} for b in livros]
+    idx += [{"t": f["titulo"], "u": f"/conteudos/{f['slug']}", "x": plain(f["body"])} for f in figma]
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets" / "search.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+
+    urls = [i["u"] for i in idx]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml += [f"<url><loc>{SITE_URL}{u if u.endswith('/') else u + '/'}</loc></url>" for u in urls]
+    xml.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(xml), encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("icons"))
+    (OUT / ".nojekyll").write_text("")
+    if CFG.get("dominio"):
+        (OUT / "CNAME").write_text(CFG["dominio"] + "\n")
+    build_home(); build_projetos(); build_conteudos(); build_sobre(); build_404(); build_search_and_sitemap()
+    agendados = [a for a in artigos_todos if a["_d"] and a["_d"] > TODAY]
+    print(f"Site gerado em {OUT}: {len(projetos)} projetos, {len(artigos)} artigos, {len(livros)} livros, {len(figma)} arquivos Figma.")
+    if agendados:
+        print("Agendados (aparecem sozinhos na data):", ", ".join(f"{a['slug']} ({a['data']})" for a in agendados))
+    if "--serve" in sys.argv:
+        import functools, http.server
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
+        print("Abra http://localhost:8000" + (BASE or "") + "/")
+        if BASE:
+            print("Dica: para testar localmente, rode com base vazia: BASE= python3 build.py --serve")
+        http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()
+
+
+if __name__ == "__main__":
+    if os.environ.get("BASE") is not None:
+        BASE = os.environ["BASE"].rstrip("/")
+    main()
