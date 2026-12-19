@@ -124,7 +124,7 @@ def sec_title(text, tag="h2"):
 def txt_link(text, href, ext=False):
     t = ' target="_blank" rel="noopener"' if ext else ""
     return (f'<a class="txt-link" href="{esc(href)}"{t}><span>{esc(text)}</span>'
-            f'{lottie("lines", "fx", "data-play=hover")}{lottie("underline", "ul", "data-play=hover-once")}</a>')
+            f'{lottie("lines", "fx", "data-play=loop")}{lottie("underline", "ul", "data-play=hover-once data-speed=2")}</a>')
 
 
 # ------------------------------------------------------------------ conteúdo
@@ -334,8 +334,8 @@ def crumbs(*parts):
 def project_card(p):
     return f"""<a class="pcard rv" href="/{p['slug']}">
 <span class="frame static">{FRAME}</span>{FRAME_M}
-{lottie("card", "frame-l", "data-play=hover-once")}
-{lottie("lines", "spk a", "data-play=hover")}{lottie("lines", "spk b", "data-play=hover")}
+{lottie("card", "frame-l", "data-play=hover-loop")}
+
 <span class="pimg"><img src="{img(p.get('imagem1'))}" alt="{esc(p.get('imagem1_alt',''))}" loading="lazy"><span class="label">{esc(p.get('rotulo',''))}</span></span>
 <span class="pinfo"><h3>{esc(p['titulo'])}</h3><p>{esc(p.get('descricao',''))}</p></span>
 </a>"""
@@ -413,7 +413,7 @@ def build_home():
   {sec_title("Sobre")}
   <div class="about-grid">
     <div class="me">
-      {lottie("lines", "rays", "data-play=view")}
+      {lottie("lines", "rays", "data-play=loop")}
       <img class="photo rv" src="/assets/img/bxTwnywPCCUH3K2gcZp6jXOJM4.jpg" alt="Foto do Vinícius">
       {lottie("arrow", "arrow", "data-play=view")}
       <p class="me-lbl rv">Esse sou eu</p>
@@ -526,7 +526,7 @@ def opcoes_conteudo():
     """Os 3 cards de tipo de conteúdo (página /conteudos e seção da home)."""
     qtd = {"artigos": (len(artigos), "artigo", "artigos"), "arquivos-figma": (len(figma), "arquivo", "arquivos"),
            "livros": (len(livros), "livro", "livros")}
-    ico = {"artigos": "article", "arquivos-figma": "s-figma-logo", "livros": "book-open"}
+    ico = {"artigos": "article", "arquivos-figma": "figma-logo", "livros": "book-open"}
     ver = {"artigos": "Ver artigos", "arquivos-figma": "Ver arquivos", "livros": "Ver livros"}
     return "".join(f"""<a class="post opt rv" data-d="{0.1 * i:.1f}" href="/conteudos/{slug}">
 <span class="frame">{FRAME}</span>
@@ -642,7 +642,7 @@ def build_sobre():
     fim = f'<div class="cv-end">{cv}</div>'
     body = f"""<div class="wrap sobre-wrap">{crumbs(("Início", "/"), ("Sobre", None))}
 <h1 class="rv sobre-h1">{esc(S['nome'])}</h1>
-<div class="sobre-img rv"><img src="{img(S['foto'])}" alt="{esc(S.get('foto_alt',''))}">{lottie("lines", "fx", "data-play=view")}</div>
+<div class="sobre-img rv"><img src="{img(S['foto'])}" alt="{esc(S.get('foto_alt',''))}">{lottie("lines", "fx", "data-play=loop")}</div>
 <div class="sobre-st">{st}</div>
 <section class="sobre-sec"><h2 class="rv">Sobre mim</h2><div class="rich rv">{S['sobre_html']}</div>
 <div class="chip-rows">{chip_rows}</div></section>

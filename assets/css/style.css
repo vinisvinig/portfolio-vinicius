@@ -76,8 +76,8 @@ main{min-height:100vh;padding-bottom:180px}
 .sec-title h2{font-size:32px;line-height:1.2}
 .sec-title svg{width:87px;height:5px}
 .txt-link{display:inline-flex;align-items:flex-start;gap:0;font:400 24px/1.2 "Gaegu Bold",sans-serif;color:var(--text);position:relative;padding-bottom:6px}
-.txt-link .fx{position:absolute;left:calc(100% - 11px);top:-23px;width:32px;height:43px}
-.txt-link .ul{position:absolute;left:0;bottom:-10px;width:calc(100% - 26px);height:18px;opacity:0}
+.txt-link .fx{position:absolute;left:calc(100% - 4px);top:-23px;width:26px;height:35px;transform:rotate(119deg)}
+.txt-link .ul{position:absolute;left:2px;bottom:-5px;width:calc(100% - 8px);height:18px;opacity:0}
 .txt-link:hover .ul{opacity:1}
 .chips{display:flex;flex-wrap:wrap;gap:16px}
 .chip{border:2px solid var(--text);border-radius:16px;padding:6px 14px;font:700 24px/1.2 "Gaegu",sans-serif}
@@ -88,7 +88,7 @@ main{min-height:100vh;padding-bottom:180px}
 .sticky.dragging{cursor:grabbing}
 .socials{display:flex;gap:12px}
 .soc{width:40px;height:40px;display:block;color:var(--text);border-radius:16px}
-.soc-in{position:relative;display:block;width:100%;height:100%;border:2px solid var(--text);border-radius:36.29%}
+.soc-in{position:relative;display:block;width:100%;height:100%;border:2px solid var(--text);border-radius:16px}
 .soc .ic,.soc .arr{position:absolute;inset:0;display:grid;place-items:center}
 .soc svg{width:24px;height:24px}
 .soc .arr{opacity:0;transform:scale(.667)}
@@ -109,7 +109,7 @@ main{min-height:100vh;padding-bottom:180px}
 .about-grid{display:grid;grid-template-columns:1fr 375px;gap:30px;margin-top:100px;width:min(720px,100% - 48px);margin-left:auto;margin-right:auto}
 .me{position:relative;height:960px}
 .me .photo{position:absolute;left:96px;top:45px;width:119px;height:119px;border-radius:50%;object-fit:cover}
-.me .rays{position:absolute;left:79px;top:13px;width:48px;height:53px}
+.me .rays{position:absolute;left:87px;top:17px;width:32px;height:43px;transform:rotate(26deg)}
 .me .arrow{position:absolute;left:61px;top:157px;width:69px;height:81px}
 .me .me-lbl{position:absolute;left:130px;top:210px;font:700 32px/1.2 "Gaegu",sans-serif}
 .me .sticky{width:130px;height:130px}
@@ -134,11 +134,8 @@ main{min-height:100vh;padding-bottom:180px}
 .pcard .frame{position:absolute;inset:-9px -5px -9px -11px;pointer-events:none}
 .pcard .frame svg{width:100%;height:100%}
 .pcard .frame-m{display:none}
-.pcard .frame-l{position:absolute;left:-40px;top:-30px;width:780px;height:356px;pointer-events:none;opacity:0}
-.pcard .spk{position:absolute;width:32px;height:43px;pointer-events:none;opacity:0}
-.pcard .spk.a{left:-28px;top:-34px}
-.pcard .spk.b{right:-28px;top:-30px;transform:scaleX(-1)}
-.pcard:hover .frame-l,.pcard:hover .spk{opacity:1}
+.pcard .frame-l{position:absolute;left:-31px;top:-56px;width:776px;height:355px;pointer-events:none;opacity:0}
+.pcard:hover .frame-l{opacity:1}
 .pcard:hover .frame.static{opacity:0}
 .pcard .pimg{position:relative;width:268px;height:268px;margin:8px;flex:none;overflow:hidden}
 .pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.25,1,.4,1)}
@@ -152,14 +149,14 @@ main{min-height:100vh;padding-bottom:180px}
 /* Contato */
 .contact{margin-top:100px;text-align:center}
 .mail{font:300 38px/1.2 "Gaegu",sans-serif;display:inline-block}
-.mail:hover{color:var(--accent)}
+.mail:hover{text-decoration:underline}
 .contact .socials{justify-content:center;margin-top:24px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:100px;text-align:left}
-.form input,.form textarea{width:100%;border:2px solid var(--text);border-radius:16px;background:#fff;padding:12px 16px;font:400 20px/1.3 "Gaegu Regular",sans-serif;color:var(--text);outline:none;transition:box-shadow .2s}
+.form input,.form textarea{width:100%;border:2px solid var(--text);border-radius:16px;background:#fff;padding:12px 16px;font:400 20px/1.3 "Gaegu Regular",sans-serif;color:var(--text);outline:none;transition:border-color .2s}
 .form input{height:50px}
 .form textarea{grid-column:1/-1;height:100px;resize:vertical}
 .form input::placeholder,.form textarea::placeholder{color:#b8bbd2}
-.form input:focus,.form textarea:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.form input:focus,.form textarea:focus{border-color:#8774ff}
 .form button{grid-column:1/-1;height:40px;border:0;border-radius:16px;background:var(--text);color:#fff;font:400 20px/28px "Gaegu Regular",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
 .form button:hover{background:#333}
 .form button:active{transform:scale(.98)}
@@ -204,15 +201,14 @@ main{min-height:100vh;padding-bottom:180px}
 .panel[hidden]{display:none}
 .panel .posts{margin-top:100px}
 .post[hidden]{display:none}
-.posts.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;width:1040px;max-width:calc(100% - 48px);margin-left:auto;margin-right:auto;align-items:stretch}
-.post.opt{display:flex;flex-direction:column;gap:24px;padding:32px 28px;width:auto;max-width:none}
+.posts.opts{gap:48px}
+.post.opt{display:flex;flex-direction:row;align-items:center;gap:32px;padding:36px 40px}
 .opt-ic{flex:none;width:72px;height:72px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
 .opt-ic svg{width:36px;height:36px}
 .opt-tx{display:flex;flex-direction:column;flex:1}
 .post.opt h2{font-size:26px;line-height:1.2}
-@media (max-width:1099px){.posts.opts{grid-template-columns:minmax(0,1fr);width:680px}}
 .post.opt .sum{margin-top:8px}
-.opt-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px;flex-wrap:wrap}
+.opt-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .opt-ft .n{font:700 14px/1.2 Poppins,sans-serif;letter-spacing:1.4px;color:var(--muted);padding:2px 6px;background:#f7f7f9;border:1px solid #ececf1;border-radius:4px}
 .post.opt .go{margin-top:0}
 
@@ -355,7 +351,7 @@ main{min-height:100vh;padding-bottom:180px}
   .cont-head{padding-top:140px}
   .cont-head+.panel .posts{margin-top:32px}
   .pcard{flex-direction:column;width:284px;height:auto;padding-bottom:16px}
-  .pcard .frame.static,.pcard .spk{display:none}
+  .pcard .frame.static{display:none}
   .pcard .frame-m{display:block;position:absolute;left:-3px;top:-9px;width:291px;height:352px;pointer-events:none}
   .pcard .frame-m svg{position:absolute}
   .pcard .frame-m .fa{left:0;top:7px;width:291px;height:344px}
@@ -372,8 +368,7 @@ main{min-height:100vh;padding-bottom:180px}
   .tabs{gap:14px 30px}
   .post{padding:32px 28px 34px;width:100%;max-width:none;margin:0}
   .post .frame{inset:0}
-  .posts.opts{width:auto;max-width:none;gap:48px}
-  .post.opt{gap:20px;padding:32px 28px 34px}
+  .post.opt{flex-direction:column;align-items:flex-start;gap:20px;padding:32px 28px 34px}
   .opt-ic{width:64px;height:64px}.opt-ic svg{width:32px;height:32px}
   .post.opt h2{font-size:24px}
   .posts{padding:0 24px}

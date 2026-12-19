@@ -199,7 +199,16 @@
       anim.addEventListener("DOMLoaded", function () {
         var last = anim.totalFrames - 1;
         if (reduce) { anim.goToAndStop(last, true); return; }
+        var sp = parseFloat(el.getAttribute("data-speed") || "1"); if (sp !== 1) anim.setSpeed(sp);
         if (mode === "load") anim.play();
+        else if (mode === "loop") {
+          // como o componente Lottie do Framer: fica repetindo (tracinhos "vivos")
+          anim.loop = true;
+          if (!io) return anim.play();
+          new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) anim.play(); else anim.pause();
+          }).observe(el);
+        }
         else if (mode === "view") {
           if (!io) return anim.play();
           var o = new IntersectionObserver(function (es) {
@@ -210,7 +219,8 @@
           anim.goToAndStop(mode === "hover" ? last : 0, true);
           var host = el.closest("a, button, .pcard") || el.parentElement;
           host.addEventListener("mouseenter", function () { anim.goToAndPlay(0, true); });
-          if (mode === "hover-once") host.addEventListener("mouseleave", function () { anim.goToAndStop(0, true); });
+          if (mode === "hover-loop") anim.loop = true;  // componente Lottie do Framer repete por padrão
+          if (mode === "hover-once" || mode === "hover-loop") host.addEventListener("mouseleave", function () { anim.goToAndStop(0, true); });
         }
       });
     });
