@@ -4,7 +4,7 @@ autor: Jia Jiang
 categorias: Comportamento e comunicação, Criatividade e carreira
 ordem: 13
 capa: uGVSDGWvfjXARdDxLMwjQCpXpo.jpg
-link_amazon: https://www.amazon.com.br/s?k=Sem+medo+da+rejei%C3%A7%C3%A3o+Jia+Jiang&i=stripbooks&tag=vinisvinig-20
+link_amazon: https://link.amazon/B0iJjK4wD
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7523761632964100096/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7523761632964100096
 sobre_o_autor: Empreendedor nascido na China que vive nos Estados Unidos. Fez 100 dias de pedidos para ser rejeitado de propósito, o que virou um TED Talk e depois este livro.
