@@ -82,7 +82,7 @@
       var e = enter.split(",").map(parseFloat);
       init = { x: e[0], y: e[1], r: e[2], s: 1, o: e[3] };
     }
-    if (reduce || !io) init = base;
+    if (reduce || !io || !el.classList.contains("rv")) init = base;
     el._m = new Mover(el, init, base);
     return el._m;
   }

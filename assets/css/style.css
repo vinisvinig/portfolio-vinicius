@@ -19,7 +19,8 @@
   --w:720px; --ease:cubic-bezier(.44,0,.56,1);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;color:var(--text);font-family:"Gaegu Regular","Gaegu",system-ui,sans-serif;font-size:20px;line-height:1.4;
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle fill='%23eaeaf1' cx='3' cy='3' r='1.5'/%3E%3C/svg%3E") repeat;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -101,6 +102,10 @@ main{min-height:100vh;padding-bottom:180px}
 .hero .st1{width:130px;height:130px;background:var(--green);left:357px;top:152px;--r:16deg}
 .hero .st2{width:130px;height:130px;background:var(--yellow);left:462px;top:57px;--r:-6deg;font:700 52px/1.2 Poppins,sans-serif}
 .home-sec{padding-top:200px}
+#projetos{padding-top:176px}
+#projetos .pcards{margin-top:108px}
+#contato{padding-top:207px}
+#conteudos{padding-top:183px}
 .about-grid{display:grid;grid-template-columns:1fr 375px;gap:30px;margin-top:100px;width:min(720px,100% - 48px);margin-left:auto;margin-right:auto}
 .me{position:relative;height:960px}
 .me .photo{position:absolute;left:96px;top:45px;width:119px;height:119px;border-radius:50%;object-fit:cover}
@@ -170,7 +175,7 @@ main{min-height:100vh;padding-bottom:180px}
 .post .cover{width:100%;height:240px;border-radius:10px;object-fit:cover;border:1px solid var(--text);transition:transform .4s var(--ease)}
 
 .post .meta{display:flex;align-items:center;gap:16px;margin-top:20px;min-height:28px;flex-wrap:wrap}
-.post .tag{font:700 14px/1.2 Poppins,sans-serif;letter-spacing:1.4px;color:var(--muted);padding:0 6px;margin-right:20px}
+.post .tag{font:700 14px/1.2 Poppins,sans-serif;letter-spacing:1.4px;color:var(--muted);padding:2px 6px;margin-right:20px;background:#f7f7f9;border:1px solid #ececf1;border-radius:4px}
 .post .read{font-size:18px;color:var(--muted)}
 .post h3{font-size:24px;line-height:1.2;margin-top:20px}
 .post .sum{margin-top:9px;font-size:20px;line-height:28px}
@@ -309,10 +314,17 @@ main{min-height:100vh;padding-bottom:180px}
   .hero .st1{left:calc(50% - 106px);top:143px}
   .hero .st2{left:calc(50% - 1px);top:48px}
   .home-sec{padding-top:120px}
+  #projetos{padding-top:186px}
+  #projetos .pcards{margin-top:110px}
+  #contato{padding-top:206px}
+  #conteudos{padding-top:228px}
+  .about-col .chips{margin:0 -16px 0 -15px}
   .sec-title svg{display:none}
+  #conteudos .sec-title svg{display:block;width:86px}
+  #conteudos .sec-title{gap:34px}
   .sec-title h2{font-size:26px}
   .about-grid{display:flex;flex-direction:column;align-items:center;margin-top:100px;gap:0;width:100%;padding:0 15px}
-  .me{width:288px;height:930px;order:-1}
+  .me{width:288px;height:1010px;order:-1}
   .me .sticky{left:var(--mx);top:var(--my)}
   .about-col{text-align:center;width:100%}
   .about-col h3{font-size:20px}
@@ -330,7 +342,7 @@ main{min-height:100vh;padding-bottom:180px}
   .pcard .pinfo p{display:none}
   .pcard h3{font-size:21px}
   .pcard .frame-l{display:none}
-  .mail{font-size:28px}
+  .mail{font-size:32px}
   .form{grid-template-columns:1fr;margin-top:60px}
   .tabs-box{margin-top:235px;padding:0}
   .tabs{gap:14px 30px}
@@ -352,7 +364,7 @@ main{min-height:100vh;padding-bottom:180px}
   .book-top h2,.bsec h2{font-size:20px}
   .book-top .bcover{width:200px}
   .video{height:640px}
-  .sobre-img{margin-top:120px;margin-left:-24px;margin-right:-24px}
+  .sobre-img{margin-top:182px;margin-left:-24px;margin-right:-24px}
   .sobre-img img{border-radius:0}
   .sobre-img .fx{display:none}
   .sobre-st{height:330px}
