@@ -235,19 +235,21 @@ main{min-height:100vh;padding-bottom:180px}
 .rich ul,.rich ol{padding-left:24px}
 .rich li+li{margin-top:0}
 .rich .sp{height:28px}
+.rich .sp0{height:20px;margin:0!important}
 .rich .lsp{display:block;height:48px}
 .rich .lgap{display:block;height:32px}
 .rich p+ul,.rich p+ol{margin-top:28px}
 .rich strong{font-family:"Gaegu Bold";font-weight:400}
 .rich a{color:var(--accent);text-decoration:underline}
 .rich img{width:100%;height:auto;border-radius:16px;margin:40px 0}
+.rich img.phone{width:196px;height:425px;object-fit:fill;margin:32px 0 24px}
 .rich table{width:100%;border-collapse:collapse;font-size:18px}
 .rich td,.rich th{border:1px solid #d7d8e2;padding:8px 12px;text-align:left;vertical-align:top}
 .rich th{font-family:"Gaegu Bold";font-weight:400;background:#f6f6fa}
-.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:76px}
-.proj-img{width:100%;height:400px;object-fit:cover;margin:100px 0}
+.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:126px;margin-bottom:-56px}
+.proj-img{width:100%;height:400px;object-fit:cover;margin:100px 0;border-radius:16px}
 .proj-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-84px 0 100px}
-.proj-pair img{width:100%;height:400px;object-fit:cover}
+.proj-pair img{width:100%;height:400px;object-fit:cover;border-radius:16px}
 .book-top{display:flex;gap:40px;margin-top:100px}
 .book-top .bcover{width:240px;flex:none;align-self:flex-start;border-radius:10px;border:2px solid var(--text)}
 .book-top h2{font-size:24px;margin:16px 0}
@@ -265,7 +267,7 @@ main{min-height:100vh;padding-bottom:180px}
 .fig-cover{width:100%;border-radius:10px;border:2px solid var(--text);margin-top:100px}
 
 /* Sobre */
-.detail.proj{padding-top:220px}
+.detail.proj{padding-top:226px}
 .detail.proj .crumbs .now{text-transform:capitalize}
 .sobre-wrap{padding-top:150px}
 .sobre-h1{font-size:44px;line-height:1.2;margin-top:64px;text-align:center}
@@ -387,9 +389,9 @@ main{min-height:100vh;padding-bottom:180px}
   .art-info{margin-top:70px}
   .rich h2{font-size:26px}
   .rich h3{font-size:20px}
-  .proj-hero{width:calc(100% + 48px);max-width:none;margin-left:-24px;height:700px;margin-top:110px}
-  .proj-img{height:400px;margin:144px 0 48px}
-  .proj-pair{grid-template-columns:1fr;gap:24px;margin:-24px 0 48px}
+  .proj-hero{width:calc(100% + 48px);max-width:none;margin-left:-24px;height:700px;margin-top:166px;margin-bottom:-56px}
+  .proj-img{height:400px;margin:100px 0 24px}
+  .proj-pair{grid-template-columns:1fr;gap:24px;margin:0 0 100px}
   .proj-pair img{height:400px}
   .book-top{flex-direction:column;margin-top:59px}
   .book-top h2,.bsec h2{font-size:20px}

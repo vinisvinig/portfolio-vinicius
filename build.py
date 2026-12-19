@@ -153,7 +153,7 @@ figma.sort(key=lambda f: f["slug"])
 figma.sort(key=lambda f: f["_d"] or dt.date.min, reverse=True)
 
 # ------------------------------------------------------------------ layout
-NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/conteudos"),
+NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/#conteudos"),
        ("Sobre", "user", "/sobre"), ("Contato", "envelope-simple-open", "/#contato")]
 LINKEDIN = "https://www.linkedin.com/in/vinicius-souza-girardi"
 SOCIAL = [("LinkedIn", "s-linkedin-logo", LINKEDIN),
@@ -182,7 +182,7 @@ def socials(which=None):
 def nav(current):
     btns = []
     for label, ic, href in NAV:
-        cur = " cur" if href == current or (current == "/conteudos" and href.startswith("/conteudos")) else ""
+        cur = " cur" if href == current or (current == "/conteudos" and href == "/#conteudos") else ""
         btns.append(f'<a class="nb{cur}" href="{href}" aria-label="{label}">{icon(ic)}<span class="lbl">{label}</span><span class="dot"></span></a>')
     btns.append(f'<button class="nb js-search" type="button" aria-label="Busca">{icon("magnifying-glass")}<span class="lbl">Busca</span><span class="dot"></span></button>')
     btns.append('<span class="sep"></span>')
@@ -391,9 +391,8 @@ def build_home():
 
 <section class="home-sec" id="conteudos">
   {sec_title("Conteúdos")}
-  <p class="wrap rv" style="text-align:center;font-size:24px;line-height:1.2;color:var(--muted);margin-top:40px">{esc(CFG['sub_conteudos'])}</p>
-  <div class="posts">{''.join(article_card(a) for a in artigos[:3])}</div>
-  <div class="center-cta rv">{txt_link("Ver mais", "/conteudos")}</div>
+  <p class="wrap rv" style="text-align:center;font-size:24px;line-height:1.2;color:var(--muted);margin-top:40px">Escolha o tipo de conteúdo que você quer ver.</p>
+  <div class="posts opts">{opcoes_conteudo()}</div>
 </section>
 """
     page("/", CFG["titulo"], body, current="/")
@@ -407,11 +406,12 @@ def build_projetos():
 
     for p in projetos:
         secs = (p["body"].split("<!-- secao -->") + ["", "", ""])[:3]
-        i = lambda k: (f'<img class="proj-img rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}" loading="lazy">' if p.get(f"imagem{k}") else "")
+        pos = lambda k: f' style="object-position:{esc(p[f"imagem{k}_pos"])}"' if p.get(f"imagem{k}_pos") else ""
+        i = lambda k: (f'<img class="proj-img rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}"{pos(k)} loading="lazy">' if p.get(f"imagem{k}") else "")
         pair = ""
         if p.get("imagem3") or p.get("imagem4"):
             pair = '<div class="proj-pair">' + "".join(
-                f'<img class="rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}" loading="lazy">'
+                f'<img class="rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}"{pos(k)} loading="lazy">'
                 for k in (3, 4) if p.get(f"imagem{k}")) + "</div>"
         hero = f'<img class="proj-hero rv" src="{img(p.get("imagem1"))}" alt="{esc(p.get("imagem1_alt",""))}">' if p.get("imagem1") else ""
         body = f"""<article class="wrap detail proj">{crumbs(("Projetos", "/projetos"), (p['slug'], None))}
@@ -451,38 +451,41 @@ SECOES = [  # as 3 páginas de Conteúdos, cada uma com só o seu tipo
 ]
 
 
-def build_conteudos():
-    cards = {"artigos": "".join(article_card(a) for a in artigos),
-             "arquivos-figma": "".join(figma_card(f) for f in figma),
-             "livros": "".join(book_card(b) for b in livros)}
-    for slug, nome, sub in SECOES:
-        body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), (nome, None))}
-<h1 class="rv">{esc(nome)}</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p></div>
-<div class="panel"><div class="posts">{cards[slug]}</div></div>"""
-        page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos")
-
-    # /conteudos = escolha entre os 3 tipos (links antigos ?aba=livros/figma vão direto para a página certa)
-    destino = {"livros": "livros", "figma": "arquivos-figma", "artigos": "artigos"}
+def opcoes_conteudo():
+    """Os 3 cards de tipo de conteúdo (página /conteudos e seção da home)."""
     qtd = {"artigos": (len(artigos), "artigo", "artigos"), "arquivos-figma": (len(figma), "arquivo", "arquivos"),
            "livros": (len(livros), "livro", "livros")}
     ico = {"artigos": "article", "arquivos-figma": "s-figma-logo", "livros": "book-open"}
     ver = {"artigos": "Ver artigos", "arquivos-figma": "Ver arquivos", "livros": "Ver livros"}
-    opcoes = "".join(f"""<a class="post opt rv" data-d="{0.1 * i:.1f}" href="/conteudos/{slug}">
+    return "".join(f"""<a class="post opt rv" data-d="{0.1 * i:.1f}" href="/conteudos/{slug}">
 <span class="frame">{FRAME}</span>
 <span class="opt-ic">{icon(ico[slug])}</span>
 <span class="opt-tx"><h2>{esc(nome)}</h2>
 <p class="sum">{esc(OPCAO_TXT[slug])}</p>
 <span class="opt-ft"><span class="n">{qtd[slug][0]} {qtd[slug][1] if qtd[slug][0] == 1 else qtd[slug][2]}</span><span class="go">{ver[slug]} →</span></span></span>
 </a>""" for i, (slug, nome, _) in enumerate(SECOES))
-    body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", None))}
-<h1 class="rv">Conteúdos</h1><p class="sub rv">Escolha o tipo de conteúdo que você quer ver.</p></div>
-<div class="panel"><div class="posts opts">{opcoes}</div></div>
-<script>(function(){{var q=new URLSearchParams(location.search),m={json.dumps(destino)},d=m[q.get("aba")];
-if(d)location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/");}})();</script>"""
+
+
+def build_conteudos():
+    cards = {"artigos": "".join(article_card(a) for a in artigos),
+             "arquivos-figma": "".join(figma_card(f) for f in figma),
+             "livros": "".join(book_card(b) for b in livros)}
+    for slug, nome, sub in SECOES:
+        body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), (nome, None))}
+<h1 class="rv">{esc(nome)}</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p></div>
+<div class="panel"><div class="posts">{cards[slug]}</div></div>"""
+        page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos")
+
+    destino = {"livros": "livros", "figma": "arquivos-figma", "artigos": "artigos"}
+    # /conteudos não existe mais como página: leva para a seção Conteúdos da home
+    # (links antigos ?aba=livros/figma vão direto para a página do tipo)
+    body = f"""<div class="wrap page-head"><h1>Conteúdos</h1><p class="sub"><a href="/#conteudos">Ver os tipos de conteúdo</a></p></div>
+<script>(function(){{var q=new URLSearchParams(location.search),m={json.dumps(destino)},d=m[q.get("aba")],B=window.SITE_BASE||"";
+location.replace(B+(d?"/conteudos/"+d+"/":"/#conteudos"));}})();</script>"""
     page("/conteudos", "Conteúdos", body, desc=CFG["sub_conteudos"], current="/conteudos")
 
     for a in artigos:
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Artigos", "/conteudos/artigos"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Artigos", "/conteudos/artigos"))}
 <h1 class="rv">{esc(a['titulo'])}</h1>
 <img class="art-cover rv" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}">
 <div class="art-info rv"><p class="cats-line">{esc(a.get('categorias',''))}</p>
@@ -503,7 +506,7 @@ if(d)location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/");}})();</script
 {f'<a class="acc-link" href="{esc(b["video_linkedin"])}" target="_blank" rel="noopener">Abrir no LinkedIn →</a>' if b.get('video_linkedin') else ''}</section>"""
         about = f"""<section class="bsec rv"><h2>Quem escreveu</h2><p class="who">{esc(b.get('autor',''))}</p><p>{esc(b.get('sobre_o_autor',''))}</p></section>""" if b.get("sobre_o_autor") else ""
         cta = f'<section class="cta-box rv"><h2>Ficou com vontade de ler?</h2>{btn}</section>' if amz else ""
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Livros", "/conteudos/livros"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Livros", "/conteudos/livros"))}
 <h1 class="rv">{esc(b['titulo'])}</h1><p class="lead rv">{esc(b.get('autor',''))}</p>
 <div class="book-top rv"><img class="bcover" src="{img(b.get('capa'))}" alt="Capa do livro {esc(b['titulo'])}">
 <div><p class="cats-line">{esc(b.get('categorias',''))}</p><h2>Por que eu recomendo</h2><div class="rich" style="margin-top:0">{md(b['body'])}</div>{btn}</div></div>
@@ -514,7 +517,7 @@ if(d)location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/");}})();</script
 
     for f in figma:
         link = f.get("link_figma", "")
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Arquivos Figma", "/conteudos/arquivos-figma"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Arquivos Figma", "/conteudos/arquivos-figma"))}
 <h1 class="rv">{esc(f['titulo'])}</h1>
 {f'<img class="fig-cover rv" src="{img(f.get("capa"))}" alt="{esc(f["titulo"])}">' if f.get('capa') else ''}
 <div class="rich rv">{md(f['body'])}</div>
@@ -567,7 +570,7 @@ def build_search_and_sitemap():
         return re.sub(r"\s+", " ", s).strip()[:1500]
     idx = [{"t": "Início", "u": "/", "x": "Product Designer UX UI Vinícius"},
            {"t": "Projetos", "u": "/projetos", "x": ""},
-           {"t": "Conteúdos", "u": "/conteudos", "x": "artigos arquivos figma livros"},
+           {"t": "Conteúdos", "u": "/#conteudos", "x": "artigos arquivos figma livros"},
            {"t": "Artigos", "u": "/conteudos/artigos", "x": "conteúdos artigos posts blog"},
            {"t": "Arquivos Figma", "u": "/conteudos/arquivos-figma", "x": "conteúdos figma community"},
            {"t": "Livros que recomendo", "u": "/conteudos/livros", "x": "conteúdos livros leitura"},
@@ -579,7 +582,7 @@ def build_search_and_sitemap():
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "search.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
 
-    urls = [i["u"] for i in idx]
+    urls = [i["u"] for i in idx if "#" not in i["u"]]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"<url><loc>{SITE_URL}{u if u.endswith('/') else u + '/'}</loc></url>" for u in urls]
     xml.append("</urlset>")

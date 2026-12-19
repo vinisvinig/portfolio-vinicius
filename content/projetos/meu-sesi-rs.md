@@ -7,10 +7,13 @@ ordem: 5
 imagem1: YE4JULre4sLuHLoeYiyVeCkmbXU.png
 imagem2: hS55Q7VQ9MxhSc23Md8HjJPnqfE.webp
 imagem2_alt: Destaque APP Meu SESI RS
+imagem2_pos: 50% 0%
 imagem3: 0CqQzT7RTocrN7U4X28qN4ydo.webp
 imagem3_alt: Unidades Meu SESI RS
+imagem3_pos: 50% 0%
 imagem4: ZtxnpbEkTaCKTm5dQTMXWViadwM.webp
 imagem4_alt: Perfil Meu SESI RS
+imagem4_pos: 50% 0%
 imagem5: aMcmLNYgDkkwW9fJPVGzCiRMhg.webp
 imagem5_alt: Meu SESI RS Arte
 ---
@@ -22,6 +25,8 @@ imagem5_alt: Meu SESI RS Arte
 **O que fiz:** Design Sprint, arquitetura e protótipo, com pesquisa e testes em campo.
 
 **Resultado:** MVP em 7 dias, testado com 300+ alunos da EJA, e 500+ downloads no primeiro dia.
+
+<p class="sp0"></p>
 
 Em um projeto de alta velocidade, utilizei a metodologia **Design Sprint** para conceber e lançar o Meu SESI RS, um aplicativo que centraliza todos os serviços da instituição. Atuei em todas as fases do projeto, desde a pesquisa inicial com colaboradores até os testes de usabilidade em campo com usuários reais, culminando em um lançamento com **mais de 500 downloads no primeiro dia** e alta adesão dos usuários. O sucesso do app foi tão significativo que se tornou a base para a **unificação de todos os serviços do Sistema FIERGS** (IEL, SESI, SENAI) em uma única plataforma.
 
@@ -243,6 +248,6 @@ Trabalhando em dupla com um designer sênior e colaborando com PO e QA, meu pape
 
 O aplicativo continua em constante evolução, com melhorias e atualizações regulares. Atualmente, estamos trabalhando na **adoção da identidade visual da FIERGS** e na **unificação de todos os serviços IEL, SESI e SENAI em uma única plataforma.** O sucesso do Meu SESI RS foi um dos principais catalisadores para essa decisão estratégica, provando que centralizar serviços em um app intuitivo facilita significativamente o acesso e aumenta o engajamento dos usuários. Essa unificação representa um marco na transformação digital do Sistema FIERGS, e o trabalho inicial que realizei no Meu SESI RS foi fundamental para essa conquista.
 
-![](/assets/img/tpEwokbnLB6t9xdZWqxJ9rVhUt4.png)
+<p><img class="phone" src="/assets/img/tpEwokbnLB6t9xdZWqxJ9rVhUt4.png" alt="Amostra da nova versão do app Meu SESI RS" loading="lazy"></p>
 
 *[Amostra da nova versão do app]*
