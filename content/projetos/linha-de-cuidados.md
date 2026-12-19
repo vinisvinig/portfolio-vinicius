@@ -42,6 +42,8 @@ O problema de produto passou a ser:
 
 *Como oferecer avaliação e acompanhamento em saúde mental dentro das indústrias, preservando a confidencialidade do trabalhador e dando aos profissionais de saúde uma estrutura eficiente para conduzir o cuidado?*
 
+<p class="sp"></p>
+
 ## Minha responsabilidade
 
 Liderei toda a frente de Design e UX como único designer dedicado ao projeto. Conduzi a transformação das necessidades apresentadas por empresas e especialistas em uma arquitetura de produto, defini jornadas e permissões, criei os wireframes e a interface final e acompanhei a implementação com o time terceirizado.
@@ -68,6 +70,8 @@ A investigação revelou três desafios centrais:
 
 A inBetta orientou a primeira definição do produto, mas não foi tratada como representação automática de todas as indústrias. A arquitetura precisava preservar flexibilidade para diferentes contratos, equipes e redes de atendimento.
 
+<p class="sp"></p>
+
 ## Da unidade móvel ao acesso discreto
 
 A unidade móvel tinha visibilidade institucional, mas criava um risco para a experiência. Entrar em um espaço identificado com saúde mental poderia revelar aos colegas que determinado trabalhador estava buscando atendimento.
@@ -75,6 +79,8 @@ A unidade móvel tinha visibilidade institucional, mas criava um risco para a ex
 Conduzi com o PO e os especialistas a mudança de direção para uma experiência mais discreta. A solução passou a combinar acesso digital por QR Code e computador em ambiente reservado, comunicação pelo WhatsApp e atendimento profissional quando necessário. A Estação SESI Saúde Conectada, uma cabine móvel de telessaúde com equipamentos clínicos digitais, também foi utilizada em parte do piloto para consultas remotas.
 
 Essa decisão colocou a confiança do trabalhador antes da exposição da iniciativa. Em um produto de saúde mental, privacidade não poderia ser apenas uma mensagem na interface. Ela precisava orientar o canal, o ambiente de uso e a arquitetura de acesso.
+
+<p class="sp"></p>
 
 ## A arquitetura do serviço
 
@@ -90,6 +96,8 @@ A plataforma foi estruturada como um ecossistema com responsabilidades diferente
 
 A empresa não visualizava as informações clínicas individuais. O acesso a esses dados ficava restrito ao profissional responsável pelo acompanhamento. Os níveis administrativos podiam acompanhar a operação por indicadores, preservando a separação entre gestão do serviço e cuidado individual.
 
+<p class="sp"></p>
+
 ## A jornada do trabalhador
 
 O trabalhador iniciava a experiência por um QR Code disponibilizado pela empresa e respondia ao questionário digital. A jornada pública apresenta uma introdução curta e quatro perguntas iniciais.
@@ -102,6 +110,8 @@ O enfermeiro navegador também poderia marcar consultas on-line ou presenciais e
 
 O WhatsApp foi escolhido em consenso com os envolvidos por fazer parte da rotina de grande parte dos trabalhadores e reduzir a dependência de e-mail ou de um aplicativo adicional. A decisão não foi baseada apenas em conveniência tecnológica. O canal precisava favorecer acesso recorrente e discreto ao acompanhamento.
 
+<p class="sp"></p>
+
 ## Transformando acompanhamento em uma ferramenta operacional
 
 Uma das necessidades apresentadas pelos especialistas era construir e acompanhar uma Linha de Cuidado individual. A partir desse problema, propus uma agenda com interação de arrastar e soltar.
@@ -112,6 +122,8 @@ A proposta passou por validações progressivas com profissionais de saúde. A i
 
 Essa foi uma decisão central de experiência: transformar um processo abstrato, chamado “montar uma Linha de Cuidado”, em uma ação direta, compreensível e operacional.
 
+<p class="sp"></p>
+
 ## Triagem e priorização
 
 A plataforma também precisava ajudar o profissional a identificar quem exigia acompanhamento. Os questionários e as regras clínicas eram responsabilidade da equipe de saúde. Eu estruturei a forma como essas informações apareciam no sistema e como o profissional avançava da avaliação para a anamnese e o plano.
@@ -120,11 +132,15 @@ Durante o processo, considerei uma representação contínua do nível de risco.
 
 Esse ajuste foi importante porque demonstrou que a qualidade do produto dependia menos de complexidade visual e mais da fidelidade ao modelo de decisão dos profissionais.
 
+<p class="sp"></p>
+
 ## Rede de atendimento e situações de emergência
 
 Nas validações, os profissionais trouxeram a necessidade de cadastrar contatos de emergência e redes de atendimento específicas para cada contexto. Uma indústria poderia contar com equipe própria, serviço contratado, hospitais de referência ou atendimento do SESI.
 
 Incorporei essa necessidade à arquitetura para que o profissional tivesse acesso rápido aos contatos adequados quando um trabalhador precisasse de encaminhamento. A solução precisava reconhecer que o cuidado não terminava dentro da plataforma e que diferentes empresas operavam com redes distintas.
+
+<p class="sp"></p>
 
 ## Design System e consistência entre estruturas
 
@@ -134,11 +150,15 @@ O uso desses componentes permitiu manter consistência entre a experiência do t
 
 A criação dos Design Systems possui profundidade suficiente para um case próprio. Neste projeto, os Design Systems deram suporte a uma experiência com diferentes perfis e múltiplos módulos, mantendo consistência entre as jornadas.
 
+<p class="sp"></p>
+
 ## Colaboração com desenvolvimento
 
 Acompanhei a implementação em reuniões recorrentes com o PO e a equipe terceirizada de aproximadamente cinco desenvolvedores. Meu trabalho não terminou no handoff. Eu esclarecia regras, acompanhava o que estava sendo construído, avaliava propostas de simplificação e discutia alternativas quando surgiam dúvidas técnicas.
 
 Minha experiência anterior com desenvolvimento ajudou a avaliar viabilidade e a manter conversas mais objetivas com Engenharia. Isso permitiu defender decisões importantes sem ignorar o custo de implementação e também evitar que limitações fossem aceitas sem análise.
+
+<p class="sp"></p>
 
 ## Validação ao longo do projeto
 
@@ -148,6 +168,8 @@ Esse processo influenciou diretamente funcionalidades como a rede de atendimento
 
 O projeto contou com profissionais de diferentes contextos, incluindo participantes do SESI, da inBetta e do Departamento Nacional.
 
+<p class="sp"></p>
+
 ### Evidências Visuais (Mockups de Alta Fidelidade)
 
 #### Plano Terapêutico
@@ -156,7 +178,11 @@ O projeto contou com profissionais de diferentes contextos, incluindo participan
 
 **Construtor da Linha de Cuidado:** o profissional organiza atividades, consultas e recorrências em uma agenda visual, transformando o plano terapêutico em uma rotina prática de acompanhamento.
 
+<p class="sp"></p>
+
 #### Acompanhamento
+
+<p class="sp"></p>
 
 ![Mockup de notebook da interface do acompanhamento](/assets/img/VAuO3EE9MUGmW1SRHCXNltsoqK8.png)
 
@@ -168,11 +194,15 @@ O projeto contou com profissionais de diferentes contextos, incluindo participan
 
 **Triagem e anamnese digital:** os critérios definidos pelos especialistas de saúde foram traduzidos em um fluxo estruturado de coleta, permitindo avançar da avaliação inicial para o acompanhamento adequado.
 
+<p class="sp"></p>
+
 #### Plano terapêutico que o trabalhador recebe
 
 ![Mockup de três celulares que o usuário final acessa, a primeira boas-vindas, segunda questionário e a terceira recebvimento de mensagens do plano terapêutico no whatsapp](/assets/img/dpZpg1Uc1QVcseCXkH0mWmPbsI.png)
 
 **Continuidade do cuidado pelo WhatsApp:** atividades e orientações programadas pelo profissional chegam ao trabalhador no canal utilizado em sua rotina, mantendo o acompanhamento também fora da consulta.
+
+<p class="sp"></p>
 
 #### Redes de Atendimento
 
@@ -180,17 +210,23 @@ O projeto contou com profissionais de diferentes contextos, incluindo participan
 
 **Rede de atendimento configurável:** o profissional acessa contatos de emergência, hospitais e serviços de referência definidos para a estrutura de cada empresa.
 
+<p class="sp"></p>
+
 #### Lista de Empresas
 
 ![Mockup de notebook da interface da lista de empresas](/assets/img/fZJ4JIIIIvOlLt3MJ2nJW6K8dk.png)
 
 **Gestão das empresas atendidas:** a visão organiza as empresas vinculadas à operação e apresenta informações agregadas conforme as permissões dos perfis nacional e regional, sem expor registros clínicos individuais.
 
+<p class="sp"></p>
+
 #### Lista de Trabalhadores
 
 ![Mockup de notebook da interface da lista de trabalhadores](/assets/img/q5o7TIlxPjhrqGm2SCt4k5pfAs.png)
 
 **Priorização do acompanhamento:** o profissional de saúde visualiza os trabalhadores sob seus cuidados e os níveis definidos na triagem, facilitando a identificação dos casos que exigem atenção.
+
+<p class="sp"></p>
 
 #### Agenda Pessoal
 
@@ -200,15 +236,17 @@ O projeto contou com profissionais de diferentes contextos, incluindo participan
 
 Principais recursos:
 
-- **Visualização flexível:** alternância entre mês, semana e dia.
+- **Visualização flexível:** alternância entre mês, semana e dia. <span class="lgap"></span>
 
-- **Lembretes:** organização dos retornos e acompanhamentos programados.
+- **Lembretes:** organização dos retornos e acompanhamentos programados. <span class="lgap"></span>
 
-- **Integração com o plano terapêutico:** visualização das atividades do trabalhador no calendário.
+- **Integração com o plano terapêutico:** visualização das atividades do trabalhador no calendário. <span class="lgap"></span>
 
 - **Busca:** localização de compromissos específicos.
 
 **Decisão de produto:** ao conectar agenda, consultas e plano terapêutico, concentrei no mesmo fluxo as informações necessárias para que o profissional organizasse o acompanhamento do trabalhador.
+
+<p class="sp"></p>
 
 ## Resultado do piloto
 
@@ -237,6 +275,8 @@ Além dos resultados públicos do piloto, o projeto produziu transformações co
 | Necessidade de continuidade fora da consulta | Comunicação das atividades programadas pelo WhatsApp |
 | Diferentes estruturas de atendimento entre empresas e regiões | Perfis e permissões adaptáveis à operação nacional, regional e assistencial |
 | Protótipo validado com especialistas | Produto implementado, piloto realizado e jornada inicial publicada |
+
+<p class="sp"></p>
 
 ## O que este projeto demonstra
 

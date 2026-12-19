@@ -35,25 +35,25 @@
 <p>A experiência de autenticação da Uhuu apresentava desafios críticos que impactavam diretamente o negócio:</p>
 <ul>
 <li>
-<p><strong>Dependência de sistema legado:</strong> o sistema de contas e o banco de dados ficavam com um fornecedor externo, e a Uhuu não conseguia editar os dados dos usuários. Para trocar nome, e-mail ou telefone, que muda com frequência, o usuário precisava falar com o suporte; o time de Operação confirmava a identidade e abria uma solicitação ao fornecedor, que fazia a alteração. Às vezes o evento já tinha passado quando o dado era corrigido, e a venda se perdia.</p>
+<p><strong>Dependência de sistema legado:</strong> o sistema de contas e o banco de dados ficavam com um fornecedor externo, e a Uhuu não conseguia editar os dados dos usuários. Para trocar nome, e-mail ou telefone, que muda com frequência, o usuário precisava falar com o suporte; o time de Operação confirmava a identidade e abria uma solicitação ao fornecedor, que fazia a alteração. Às vezes o evento já tinha passado quando o dado era corrigido, e a venda se perdia. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Custo no atendimento:</strong> entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados: 4.788 de 45.834 tickets, cerca de 10%. Foi também o segundo motivo no Reclame Aqui e o primeiro nas redes sociais.</p>
+<p><strong>Custo no atendimento:</strong> entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados: 4.788 de 45.834 tickets, cerca de 10%. Foi também o segundo motivo no Reclame Aqui e o primeiro nas redes sociais. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Fricção e duplicidade:</strong> Fluxos separados para login e cadastro geravam confusão, resultando em contas duplicadas e abandono de carrinho.</p>
+<p><strong>Fricção e duplicidade:</strong> Fluxos separados para login e cadastro geravam confusão, resultando em contas duplicadas e abandono de carrinho. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Login como gargalo da compra:</strong> no funil do site levantado pelo time de Produto, 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho, uma queda de 50%. O login não explica sozinho essa perda, mas é a etapa em que a fricção de entrar e cadastrar pesa.</p>
+<p><strong>Login como gargalo da compra:</strong> no funil do site levantado pelo time de Produto, 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho, uma queda de 50%. O login não explica sozinho essa perda, mas é a etapa em que a fricção de entrar e cadastrar pesa. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Bloqueio de conta:</strong> depois de algumas tentativas de senha erradas, o sistema bloqueava a conta. Como o login é obrigatório para comprar, o bloqueio impedia a compra.</p>
+<p><strong>Bloqueio de conta:</strong> depois de algumas tentativas de senha erradas, o sistema bloqueava a conta. Como o login é obrigatório para comprar, o bloqueio impedia a compra. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Barreira internacional:</strong> A exigência obrigatória de CPF e a ausência de suporte a telefones internacionais impediam o cadastro de estrangeiros. A "solução" existente era um botão que direcionava o estrangeiro para falar com o suporte para criar uma conta manualmente.</p>
+<p><strong>Barreira internacional:</strong> A exigência obrigatória de CPF e a ausência de suporte a telefones internacionais impediam o cadastro de estrangeiros. A "solução" existente era um botão que direcionava o estrangeiro para falar com o suporte para criar uma conta manualmente. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Recuperação de senha ineficiente:</strong> O fluxo era confuso, sem feedback claro, gerando alto volume de chamados no suporte.</p>
+<p><strong>Recuperação de senha ineficiente:</strong> O fluxo era confuso, sem feedback claro, gerando alto volume de chamados no suporte. <span class="lgap"></span></p>
 </li>
 <li>
 <p><strong>Design ultrapassado:</strong> Havia um projeto anterior (2023) feito por outro designer que era datado e não escalável. A proposta era adaptar esse design antigo com ajustes pontuais, o que recusei por não ser escalável. Se era para atualizar o sistema, precisava ser algo escalável e funcional a longo prazo.</p>
@@ -105,13 +105,13 @@
 <p>Conduzi reuniões com múltiplas equipes para alinhar requisitos e resolver conflitos:</p>
 <ul>
 <li>
-<p><strong>Equipe de Risco:</strong> Definição de quais campos podem ser editáveis pelo usuário sem comprometer a segurança.</p>
+<p><strong>Equipe de Risco:</strong> Definição de quais campos podem ser editáveis pelo usuário sem comprometer a segurança. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Marketing:</strong> Alinhamento da identidade visual e tom de comunicação.</p>
+<p><strong>Marketing:</strong> Alinhamento da identidade visual e tom de comunicação. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Jurídico:</strong> Conformidade com LGPD, especialmente no fluxo de exclusão de conta.</p>
+<p><strong>Jurídico:</strong> Conformidade com LGPD, especialmente no fluxo de exclusão de conta. <span class="lgap"></span></p>
 </li>
 <li>
 <p><strong>Financeiro:</strong> Impacto da autonomia do usuário na redução de chargebacks e tickets.</p>
@@ -121,16 +121,16 @@
 <h3>3. Reestruturação da Arquitetura de Conta</h3>
 <ul>
 <li>
-<p><strong>Entrada Unificada:</strong> Projetei um fluxo de "Entrar ou criar conta" com um único campo inteligente ("E-mail ou Telefone"), eliminando a decisão cognitiva inicial.</p>
+<p><strong>Entrada Unificada:</strong> Projetei um fluxo de "Entrar ou criar conta" com um único campo inteligente ("E-mail ou Telefone"), eliminando a decisão cognitiva inicial. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Magic Link:</strong> Método principal de verificação baseado nos dados de acesso (92% dos cadastros de 2026 compraram no máximo uma vez).</p>
+<p><strong>Magic Link:</strong> Método principal de verificação baseado nos dados de acesso (92% dos cadastros de 2026 compraram no máximo uma vez). <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Autonomia do Usuário:</strong> O usuário agora pode editar a maioria dos seus dados sem depender de suporte. CPF e data de nascimento permanecem não editáveis pelo usuário, mas o suporte interno pode alterar via back office.</p>
+<p><strong>Autonomia do Usuário:</strong> O usuário agora pode editar a maioria dos seus dados sem depender de suporte. CPF e data de nascimento permanecem não editáveis pelo usuário, mas o suporte interno pode alterar via back office. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Suporte a Estrangeiros:</strong> Cadastro autônomo com passaporte ou documento de identidade, sem necessidade de contatar suporte.</p>
+<p><strong>Suporte a Estrangeiros:</strong> Cadastro autônomo com passaporte ou documento de identidade, sem necessidade de contatar suporte. <span class="lgap"></span></p>
 </li>
 <li>
 <p><strong>Sem bloqueio de conta:</strong> excesso de tentativas passa a pedir uma verificação de reCAPTCHA em vez de bloquear a conta, e o código de acesso dispensa lembrar a senha.</p>
@@ -152,19 +152,19 @@
 <p>Além da tela inicial, projetei todos os fluxos adjacentes para garantir uma experiência fluida de ponta a ponta:</p>
 <ul>
 <li>
-<p><strong>Fluxo de Login:</strong> Detecção automática de usuário existente e opções flexíveis de verificação (senha, e-mail, SMS).</p>
+<p><strong>Fluxo de Login:</strong> Detecção automática de usuário existente e opções flexíveis de verificação (senha, e-mail, SMS). <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Fluxo de Cadastro:</strong> Coleta progressiva de dados, suporte a estrangeiros e onboarding simplificado.</p>
+<p><strong>Fluxo de Cadastro:</strong> Coleta progressiva de dados, suporte a estrangeiros e onboarding simplificado. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Recuperação de Senha:</strong> Fluxo dedicado, com feedback visual claro e redução de passos.</p>
+<p><strong>Recuperação de Senha:</strong> Fluxo dedicado, com feedback visual claro e redução de passos. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Perfil do Usuário:</strong> Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei.</p>
+<p><strong>Perfil do Usuário:</strong> Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Créditos:</strong> a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas.</p>
+<p><strong>Créditos:</strong> a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas. <span class="lgap"></span></p>
 </li>
 <li>
 <p><strong>Comunicação Sistêmica:</strong> Padronização de <strong>13 templates</strong> de e-mail transacionais para manter a consistência da marca fora da plataforma.</p>
@@ -175,13 +175,13 @@
 <p>O projeto está em desenvolvimento, perto de ir para produção, então ainda não há resultados medidos. Também não houve teste com usuários: login e cadastro seguem padrões consolidados, e me apoiei em heurísticas de usabilidade e boas práticas. Estes são os efeitos esperados, que vou acompanhar depois do lançamento:</p>
 <ul>
 <li>
-<p><strong>Reduzir custos operacionais:</strong> A autonomia do usuário para editar dados e o Magic Link podem reduzir significativamente o volume de chamados no suporte, eliminando a dependência do fornecedor externo. Linha de base: 4.788 chamados de atualização de cadastro em seis meses.</p>
+<p><strong>Reduzir custos operacionais:</strong> A autonomia do usuário para editar dados e o Magic Link podem reduzir significativamente o volume de chamados no suporte, eliminando a dependência do fornecedor externo. Linha de base: 4.788 chamados de atualização de cadastro em seis meses. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Impactar positivamente a conversão:</strong> A eliminação da fricção inicial, o Magic Link alinhado ao comportamento real (92% compram no máximo uma vez) e o design mobile-first tendem a facilitar a conclusão de cadastros e compras. Linha de base: queda de 50% entre o login e o carrinho.</p>
+<p><strong>Impactar positivamente a conversão:</strong> A eliminação da fricção inicial, o Magic Link alinhado ao comportamento real (92% compram no máximo uma vez) e o design mobile-first tendem a facilitar a conclusão de cadastros e compras. Linha de base: queda de 50% entre o login e o carrinho. <span class="lgap"></span></p>
 </li>
 <li>
-<p><strong>Expansão de Mercado:</strong> O suporte a estrangeiros abre a plataforma para um público internacional que antes era bloqueado.</p>
+<p><strong>Expansão de Mercado:</strong> O suporte a estrangeiros abre a plataforma para um público internacional que antes era bloqueado. <span class="lgap"></span></p>
 </li>
 <li>
 <p><strong>Garantir escalabilidade:</strong> O sistema de contas agora é interno, com Design System documentado, permitindo evolução contínua sem dependência externa.</p>

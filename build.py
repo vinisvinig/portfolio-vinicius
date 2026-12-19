@@ -286,7 +286,7 @@ def article_card(a, hidden=False):
     return f"""<a class="post rv" href="/conteudos/{a['slug']}" data-cats="{esc('|'.join(c))}"{' hidden' if hidden else ''}>
 <span class="frame">{FRAME}</span>
 <img class="cover" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}" loading="lazy">
-<span class="meta"><span class="tag">{esc(a.get('tag') or (c[0] if c else ''))}</span><span class="read">{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_curta(a['_d'])}</time></span>
+<span class="meta"><span class="tag">{esc(a.get('tag') or (c[0] if c else ''))}</span><span class="read">{icon("clock")}{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_curta(a['_d'])}</time></span>
 <h3>{esc(a['titulo'])}</h3>
 <p class="sum">{esc(a.get('resumo',''))}</p>
 <span class="go">Ler post →</span>
@@ -457,7 +457,7 @@ def build_conteudos():
 <h1 class="rv">{esc(a['titulo'])}</h1>
 <img class="art-cover rv" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}">
 <div class="art-info rv"><p class="cats-line">{esc(a.get('categorias',''))}</p>
-<p class="dl"><span>{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_longa(a['_d'])}</time></p>
+<p class="dl"><span class="rd">{icon("clock")}{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_longa(a['_d'])}</time></p>
 <p class="lead" style="margin-top:8px">{esc(a.get('resumo',''))}</p></div>
 <div class="rich">{md(a['body'])}</div>
 </article>"""

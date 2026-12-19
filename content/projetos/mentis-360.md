@@ -156,6 +156,8 @@ O Relatório de Gestão 2024 do SESI-RS confirma que o produto foi desenvolvido 
 
 A página pública e partes da experiência foram modificadas após a transferência. Por isso, o produto disponível atualmente não representa integralmente as interfaces originais apresentadas neste case.
 
+<p class="sp"></p>
+
 ## Resultados e evidências
 
 O principal resultado verificável foi a transformação de uma proposta conceitual em um produto concluído, entregue ao Departamento Nacional e posteriormente incorporado ao portfólio do SESI-RS, com uso registrado em diferentes estados.
@@ -169,11 +171,15 @@ O principal resultado verificável foi a transformação de uma proposta conceit
 | Escala do ecossistema | O SESI Viva+, do qual o Mentis360 fazia parte, registrou 2.522.023 trabalhadores no indicador nacional da plataforma de saúde e segurança em 2024. [**Relatório de Gestão 2024 do SESI-DN**](https://static.portaldaindustria.com.br/media/filer_public/14/dd/14dd2c28-9a72-4ace-ba92-c16680e92bd9/sesi_relatorio_gestao_2024_web.pdf)  [Relatório de Gestão 2023 do SESI-DN, Mentis360 como solução do SESI Viva+](https://static.portaldaindustria.com.br/media/filer_public/53/03/5303f305-b21b-489f-ade3-01acea2c548f/sesi_relatorio_gestao_2023.pdf#page=31) |
 | Oferta pública em setembro de 2026 | Solução e Calculadora de ROI disponíveis nas páginas oficiais do SESI. [Mentis360 no portal nacional do SESI](https://sesi.portaldaindustria.com.br/para-sua-empresa/solucoes-em-saude-seguranca-e-bem-estar/mentis-360)  [Site oficial do Mentis360](https://mentis360.com.br/home) |
 
+<p class="sp"></p>
+
 ### Escala do ecossistema SESI Viva+
 
 Em 2024, a Plataforma Digital Nacional de Soluções SESI Viva+, da qual o Mentis360 fazia parte, registrou **2.522.023 trabalhadores** no indicador nacional “número de trabalhadores na plataforma de saúde e segurança”.
 
 Esses resultados pertencem ao trabalho coletivo de especialistas de saúde, gestão, Departamento Nacional, desenvolvimento e Design. Minha contribuição específica foi liderar a frente de Product Design, estruturar a experiência final e acompanhar sua implementação até a entrega do produto.
+
+<p class="sp"></p>
 
 ## O que este projeto demonstra
 

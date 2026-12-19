@@ -88,24 +88,28 @@
   }
 
   /* ---------- Entrada dos elementos (aparecem quando metade está na tela) ---------- */
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+  function onView(entries, obs) {
     entries.forEach(function (e) {
-      var tall = e.boundingClientRect.height > window.innerHeight;
-      if (!e.isIntersecting || (e.intersectionRatio < 0.5 && !(tall && e.intersectionRect.height > window.innerHeight * 0.5))) return;
-      io.unobserve(e.target);
+      if (!e.isIntersecting) return;
+      obs.unobserve(e.target);
       var m = mover(e.target);
       setTimeout(function () {
         m.go({ x: m.base.x, y: m.base.y, r: m.base.r, s: 1, o: 1 }, SPRING.appear);
         e.target.classList.add("in");
       }, num(e.target, "data-d", 0) * 1000);
     });
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] }) : null;
+  }
+  // como no Framer: aparece quando metade do elemento está na tela.
+  // Blocos mais altos que a tela aparecem quando o topo passa da metade dela.
+  var hasIO = "IntersectionObserver" in window;
+  var io = hasIO ? new IntersectionObserver(onView, { threshold: 0.5 }) : null;
+  var ioTall = hasIO ? new IntersectionObserver(onView, { rootMargin: "0px 0px -50% 0px", threshold: 0 }) : null;
 
   function reveal(root) {
     (root || document).querySelectorAll(".rv:not(.in)").forEach(function (el) {
       var m = mover(el);
       if (!io || reduce) { m.set(m.base); el.classList.add("in"); }
-      else io.observe(el);
+      else (el.offsetHeight > window.innerHeight * 0.9 ? ioTall : io).observe(el);
     });
   }
   reveal();

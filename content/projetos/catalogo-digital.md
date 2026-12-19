@@ -16,6 +16,8 @@ imagem5: eIc0IEZYwc6a7LP8A17FUoRjy7Y.png
 
 O Catálogo Digital do sistema FIERGS é uma plataforma abrangente que oferece acesso a uma vasta gama de cursos, serviços e soluções. Desenvolvido para atender às necessidades de bem-estar, educação e desenvolvimento das indústrias e da comunidade, ele centraliza informações importantes de forma prática e intuitiva. A plataforma visa simplificar a busca por oportunidades de capacitação e serviços oferecidos pela FIERGS, SESI, SENAI e IEL, tornando-os facilmente acessíveis a todos os interessados.
 
+<p class="sp"></p>
+
 ![](/assets/img/pwUrrJCnRh8ZA9dQQXsK1TvF1A.png)
 
 *[Exemplo de carta de apresentação para PF]*
@@ -30,13 +32,19 @@ O principal desafio foi consolidar a vasta oferta de cursos, serviços e soluç�
 
 *[Exemplo da versão antiga]*
 
+<p class="sp"></p>
+
 ## A Solução
+
+<p class="sp"></p>
 
 A solução foi o desenvolvimento de um Catálogo Digital centralizado, projetado com foco na usabilidade e na experiência do usuário. A plataforma foi estruturada para apresentar as informações de forma clara e organizada, com funcionalidades de busca e filtragem que facilitam a localização de conteúdos específicos. A interface intuitiva e o design responsivo garantem que o catálogo seja acessível em diferentes dispositivos, proporcionando uma experiência fluida e eficiente para todos os usuários. A integração de todos os serviços em um só lugar otimiza o acesso e a divulgação das ofertas da FIERGS.
 
 ## Público-alvo
 
 Usuários internos dos departamentos comerciais e institucionais do SESI, SENAI e IEL que precisam elaborar documentos profissionais de serviços para ofertar a empresas e grandes indústrias.
+
+<p class="sp"></p>
 
 ## Minhas Responsabilidades
 
@@ -52,6 +60,8 @@ Usuários internos dos departamentos comerciais e institucionais do SESI, SENAI 
 ## Conclusão
 
 O Catálogo Digital da FIERGS representa um avanço significativo na forma como a instituição se conecta com a comunidade e as indústrias. Ao centralizar e simplificar o acesso a uma ampla gama de serviços, a plataforma não apenas melhora a experiência do usuário, mas também fortalece o papel da FIERGS como um polo de desenvolvimento e bem-estar. O projeto demonstra o compromisso com a inovação e a acessibilidade, garantindo que os benefícios oferecidos pelo sistema FIERGS cheguem a um público ainda maior de forma eficaz.
+
+<p class="sp"></p>
 
 ## Resultados
 

@@ -202,7 +202,9 @@ main{min-height:100vh;padding-bottom:180px}
 .art-cover{width:100%;aspect-ratio:720/400;object-fit:cover;border-radius:10px;margin-top:100px;border:2px solid var(--text)}
 .art-info{margin-top:48px;display:flex;flex-direction:column;gap:16px}
 .cats-line{font:700 13px/1.4 Poppins,sans-serif;color:var(--muted)}
-.dl{display:flex;gap:8px;font-size:18px;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;color:var(--muted)}
+.dl .rd,.post .read{display:inline-flex;align-items:center;gap:4px}
+.dl svg,.post .read svg{width:16px;height:16px;flex:none}
 .rich{margin-top:56px;font-size:20px;line-height:28px}
 .rich>*+*{margin-top:20px}
 .rich h2{font-size:32px;line-height:1.2;margin-top:56px}
@@ -210,14 +212,18 @@ main{min-height:100vh;padding-bottom:180px}
 .rich h4{font-size:20px;line-height:1.4;margin-top:32px}
 .rich h2:first-child,.rich h3:first-child{margin-top:0}
 .rich ul,.rich ol{padding-left:24px}
-.rich li+li{margin-top:8px}
+.rich li+li{margin-top:0}
+.rich .sp{height:28px}
+.rich .lsp{display:block;height:48px}
+.rich .lgap{display:block;height:32px}
+.rich p+ul,.rich p+ol{margin-top:28px}
 .rich strong{font-family:"Gaegu Bold";font-weight:400}
 .rich a{color:var(--accent);text-decoration:underline}
 .rich img{width:100%;height:auto;border-radius:16px;margin:40px 0}
 .rich table{width:100%;border-collapse:collapse;font-size:18px}
 .rich td,.rich th{border:1px solid #d7d8e2;padding:8px 12px;text-align:left;vertical-align:top}
 .rich th{font-family:"Gaegu Bold";font-weight:400;background:#f6f6fa}
-.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:120px}
+.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:76px}
 .proj-img{width:100%;height:400px;object-fit:cover;margin:100px 0}
 .proj-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-84px 0 100px}
 .proj-pair img{width:100%;height:400px;object-fit:cover}
@@ -290,7 +296,7 @@ main{min-height:100vh;padding-bottom:180px}
   .mnav.open .mnav-menu a{opacity:1;transform:none}
   .mnav-menu a span.nb{flex:none}
   .wrap{width:calc(100% - 48px)}
-  .page-head{padding-top:250px}
+  .page-head{padding-top:234px}
   .page-head h1{font-size:32px;margin-top:64px}
   .hero{height:auto;min-height:0;max-height:none;padding:400px 0 200px;flex-direction:column;justify-content:flex-start}
   .hero-in{margin-top:0;width:calc(100% - 48px)}
@@ -319,22 +325,24 @@ main{min-height:100vh;padding-bottom:180px}
   .pcard .frame-l{display:none}
   .mail{font-size:28px}
   .form{grid-template-columns:1fr;margin-top:60px}
-  .tabs-box{margin-top:120px;padding:0}
+  .tabs-box{margin-top:235px;padding:0}
   .tabs{gap:14px 30px}
   .post{padding:32px 40px 36px;width:calc(100% - 16px);max-width:none;margin:0}
   .post .cover{height:180px}
   .post h3{font-size:20px}
   .post.book{flex-direction:column;gap:20px}
-  .detail{padding-top:230px}
+  .detail{padding-top:242px}
   .detail h1{font-size:32px;margin-top:60px}
-  .art-cover{margin-top:60px}
+  .art-cover{margin-top:101px}
+  .art-info{margin-top:70px}
   .rich h2{font-size:26px}
   .rich h3{font-size:20px}
-  .proj-hero{height:auto;aspect-ratio:1/1;margin-top:60px}
-  .proj-img{height:260px;margin:48px 0}
-  .proj-pair{grid-template-columns:1fr;margin:-32px 0 48px}
-  .proj-pair img{height:260px}
-  .book-top{flex-direction:column}
+  .proj-hero{width:calc(100% + 48px);max-width:none;margin-left:-24px;height:700px;margin-top:110px}
+  .proj-img{height:400px;margin:144px 0 48px}
+  .proj-pair{grid-template-columns:1fr;gap:24px;margin:-24px 0 48px}
+  .proj-pair img{height:400px}
+  .book-top{flex-direction:column;margin-top:59px}
+  .book-top h2,.bsec h2{font-size:20px}
   .book-top .bcover{width:200px}
   .video{height:640px}
   .sobre-img{margin-top:120px;margin-left:-24px;margin-right:-24px}
@@ -343,7 +351,7 @@ main{min-height:100vh;padding-bottom:180px}
   .sobre-st{height:330px}
   .sticky[style*='--mx']{left:var(--mx);top:var(--my)}
   .sobre-sec .head{flex-direction:column;align-items:flex-start}
-  .detail.proj{padding-top:230px}
+  .detail.proj{padding-top:267px}
   .sobre-wrap{padding-top:288px}
   .sobre-h1{font-size:32px;text-align:left}
 }
