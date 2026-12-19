@@ -242,7 +242,7 @@ main{min-height:100vh;padding-bottom:180px}
 .rich table{width:100%;border-collapse:collapse;font-size:18px}
 .rich td,.rich th{border:1px solid #d7d8e2;padding:8px 12px;text-align:left;vertical-align:top}
 .rich th{font-family:"Gaegu Bold";font-weight:400;background:#f6f6fa}
-.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:126px;margin-bottom:-56px}
+.proj-hero{width:100%;height:700px;object-fit:cover;margin-top:126px;margin-bottom:40px}
 .proj-img{width:100%;height:400px;object-fit:cover;margin:100px 0;border-radius:16px}
 .proj-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-84px 0 100px}
 .proj-pair img{width:100%;height:400px;object-fit:cover;border-radius:16px}
@@ -331,12 +331,12 @@ main{min-height:100vh;padding-bottom:180px}
   #projetos .pcards{margin-top:110px}
   #contato{padding-top:206px}
   #conteudos{padding-top:228px}
-  .about-col .chips{margin:0 -16px 0 -15px}
+  .about-col .chips{margin:0;gap:12px}
   .sec-title svg{display:none}
   #conteudos .sec-title svg{display:block;width:86px}
   #conteudos .sec-title{gap:34px}
   .sec-title h2{font-size:26px}
-  .about-grid{display:flex;flex-direction:column;align-items:center;margin-top:100px;gap:0;width:100%;padding:0 15px}
+  .about-grid{display:flex;flex-direction:column;align-items:center;margin-top:100px;gap:0;width:100%;padding:0 24px}
   .me{width:288px;height:1010px;order:-1}
   .me .sticky{left:var(--mx);top:var(--my)}
   .about-col{text-align:center;width:100%}
@@ -384,7 +384,7 @@ main{min-height:100vh;padding-bottom:180px}
   .art-info{margin-top:70px}
   .rich h2{font-size:26px}
   .rich h3{font-size:20px}
-  .proj-hero{width:calc(100% + 48px);max-width:none;margin-left:-24px;height:700px;margin-top:166px;margin-bottom:-56px}
+  .proj-hero{width:calc(100% + 48px);max-width:none;margin-left:-24px;height:700px;margin-top:166px;margin-bottom:32px}
   .proj-img{height:400px;margin:100px 0 24px}
   .proj-pair{grid-template-columns:1fr;gap:24px;margin:0 0 100px}
   .proj-pair img{height:400px}

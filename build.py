@@ -157,7 +157,7 @@ figma.sort(key=lambda f: f["slug"])
 figma.sort(key=lambda f: f["_d"] or dt.date.min, reverse=True)
 
 # ------------------------------------------------------------------ layout
-NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/#conteudos"),
+NAV = [("Início", "house", "/"), ("Projetos", "pen-nib", "/projetos"), ("Conteúdos", "article", "/#conteudos"),
        ("Sobre", "user", "/sobre"), ("Contato", "envelope-simple-open", "/#contato")]
 LINKEDIN = "https://www.linkedin.com/in/vinicius-souza-girardi"
 SOCIAL = [("LinkedIn", "s-linkedin-logo", LINKEDIN),
