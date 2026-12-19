@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redesign Autenticação - Projeto</title>
+<meta name="description" content="Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.">
+<link rel="canonical" href="https://vinisvinig.github.io/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redesign Autenticação - Projeto">
+<meta property="og:description" content="Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.">
+<meta property="og:url" content="https://vinisvinig.github.io/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu/">
+<meta property="og:image" content="https://vinisvinig.github.io/portfolio-vinicius/assets/img/1vSinkxZkJRq69yadby8JbA8Zcg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/portfolio-vinicius/assets/img/m5OH4SGAeWz7lH0QeiYY1nLUFvI.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/portfolio-vinicius/assets/img/b52LKfNRv7TsCEMdbVGzmG5mMb8.png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/portfolio-vinicius/assets/fonts/gaegu-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/portfolio-vinicius/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portfolio-vinicius/assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="/portfolio-vinicius";</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4TGT7BVSPW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4TGT7BVSPW");</script>
+</head>
+<body>
+<main>
+<article class="wrap detail proj"><nav class="crumbs rv" aria-label="Você está em"><a href="/portfolio-vinicius/projetos">Projetos</a><span>/</span><span class="now">redesign-de-fluxo-de-login-uhuu</span></nav>
+<h1 class="rv">Redesign Autenticação</h1><p class="lead rv">Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.</p>
+<img class="proj-hero rv" src="/portfolio-vinicius/assets/img/1vSinkxZkJRq69yadby8JbA8Zcg.jpg" alt="">
+<div class="rich rv"><h2>Resumo</h2>
+<p><strong>Problema:</strong> 50% de perda entre login e carrinho, 4.788 chamados de suporte sobre conta em 6 meses e estrangeiros sem conseguir se cadastrar.</p>
+<p><strong>O que fiz:</strong> fui o único designer e, em 7 semanas, refiz login, cadastro, recuperação e perfil, com Magic Link, mobile-first e sobre o Design System Uhuu.</p>
+<p><strong>Status:</strong> em desenvolvimento, perto de produção. Vou medir conclusão de cadastro, sucesso de login e chamados.</p>
+<p>Liderei o redesign completo do fluxo de autenticação (Login, Cadastro, Recuperação de Senha e Perfil) da Uhuu, uma das principais plataformas de entretenimento do Brasil. Em 7 semanas, como único designer do projeto, transformei um fluxo fragmentado, dependente de um sistema legado externo e com alta fricção, em uma experiência unificada, mobile-first e acessível. O projeto incluiu a migração de toda a arquitetura de contas para dentro de casa, telas construídas sobre o <a href="/portfolio-vinicius/uhuu-design-system">Uhuu Design System</a> e a abertura da plataforma para o mercado internacional. O projeto está em desenvolvimento, perto de ir para produção.</p></div>
+<img class="proj-img rv" src="/portfolio-vinicius/assets/img/xwMGEJDGlzKitwb7yd2JvGRdTPM.jpg" alt="" loading="lazy"><div class="proj-pair"><img class="rv" src="/portfolio-vinicius/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg" alt="" loading="lazy"><img class="rv" src="/portfolio-vinicius/assets/img/FhdcSC4xqBijnI36iy3GPBZsw4.jpg" alt="" loading="lazy"></div>
+<div class="rich rv"><h2>O Problema</h2>
+<p>A experiência de autenticação da Uhuu apresentava desafios críticos que impactavam diretamente o negócio:</p>
+<ul>
+<li>
+<p><strong>Dependência de sistema legado:</strong> o sistema de contas e o banco de dados ficavam com um fornecedor externo, e a Uhuu não conseguia editar os dados dos usuários. Para trocar nome, e-mail ou telefone, que muda com frequência, o usuário precisava falar com o suporte; o time de Operação confirmava a identidade e abria uma solicitação ao fornecedor, que fazia a alteração. Às vezes o evento já tinha passado quando o dado era corrigido, e a venda se perdia.</p>
+</li>
+<li>
+<p><strong>Custo no atendimento:</strong> entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados: 4.788 de 45.834 tickets, cerca de 10%. Foi também o segundo motivo no Reclame Aqui e o primeiro nas redes sociais.</p>
+</li>
+<li>
+<p><strong>Fricção e duplicidade:</strong> Fluxos separados para login e cadastro geravam confusão, resultando em contas duplicadas e abandono de carrinho.</p>
+</li>
+<li>
+<p><strong>Login como gargalo da compra:</strong> no funil do site levantado pelo time de Produto, 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho, uma queda de 50%. O login não explica sozinho essa perda, mas é a etapa em que a fricção de entrar e cadastrar pesa.</p>
+</li>
+<li>
+<p><strong>Bloqueio de conta:</strong> depois de algumas tentativas de senha erradas, o sistema bloqueava a conta. Como o login é obrigatório para comprar, o bloqueio impedia a compra.</p>
+</li>
+<li>
+<p><strong>Barreira internacional:</strong> A exigência obrigatória de CPF e a ausência de suporte a telefones internacionais impediam o cadastro de estrangeiros. A "solução" existente era um botão que direcionava o estrangeiro para falar com o suporte para criar uma conta manualmente.</p>
+</li>
+<li>
+<p><strong>Recuperação de senha ineficiente:</strong> O fluxo era confuso, sem feedback claro, gerando alto volume de chamados no suporte.</p>
+</li>
+<li>
+<p><strong>Design ultrapassado:</strong> Havia um projeto anterior (2023) feito por outro designer que era datado e não escalável. A proposta era adaptar esse design antigo com ajustes pontuais, o que recusei por não ser escalável. Se era para atualizar o sistema, precisava ser algo escalável e funcional a longo prazo.</p>
+</li>
+</ul>
+<h3>Decisões Baseadas em Dados: Por que Magic Link?</h3>
+<p>Analisando os dados de acesso da plataforma, identifiquei um padrão decisivo para a arquitetura da solução:</p>
+<table>
+<thead>
+<tr>
+<th>Período</th>
+<th>Novos Cadastros</th>
+<th>Apenas 1 compra</th>
+<th>Sem compra</th>
+<th>Recorrentes (2+)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desde 2020</td>
+<td>2.963.441</td>
+<td>53,2%</td>
+<td>21,7%</td>
+<td>25,1%</td>
+</tr>
+<tr>
+<td>Desde 2025</td>
+<td>690.858</td>
+<td>60,6%</td>
+<td>25,9%</td>
+<td>13,5%</td>
+</tr>
+<tr>
+<td>Em 2026</td>
+<td>171.229</td>
+<td>57,3%</td>
+<td>35,0%</td>
+<td>7,7%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O dado mais relevante: dos cadastros feitos em 2026, 92,3% compraram no máximo uma vez (57,3% com uma compra e 35% sem nenhuma).</strong> Quem compra tão raramente provavelmente não lembra de uma senha criada meses atrás.  </p>
+<p>Essa descoberta justificou a implementação do Magic Link como método principal de autenticação: o usuário entra com e-mail ou telefone, recebe um código e acessa. Seguro, rápido e alinhado com o comportamento real dos usuários. Também mantive o login com Google. O login com Apple estava previsto, mas o time de desenvolvimento avaliou a implementação como complexa demais para o prazo; fiz o trade-off de lançar sem ele, já que o acesso por e-mail ou telefone cobre todos os usuários.</p>
+<h2>Meu Papel e Processo</h2>
+<p>Fui o único designer do projeto, com o PO apoiando nas regras de negócio e na finalização das telas de perfil. Meu processo envolveu:</p>
+<h3>1. Postura e Liderança</h3>
+<p>Ao iniciar o projeto, havia uma proposta de adaptar o design ultrapassado existente (2023) com ajustes pontuais. Recusei essa abordagem. Se o objetivo era migrar o sistema de contas para dentro de casa, a interface precisava acompanhar: escalável, moderna e reutilizável em múltiplos contextos (site, sistemas internos, aplicações institucionais). Propus e executei o redesign completo.</p>
+<h3>2. Pesquisa e Alinhamento com Stakeholders</h3>
+<p>Conduzi reuniões com múltiplas equipes para alinhar requisitos e resolver conflitos:</p>
+<ul>
+<li>
+<p><strong>Equipe de Risco:</strong> Definição de quais campos podem ser editáveis pelo usuário sem comprometer a segurança.</p>
+</li>
+<li>
+<p><strong>Marketing:</strong> Alinhamento da identidade visual e tom de comunicação.</p>
+</li>
+<li>
+<p><strong>Jurídico:</strong> Conformidade com LGPD, especialmente no fluxo de exclusão de conta.</p>
+</li>
+<li>
+<p><strong>Financeiro:</strong> Impacto da autonomia do usuário na redução de chargebacks e tickets.</p>
+</li>
+</ul>
+<p>Houve conflitos entre áreas (ex: "o usuário pode editar o nome?" Risco dizia não, Jurídico dizia sim). Resolvi com benchmarking: utilizei o modelo do Spotify como referência, onde todos os campos são editáveis e o usuário possui um ID interno inalterável. Assim, mesmo que o usuário edite tudo, a referência de segurança permanece intacta.</p>
+<h3>3. Reestruturação da Arquitetura de Conta</h3>
+<ul>
+<li>
+<p><strong>Entrada Unificada:</strong> Projetei um fluxo de "Entrar ou criar conta" com um único campo inteligente ("E-mail ou Telefone"), eliminando a decisão cognitiva inicial.</p>
+</li>
+<li>
+<p><strong>Magic Link:</strong> Método principal de verificação baseado nos dados de acesso (92% dos cadastros de 2026 compraram no máximo uma vez).</p>
+</li>
+<li>
+<p><strong>Autonomia do Usuário:</strong> O usuário agora pode editar a maioria dos seus dados sem depender de suporte. CPF e data de nascimento permanecem não editáveis pelo usuário, mas o suporte interno pode alterar via back office.</p>
+</li>
+<li>
+<p><strong>Suporte a Estrangeiros:</strong> Cadastro autônomo com passaporte ou documento de identidade, sem necessidade de contatar suporte.</p>
+</li>
+<li>
+<p><strong>Sem bloqueio de conta:</strong> excesso de tentativas passa a pedir uma verificação de reCAPTCHA em vez de bloquear a conta, e o código de acesso dispensa lembrar a senha.</p>
+</li>
+</ul>
+<h3>4. Design System e UI (Mobile-First)</h3>
+<p>Desenhei uma interface limpa e focada em conversão sobre o Uhuu Design System: tipografia <strong>Barlow Semi Condensed</strong>, <strong>Rosa Uhuu (#EE3680)</strong> e componentes reutilizáveis e acessíveis. O Contas foi o primeiro projeto a usar o design system, e os dois cresceram juntos: quando uma tela precisava de um botão ou campo novo, eu criava o componente no design system e reaproveitava no Contas. As primeiras telas demoraram mais, porque os componentes ainda não existiam; as seguintes saíram bem mais rápido, porque já estavam prontos.</p>
+<h3>5. Conformidade e Segurança</h3>
+<p>Integrei requisitos da LGPD, especialmente no fluxo de exclusão de conta, garantindo transparência legal.</p>
+<h1>A Evolução Visual (Antes e Depois)</h1>
+<p>A transformação visual e de usabilidade é evidente ao compararmos as versões:</p>
+<p><img alt="" src="/portfolio-vinicius/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png" /></p>
+<p><strong>Versão 2023:</strong> Design datado, com excesso de elementos visuais, reCAPTCHA intrusivo e hierarquia confusa.</p>
+<p><img alt="" src="/portfolio-vinicius/assets/img/zhRlDVOf7r2viC6UnRUUYxuzw50.png" /></p>
+<p><strong>Interface em produção:</strong> Melhoria sutil sobre versão de 2023, mas ainda mantém separação entre Login e Cadastro, gerando atrito cognitivo. Estrangeiros são direcionados ao suporte.</p>
+<p><img alt="" src="/portfolio-vinicius/assets/img/8k76oCWB48ql4bnhpWxRvRnlU.png" /></p>
+<p><strong>Minha Solução (2026):</strong> Design minimalista, focado na conversão. Entrada unificada ("Entrar ou criar conta"), campo inteligente, tipografia moderna e hierarquia clara das opções de login social.</p>
+<h2>Jornadas Completas Projetadas</h2>
+<p>Além da tela inicial, projetei todos os fluxos adjacentes para garantir uma experiência fluida de ponta a ponta:</p>
+<ul>
+<li>
+<p><strong>Fluxo de Login:</strong> Detecção automática de usuário existente e opções flexíveis de verificação (senha, e-mail, SMS).</p>
+</li>
+<li>
+<p><strong>Fluxo de Cadastro:</strong> Coleta progressiva de dados, suporte a estrangeiros e onboarding simplificado.</p>
+</li>
+<li>
+<p><strong>Recuperação de Senha:</strong> Fluxo dedicado, com feedback visual claro e redução de passos.</p>
+</li>
+<li>
+<p><strong>Perfil do Usuário:</strong> Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei.</p>
+</li>
+<li>
+<p><strong>Créditos:</strong> a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas.</p>
+</li>
+<li>
+<p><strong>Comunicação Sistêmica:</strong> Padronização de <strong>13 templates</strong> de e-mail transacionais para manter a consistência da marca fora da plataforma.</p>
+</li>
+</ul></div>
+<img class="proj-img rv" src="/portfolio-vinicius/assets/img/hNWGTppewB0oijTQv6PGES1dhs.jpg" alt="" loading="lazy">
+<div class="rich rv"><h2>Status e o que espero medir</h2>
+<p>O projeto está em desenvolvimento, perto de ir para produção, então ainda não há resultados medidos. Também não houve teste com usuários: login e cadastro seguem padrões consolidados, e me apoiei em heurísticas de usabilidade e boas práticas. Estes são os efeitos esperados, que vou acompanhar depois do lançamento:</p>
+<ul>
+<li>
+<p><strong>Reduzir custos operacionais:</strong> A autonomia do usuário para editar dados e o Magic Link podem reduzir significativamente o volume de chamados no suporte, eliminando a dependência do fornecedor externo. Linha de base: 4.788 chamados de atualização de cadastro em seis meses.</p>
+</li>
+<li>
+<p><strong>Impactar positivamente a conversão:</strong> A eliminação da fricção inicial, o Magic Link alinhado ao comportamento real (92% compram no máximo uma vez) e o design mobile-first tendem a facilitar a conclusão de cadastros e compras. Linha de base: queda de 50% entre o login e o carrinho.</p>
+</li>
+<li>
+<p><strong>Expansão de Mercado:</strong> O suporte a estrangeiros abre a plataforma para um público internacional que antes era bloqueado.</p>
+</li>
+<li>
+<p><strong>Garantir escalabilidade:</strong> O sistema de contas agora é interno, com Design System documentado, permitindo evolução contínua sem dependência externa.</p>
+</li>
+</ul>
+<p>Os indicadores definidos com o time de Produto para acompanhar o lançamento são: taxa de conclusão e tempo médio de cadastro, taxa de sucesso de login, chamados de alteração cadastral, de redefinição de senha e de cadastro de estrangeiros, e duplicidade de contas.</p>
+<h2>Conclusão</h2>
+<p>A decisão mais importante do projeto veio do dado, não da tela: quem compra uma vez por ano não lembra senha, e isso definiu a arquitetura de acesso. Somando o alinhamento entre as áreas e a recusa de um remendo de curto prazo, o resultado é um fluxo de contas que a Uhuu controla e pode evoluir sem depender de fornecedor.</p>
+<p>O novo fluxo de autenticação foi <strong>projetado para ser reutilizável em múltiplos contextos:</strong> site uhuu.com, sistemas internos e aplicações institucionais.</p></div>
+</article>
+</main>
+<nav class="dock" aria-label="Navegação"><a class="nb" href="/portfolio-vinicius/" aria-label="Início"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg><span class="lbl">Início</span><span class="dot"></span></a><a class="nb cur" href="/portfolio-vinicius/projetos" aria-label="Projetos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M199,125.31l-49.88-18.39L130.69,57a19.92,19.92,0,0,0-37.38,0L74.92,106.92,25,125.31a19.92,19.92,0,0,0,0,37.38l49.88,18.39L93.31,231a19.92,19.92,0,0,0,37.38,0l18.39-49.88L199,162.69a19.92,19.92,0,0,0,0-37.38Zm-63.38,35.16a12,12,0,0,0-7.11,7.11L112,212.28l-16.47-44.7a12,12,0,0,0-7.11-7.11L43.72,144l44.7-16.47a12,12,0,0,0,7.11-7.11L112,75.72l16.47,44.7a12,12,0,0,0,7.11,7.11L180.28,144ZM140,40a12,12,0,0,1,12-12h12V16a12,12,0,0,1,24,0V28h12a12,12,0,0,1,0,24H188V64a12,12,0,0,1-24,0V52H152A12,12,0,0,1,140,40ZM252,88a12,12,0,0,1-12,12h-4v4a12,12,0,0,1-24,0v-4h-4a12,12,0,0,1,0-24h4V72a12,12,0,0,1,24,0v4h4A12,12,0,0,1,252,88Z"/></svg><span class="lbl">Projetos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/conteudos" aria-label="Conteúdos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg><span class="lbl">Conteúdos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/sobre" aria-label="Sobre"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg><span class="lbl">Sobre</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/#contato" aria-label="Contato"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg><span class="lbl">Contato</span><span class="dot"></span></a><button class="nb js-search" type="button" aria-label="Busca"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span class="lbl">Busca</span><span class="dot"></span></button><span class="sep"></span><a class="nb" href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg><span class="lbl">LinkedIn</span><span class="dot"></span></a></nav><div class="mnav"><button class="mnav-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><span class="i-open"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></span><span class="i-close" hidden><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></span></button><div class="mnav-menu"><a href="/portfolio-vinicius/">Início<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg></span></a><a href="/portfolio-vinicius/projetos">Projetos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M199,125.31l-49.88-18.39L130.69,57a19.92,19.92,0,0,0-37.38,0L74.92,106.92,25,125.31a19.92,19.92,0,0,0,0,37.38l49.88,18.39L93.31,231a19.92,19.92,0,0,0,37.38,0l18.39-49.88L199,162.69a19.92,19.92,0,0,0,0-37.38Zm-63.38,35.16a12,12,0,0,0-7.11,7.11L112,212.28l-16.47-44.7a12,12,0,0,0-7.11-7.11L43.72,144l44.7-16.47a12,12,0,0,0,7.11-7.11L112,75.72l16.47,44.7a12,12,0,0,0,7.11,7.11L180.28,144ZM140,40a12,12,0,0,1,12-12h12V16a12,12,0,0,1,24,0V28h12a12,12,0,0,1,0,24H188V64a12,12,0,0,1-24,0V52H152A12,12,0,0,1,140,40ZM252,88a12,12,0,0,1-12,12h-4v4a12,12,0,0,1-24,0v-4h-4a12,12,0,0,1,0-24h4V72a12,12,0,0,1,24,0v4h4A12,12,0,0,1,252,88Z"/></svg></span></a><a href="/portfolio-vinicius/conteudos">Conteúdos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg></span></a><a href="/portfolio-vinicius/sobre">Sobre<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg></span></a><a href="/portfolio-vinicius/#contato">Contato<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg></span></a><a href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener">LinkedIn<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg></span></a></div></div>
+<div class="srch" role="dialog" aria-modal="true" aria-label="Busca"><div class="srch-box"><label class="srch-in"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><input type="search" placeholder="Buscar no site..." autocomplete="off"><button class="srch-clear" type="button" aria-label="Limpar" hidden>×</button></label><div class="srch-res"></div></div></div>
+<script src="/portfolio-vinicius/assets/js/lottie.min.js" defer></script>
+<script src="/portfolio-vinicius/assets/js/main.js" defer></script>
+</body>
+</html>

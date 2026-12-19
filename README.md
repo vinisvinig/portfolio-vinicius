@@ -8,8 +8,9 @@ Endereço atual: https://vinisvinig.github.io/portfolio-vinicius/
 ## Como funciona
 
 - Os textos ficam em `content/`, um arquivo `.md` por item.
-- O `build.py` transforma tudo em páginas HTML dentro de `_site/`.
-- A cada push na `main` (e todo dia às 9h, horário de Brasília) o GitHub roda o build e publica sozinho.
+- O `build.py` transforma tudo em páginas HTML na raiz do repositório (`index.html`, `conteudos/`, `sobre/` etc.). Não edite essas pastas à mão: elas são refeitas a cada build.
+- A cada push na `main` que mexa em `content/` ou `assets/` (e todo dia às 9h, horário de Brasília), o GitHub roda o build, faz commit das páginas e o Pages publica.
+- GitHub Pages: Settings > Pages > "Deploy from a branch", branch `main`, pasta `/ (root)`.
 
 ```
 content/
@@ -81,8 +82,10 @@ Campo vazio some da página (sem vídeo, sem botão da Amazon etc.).
 
 ```
 pip install markdown
-BASE= python3 build.py --serve
+BASE= python3 build.py --pasta --serve
 ```
+
+O `--pasta` gera numa pasta separada (`_site/`) só pra teste. Não faça commit de um build feito com `BASE=` vazio na raiz.
 
 Abra http://localhost:8000
 

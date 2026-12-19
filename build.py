@@ -21,10 +21,15 @@ import markdown
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
-OUT = ROOT / "_site"
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 BASE = CFG["base"].rstrip("/")          # "" quando estiver num domínio próprio
 SITE_URL = CFG["url"].rstrip("/")
+# "raiz": as páginas são geradas na raiz do repositório (GitHub Pages "Deploy from a branch").
+# "_site": gera numa pasta separada (útil para testar ou para Pages via GitHub Actions).
+NA_RAIZ = "--pasta" not in sys.argv and CFG.get("saida", "raiz") == "raiz"
+OUT = ROOT if NA_RAIZ else ROOT / "_site"
+MANIFEST = ROOT / ".gerado.txt"
+GERADOS = set()
 TZ = dt.timezone(dt.timedelta(hours=-3))  # horário de Brasília
 TODAY = dt.datetime.now(TZ).date()
 
@@ -244,6 +249,7 @@ def write(path, doc):
     if BASE:
         doc = doc.replace(f'"{BASE}{SITE_URL}', f'"{SITE_URL}')
     target.write_text(doc, encoding="utf-8")
+    GERADOS.add(str(target.relative_to(OUT)))
 
 
 def crumbs(*parts):
@@ -537,14 +543,32 @@ def build_search_and_sitemap():
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("icons"))
+    reservados = {"assets", "content", "_site", ".github"}
+    choque = [p["slug"] for p in projetos if p["slug"] in reservados]
+    if choque:
+        sys.exit(f"Slug de projeto reservado: {choque}")
+    if NA_RAIZ:
+        # apaga só o que o build gerou da última vez
+        if MANIFEST.exists():
+            for rel in MANIFEST.read_text().split():
+                f = ROOT / rel
+                if f.is_file():
+                    f.unlink()
+                    d = f.parent
+                    while d != ROOT and d.exists() and not any(d.iterdir()):
+                        d.rmdir(); d = d.parent
+    else:
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        OUT.mkdir()
+        shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("icons"))
     (OUT / ".nojekyll").write_text("")
     if CFG.get("dominio"):
         (OUT / "CNAME").write_text(CFG["dominio"] + "\n")
     build_home(); build_projetos(); build_conteudos(); build_sobre(); build_404(); build_search_and_sitemap()
+    if NA_RAIZ:
+        GERADOS.update(["sitemap.xml", "robots.txt", "assets/search.json"])
+        MANIFEST.write_text("\n".join(sorted(GERADOS)) + "\n")
     agendados = [a for a in artigos_todos if a["_d"] and a["_d"] > TODAY]
     print(f"Site gerado em {OUT}: {len(projetos)} projetos, {len(artigos)} artigos, {len(livros)} livros, {len(figma)} arquivos Figma.")
     if agendados:

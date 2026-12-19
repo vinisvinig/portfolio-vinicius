@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uhuu Design System - Projeto</title>
+<meta name="description" content="Design system da Uhuu: base do produto e de telas geradas com IA.">
+<link rel="canonical" href="https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uhuu Design System - Projeto">
+<meta property="og:description" content="Design system da Uhuu: base do produto e de telas geradas com IA.">
+<meta property="og:url" content="https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system/">
+<meta property="og:image" content="https://vinisvinig.github.io/portfolio-vinicius/assets/img/G6JQwSHsFZMnIJ625rFqJfLOTNw.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/portfolio-vinicius/assets/img/m5OH4SGAeWz7lH0QeiYY1nLUFvI.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/portfolio-vinicius/assets/img/b52LKfNRv7TsCEMdbVGzmG5mMb8.png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/portfolio-vinicius/assets/fonts/gaegu-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/portfolio-vinicius/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portfolio-vinicius/assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="/portfolio-vinicius";</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4TGT7BVSPW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4TGT7BVSPW");</script>
+</head>
+<body>
+<main>
+<article class="wrap detail proj"><nav class="crumbs rv" aria-label="Você está em"><a href="/portfolio-vinicius/projetos">Projetos</a><span>/</span><span class="now">uhuu-design-system</span></nav>
+<h1 class="rv">Uhuu Design System</h1><p class="lead rv">Design system da Uhuu: base do produto e de telas geradas com IA.</p>
+<img class="proj-hero rv" src="/portfolio-vinicius/assets/img/G6JQwSHsFZMnIJ625rFqJfLOTNw.jpg" alt="">
+<div class="rich rv"><h2>O Desafio: Caos Visual e Débito Técnico</h2>
+<p>O cenário inicial apresentava desafios significativos:</p>
+<ul>
+<li>
+<p><strong>Inconsistência Visual:</strong> Múltiplas identidades visuais ativas, algumas com mais de 9 anos de defasagem.</p>
+</li>
+<li>
+<p><strong>Débito Técnico:</strong> O time de desenvolvimento acumulava problemas ao tentar manter componentes não padronizados.</p>
+</li>
+<li>
+<p><strong>Desconexão:</strong> Falta de alinhamento entre a nova identidade da marca definida pelo Marketing e a interface do produto.</p>
+</li>
+</ul>
+<p>O objetivo não era apenas criar uma biblioteca de componentes bonita, mas estabelecer uma infraestrutura escalável para os times de engenharia.</p></div>
+<img class="proj-img rv" src="/portfolio-vinicius/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg" alt="" loading="lazy"><div class="proj-pair"><img class="rv" src="/portfolio-vinicius/assets/img/RLrA19hFc9Uf8O00Ak11RgWoM.jpg" alt="" loading="lazy"><img class="rv" src="/portfolio-vinicius/assets/img/nKN1KjFInAns7MJnubZ0zIY0DY.jpg" alt="" loading="lazy"></div>
+<div class="rich rv"><h2>Estratégia e Abordagem</h2>
+<p>Adotei uma abordagem focada em <strong>eficiência, adoção e impacto de negócio.</strong> A Uhuu não tinha design system, então criei o dela do zero. Para acelerar, reaproveitei componentes com variantes prontas e fui adaptando tudo à identidade visual e às necessidades de interface da marca: criar componente por componente levaria muito mais tempo, do mesmo jeito que um desenvolvedor não reescreve um código que já existe. Essa adaptação continua, porque o design system é vivo e evolui a cada projeto.</p>
+<h3>1. Auditoria e Engenharia de Cores</h3>
+<p>A primeira etapa foi decodificar a identidade visual da Uhuu para o ambiente digital, partindo do <strong>"Rosa Uhuu" (#EE3680)</strong> definido pelo Marketing.</p>
+<ul>
+<li>
+<p><strong>Matemática das Cores:</strong> Gerei escalas tonais completas (11 steps, de 50 a 950) para as cores Brand (Primária, Secundária e Neutro), garantindo contraste acessível (WCAG AA).</p>
+</li>
+<li>
+<p><strong>Arquitetura Semântica:</strong> Separei a paleta em três categorias lógicas: Principais (Identidade da marca), Suporte (Paleta ampla para contextos específicos) e Semântica (Cores funcionais mapeadas universalmente).</p>
+</li>
+<li>
+<p><strong>Gradientes Baseados em Dados:</strong> Analisei o comportamento visual da marca no Instagram e padronizei os gradientes em tokens reutilizáveis, garantindo consistência entre marketing e produto.</p>
+</li>
+</ul>
+<h3>2. Conectando Design e Código</h3>
+<p>O maior valor de um Design System está na sua adoção pela engenharia.</p>
+<ul>
+<li>
+<p><strong>Tokens e Componentes em React:</strong> Atuei diretamente no repositório (GitHub) atualizando a biblioteca em React/Tailwind. Corrigi lógicas de renderização e refinei a escala tipográfica (Barlow Semi Condensed, 52 estilos: 13 tamanhos em 4 pesos). Só os botões somam mais de 400 variações, entre cores, estilos, estados e tamanhos.</p>
+</li>
+<li>
+<p><strong>Agnosticismo de Ferramenta:</strong> Defendi uma visão estratégica onde a biblioteca é uma ferramenta, não um padrão. A engenharia tem liberdade para usar o framework mais produtivo, desde que ele seja adaptado para refletir a identidade visual da Uhuu.</p>
+</li>
+</ul>
+<h3>3. Design system como base para a IA</h3>
+<p>O objetivo de um design system é acelerar o time, e a IA deixou isso ainda mais claro. Tokens, componentes e regras documentadas viram instruções que a IA consegue seguir. Assim, até quem não domina regras de design consegue gerar uma tela com hierarquia visual, alinhamento e padrão corretos. Telas geradas só com IA, sem um sistema por trás, costumam sair bonitas, mas sem padrão.</p>
+<ul>
+<li>
+<p><strong>Redesign da confirmação de compra:</strong> eu não tinha acesso às telas originais, então o QA me enviou prints de todas as variações da página. Fiz uma tela com a IA do Figma usando o design system e ajustei à mão o que ela não acertou. Mantive as regras que não dependiam do design, como o bloco do programa Compra e Volta, que é um conteúdo embutido de parceiro e precisa ficar como está. A partir dessa referência, a IA gerou as outras variações.</p>
+</li>
+<li>
+<p><strong>Mobile:</strong> o mesmo processo. Ajustei uma tela (cabeçalho, navbar e alguns componentes) e a IA fez as demais. Fiz cerca de 10% do trabalho de tela; os outros 90% foram gerados pela IA e revisados por mim.</p>
+</li>
+</ul>
+<p>Como tudo segue o mesmo padrão, o desenvolvimento também pode levar as telas e os tokens para a própria IA de código e chegar ao mesmo resultado.</p></div>
+<img class="proj-img rv" src="/portfolio-vinicius/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg" alt="" loading="lazy">
+<div class="rich rv"><h2>O Impacto</h2>
+<p>Não medi o tempo de forma controlada. Os números abaixo são minha estimativa, comparando com projetos anteriores.</p>
+<ul>
+<li>
+<p><strong>Protótipos novos:</strong> de 50% a 60% mais rápidos. Projetos que levavam meses passaram a levar semanas.</p>
+</li>
+<li>
+<p><strong>Redesigns:</strong> ainda mais rápidos, porque a estrutura e os dados já existem. Na confirmação de compra, a IA gerou cerca de 90% das telas a partir de uma referência por plataforma.</p>
+</li>
+<li>
+<p><strong>Projeto Contas:</strong> foi o primeiro projeto a usar o design system, e os dois evoluíram juntos. As primeiras telas demoraram, porque os componentes ainda estavam sendo criados; as seguintes saíram bem mais rápido, reaproveitando o que já existia.</p>
+</li>
+<li>
+<p><strong>Consistência de marca:</strong> marketing, design e desenvolvimento usam os mesmos tokens, documentados e prontos para uso em código.</p>
+</li>
+<li>
+<p><strong>Liderança e alinhamento:</strong> estabeleci um processo claro de comunicação entre Design, Marketing e Engenharia, para que o design system seja tratado como um produto vivo e colaborativo.</p>
+</li>
+</ul>
+<p>Isso já muda como o time trabalha. Numa reunião recente sobre um novo app, em vez de prototipar tela a tela, combinamos definir primeiro o fluxo ideal e depois gerar o protótipo com IA a partir do design system.</p>
+<h2>Conclusão</h2>
+<p>O Uhuu Design System provou que maturidade em design não é sobre desenhar botões bonitos no Figma, mas sobre <strong>orquestrar sistemas.</strong> É sobre entender a matemática por trás das cores, a dor do código, a dor do desenvolvedor e o objetivo do negócio, unindo tudo isso em uma infraestrutura escalável. Com a IA, esse sistema virou também o que garante que o que é gerado rápido saia consistente.</p></div>
+</article>
+</main>
+<nav class="dock" aria-label="Navegação"><a class="nb" href="/portfolio-vinicius/" aria-label="Início"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg><span class="lbl">Início</span><span class="dot"></span></a><a class="nb cur" href="/portfolio-vinicius/projetos" aria-label="Projetos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M199,125.31l-49.88-18.39L130.69,57a19.92,19.92,0,0,0-37.38,0L74.92,106.92,25,125.31a19.92,19.92,0,0,0,0,37.38l49.88,18.39L93.31,231a19.92,19.92,0,0,0,37.38,0l18.39-49.88L199,162.69a19.92,19.92,0,0,0,0-37.38Zm-63.38,35.16a12,12,0,0,0-7.11,7.11L112,212.28l-16.47-44.7a12,12,0,0,0-7.11-7.11L43.72,144l44.7-16.47a12,12,0,0,0,7.11-7.11L112,75.72l16.47,44.7a12,12,0,0,0,7.11,7.11L180.28,144ZM140,40a12,12,0,0,1,12-12h12V16a12,12,0,0,1,24,0V28h12a12,12,0,0,1,0,24H188V64a12,12,0,0,1-24,0V52H152A12,12,0,0,1,140,40ZM252,88a12,12,0,0,1-12,12h-4v4a12,12,0,0,1-24,0v-4h-4a12,12,0,0,1,0-24h4V72a12,12,0,0,1,24,0v4h4A12,12,0,0,1,252,88Z"/></svg><span class="lbl">Projetos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/conteudos" aria-label="Conteúdos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg><span class="lbl">Conteúdos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/sobre" aria-label="Sobre"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg><span class="lbl">Sobre</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/#contato" aria-label="Contato"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg><span class="lbl">Contato</span><span class="dot"></span></a><button class="nb js-search" type="button" aria-label="Busca"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span class="lbl">Busca</span><span class="dot"></span></button><span class="sep"></span><a class="nb" href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg><span class="lbl">LinkedIn</span><span class="dot"></span></a></nav><div class="mnav"><button class="mnav-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><span class="i-open"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></span><span class="i-close" hidden><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></span></button><div class="mnav-menu"><a href="/portfolio-vinicius/">Início<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg></span></a><a href="/portfolio-vinicius/projetos">Projetos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M199,125.31l-49.88-18.39L130.69,57a19.92,19.92,0,0,0-37.38,0L74.92,106.92,25,125.31a19.92,19.92,0,0,0,0,37.38l49.88,18.39L93.31,231a19.92,19.92,0,0,0,37.38,0l18.39-49.88L199,162.69a19.92,19.92,0,0,0,0-37.38Zm-63.38,35.16a12,12,0,0,0-7.11,7.11L112,212.28l-16.47-44.7a12,12,0,0,0-7.11-7.11L43.72,144l44.7-16.47a12,12,0,0,0,7.11-7.11L112,75.72l16.47,44.7a12,12,0,0,0,7.11,7.11L180.28,144ZM140,40a12,12,0,0,1,12-12h12V16a12,12,0,0,1,24,0V28h12a12,12,0,0,1,0,24H188V64a12,12,0,0,1-24,0V52H152A12,12,0,0,1,140,40ZM252,88a12,12,0,0,1-12,12h-4v4a12,12,0,0,1-24,0v-4h-4a12,12,0,0,1,0-24h4V72a12,12,0,0,1,24,0v4h4A12,12,0,0,1,252,88Z"/></svg></span></a><a href="/portfolio-vinicius/conteudos">Conteúdos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg></span></a><a href="/portfolio-vinicius/sobre">Sobre<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg></span></a><a href="/portfolio-vinicius/#contato">Contato<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg></span></a><a href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener">LinkedIn<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg></span></a></div></div>
+<div class="srch" role="dialog" aria-modal="true" aria-label="Busca"><div class="srch-box"><label class="srch-in"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><input type="search" placeholder="Buscar no site..." autocomplete="off"><button class="srch-clear" type="button" aria-label="Limpar" hidden>×</button></label><div class="srch-res"></div></div></div>
+<script src="/portfolio-vinicius/assets/js/lottie.min.js" defer></script>
+<script src="/portfolio-vinicius/assets/js/main.js" defer></script>
+</body>
+</html>

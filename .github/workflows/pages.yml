@@ -1,21 +1,23 @@
-name: Publicar site
+name: Gerar site
 
+# Gera as páginas na raiz do repositório e faz commit.
+# O GitHub Pages ("Deploy from a branch", main, pasta raiz) publica o resultado.
 on:
   push:
     branches: [main]
+    paths: ["content/**", "assets/**", "build.py", "site.json"]
   schedule:
     # todo dia às 9h (horário de Brasília) para publicar posts agendados
     - cron: "0 12 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: gerar-site
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -27,15 +29,17 @@ jobs:
           python-version: "3.12"
       - run: pip install markdown
       - run: python3 build.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Commit das páginas geradas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualiza páginas geradas"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
