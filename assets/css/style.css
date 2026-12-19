@@ -254,7 +254,7 @@ main{min-height:100vh;padding-bottom:180px}
 .bsec{margin-top:72px}
 .bsec h2{font-size:24px;line-height:1.2}
 .bsec .who{font:700 22px/1 "Gaegu",sans-serif;margin:14px 0 17px}
-.video{margin-top:18px;width:504px;max-width:100%;height:860px;border:2px solid var(--text);border-radius:16px;overflow:hidden;background:#fff}
+.video{margin-top:18px;width:100%;height:1120px;border:2px solid var(--text);border-radius:16px;overflow:hidden;background:#fff}
 .video iframe{width:100%;height:100%;border:0}
 .acc-link{display:inline-block;margin-top:20px;font:700 22px/1.2 "Gaegu",sans-serif;color:var(--accent)}
 .acc-link:hover{text-decoration:underline}
@@ -391,7 +391,7 @@ main{min-height:100vh;padding-bottom:180px}
   .book-top{flex-direction:column;margin-top:59px}
   .book-top h2,.bsec h2{font-size:20px}
   .book-top .bcover{width:200px}
-  .video{height:640px}
+  .video{height:760px}
   .sobre-img{margin-top:182px;margin-left:-24px;margin-right:-24px}
   .sobre-img img{border-radius:0}
   .sobre-img .fx{display:none}
