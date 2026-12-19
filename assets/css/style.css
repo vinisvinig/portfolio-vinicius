@@ -342,8 +342,10 @@ main{min-height:100vh;padding-bottom:180px}
   .about-col{text-align:center;width:100%}
   .about-col h3{font-size:20px}
   .about-col .socials,.about-col .chips{justify-content:center}
-  .job .meta{justify-content:center}
+  .job .meta{justify-content:center;flex-wrap:wrap;gap:4px 12px}
+  .job .meta b,.job .meta span{white-space:nowrap}
   .about-col .cv{margin:0}
+  .about-col .job p{max-width:none}
   .pcards{gap:64px;margin-top:64px}
   .pcards-all{margin-top:278px}
   .proj-head{padding-top:281px}
