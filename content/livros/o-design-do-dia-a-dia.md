@@ -4,7 +4,7 @@ autor: Don Norman
 categorias: UX e Design
 ordem: 7
 capa: gQMrhQ6QZUT80CCdEOzqXkAJo.jpg
-link_amazon: https://www.amazon.com.br/s?k=O+design+do+dia+a+dia+Don+Norman&i=stripbooks&tag=vinisvinig-20
+link_amazon: https://link.amazon/B0a8kgCG7
 sobre_o_autor: Cientista cognitivo, foi vice-presidente na Apple e é cofundador do Nielsen Norman Group. Ajudou a popularizar o termo "experiência do usuário".
 ---
 

@@ -4,7 +4,7 @@ autor: Austin Kleon
 categorias: Criatividade e carreira, Reflexão e vida
 ordem: 19
 capa: UF88yN583BCNVaxPZbdxGsCxS0.jpg
-link_amazon: https://www.amazon.com.br/s?k=Siga+em+frente+Austin+Kleon&i=stripbooks&tag=vinisvinig-20
+link_amazon: https://link.amazon/B06MXnqdm
 sobre_o_autor: Escritor e artista americano. Fecha a trilogia sobre criatividade que começa com "Roube como um artista" e "Mostre seu trabalho!".
 ---
 
