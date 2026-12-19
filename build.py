@@ -31,7 +31,7 @@ OUT = ROOT if NA_RAIZ else ROOT / "_site"
 MANIFEST = ROOT / ".gerado.txt"
 GERADOS = set()
 TZ = dt.timezone(dt.timedelta(hours=-3))  # horário de Brasília
-TODAY = dt.datetime.now(TZ).date()
+TODAY = dt.date.fromisoformat(os.environ["HOJE"]) if os.environ.get("HOJE") else dt.datetime.now(TZ).date()
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
@@ -160,11 +160,20 @@ SOCIAL = [("LinkedIn", "s-linkedin-logo", LINKEDIN),
           ("Currículo em PDF", "s-file-pdf", CFG["curriculo"])]
 
 
+SOC_D = [0.2, 0.4, 0.3, 0.3, 0.1]  # atrasos de entrada iguais aos do Framer
+HOME_CHIP_D = [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.3, 0.3]
+SOBRE_CHIP_D = [0.1, 0.15, 0.2, 0.3, 0.35, 0.35, 0.35, 0.1, 0.15, 0.2, 0.3]
+
+
+def chips(items, delays):
+    return "".join(f'<span class="chip rv" data-d="{delays[k % len(delays)]}">{esc(c)}</span>' for k, c in enumerate(items))
+
+
 def socials(which=None):
     items = SOCIAL if which is None else [s for s in SOCIAL if s[0] in which]
     return '<div class="socials">' + "".join(
-        f'<a class="soc" href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}" title="{esc(n)}">{icon(i)}</a>'
-        for n, i, u in items) + "</div>"
+        f'<a class="soc rv" data-d="{SOC_D[k % len(SOC_D)]}" href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}" title="{esc(n)}"><span class="soc-in"><span class="ic">{icon(i)}</span><span class="arr">{icon("s-arrow-up-right")}</span></span></a>'
+        for k, (n, i, u) in enumerate(items)) + "</div>"
 
 
 def nav(current):
@@ -326,7 +335,7 @@ def build_home():
     st = [("+2,5 mi de trabalha&shy;dores", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
           ("R$ 1M em edital", "orange", 24, 446, -7, 468), (PIN + "Brasil, RS Remoto", "blue", 138, 504, 115, 528),
           ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778)]
-    stickies = "".join(f'<div class="sticky rv rv-s" style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;background:var(--{c})">{t}</div>' for t, c, x, y, mx, my in st)
+    stickies = "".join(f'<div class="sticky rv" data-enter="-70,70,34,1" style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;background:var(--{c})">{t}</div>' for t, c, x, y, mx, my in st)
     body = f"""
 <section class="hero">
   <div class="hero-in">
@@ -334,8 +343,8 @@ def build_home():
     <h1 class="rv">Olá, sou o Vinícius</h1>
     <p class="role rv">Product Designer (UX/UI)<br>+2,5 mi de trabalhadores na plataforma</p>
     <div class="sts">
-      <div class="sticky st2 rv rv-s">👋</div>
-      <div class="sticky st1 rv rv-s">Disponível para contratação</div>
+      <div class="sticky st2 rv" data-r="-6" data-enter="70,70,-34,0" data-d="1.4">👋</div>
+      <div class="sticky st1 rv" data-r="16" data-enter="-70,70,50,0" data-d="1.4">Disponível para contratação</div>
     </div>
   </div>
 </section>
@@ -351,8 +360,8 @@ def build_home():
       {stickies}
     </div>
     <div class="about-col">
-      <div class="blk rv"><h3>Links</h3>{socials(["LinkedIn", "Figma", "Currículo em PDF"])}</div>
-      <div class="blk rv"><h3>Habilidades</h3><div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in ["Discovery","UX Research","Product Strategy","Usabilidade","Design Systems","Acessibilidade","Métricas de produto"])}</div></div>
+      <div class="blk"><h3 class="rv">Links</h3>{socials(["LinkedIn", "Figma", "Currículo em PDF"])}</div>
+      <div class="blk"><h3 class="rv">Habilidades</h3><div class="chips">{chips(["Discovery","UX Research","Product Strategy","Usabilidade","Design Systems","Acessibilidade","Métricas de produto"], HOME_CHIP_D)}</div></div>
       <div class="blk"><h3 class="rv">Experiência</h3>
         <div class="job rv"><h4>Uhuu.com</h4><p class="meta"><b>Product Designer</b><span>2026 - Atualmente</span></p><p>Único Product Designer do e-commerce de ingressos: Nova Experiência, autenticação e Design System criado do zero.</p></div>
         <div class="job rv"><h4>SESI-RS</h4><p class="meta"><b>Product Designer (UX/UI)</b><span>2023 - 2026</span></p><p>Liderei o UX do Mentis360 (edital de R$ 1 mi, entregue ao SESI Nacional), app Meu SESI RS e 4 design systems, com pesquisa em campo.</p></div>
@@ -372,7 +381,7 @@ def build_home():
   {sec_title("Contato")}
   <div class="contact wrap">
     <a class="mail rv" href="mailto:{CFG['email']}">{CFG['email']}</a>
-    <div class="rv">{socials()}</div>
+    <div>{socials()}</div>
     {contact_form()}
   </div>
 </section>
@@ -488,7 +497,7 @@ def build_conteudos():
 
 def build_sobre():
     S = json.loads((CONTENT / "sobre.json").read_text(encoding="utf-8"))
-    st = "".join(f'<div class="sticky rv rv-s" style="--x:{s["x"]}px;--y:{s["y"]}px;--mx:{s["mx"]}px;--my:{s["my"]}px;--r:{s.get("r",0)}deg;background:var(--{s["cor"]})">{s["texto"]}</div>'
+    st = "".join(f'<div class="sticky" data-r="{s.get("r",0)}" style="--x:{s["x"]}px;--y:{s["y"]}px;--mx:{s["mx"]}px;--my:{s["my"]}px;--r:{s.get("r",0)}deg;background:var(--{s["cor"]})">{s["texto"]}</div>'
                  for s in S["stickies"])
     xp = "".join(f"""<div class="xp rv"><img src="{img(j['logo'])}" alt="{esc(j['empresa'])}" loading="lazy"><div class="job"><h4>{esc(j['empresa'])}</h4>
 <p class="meta"><b>{esc(j['cargo'])}</b><span>{esc(j['periodo'])}</span></p>{j['html']}</div></div>""" for j in S["experiencia"])
@@ -501,13 +510,13 @@ def build_sobre():
 <div class="sobre-img rv"><img src="{img(S['foto'])}" alt="{esc(S.get('foto_alt',''))}">{lottie("lines", "fx", "data-play=view")}</div>
 <div class="sobre-st">{st}</div>
 <section class="sobre-sec"><h2 class="rv">Sobre mim</h2><div class="rich rv">{S['sobre_html']}</div>
-<div class="chips rv" style="margin-top:32px">{''.join(f'<span class="chip">{esc(c)}</span>' for c in S['habilidades'])}</div></section>
+<div class="chips" style="margin-top:32px;row-gap:24px">{chips(S['habilidades'], SOBRE_CHIP_D)}</div></section>
 <section class="sobre-sec" style="margin-top:200px"><div class="head rv"><h2>Experiência</h2>{cv}</div>{xp}</section>
 <section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Competências</h2>{cv}</div>{comp}</section>
 <section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Formação selecionada</h2>{cv}</div>{edu}</section>
 <section class="sobre-sec" style="margin-top:140px" id="contato"><h2 class="rv">Faça Contato</h2>
 <div class="contact" style="text-align:left;margin-top:48px"><a class="mail rv" href="mailto:{CFG['email']}">{CFG['email']}</a>
-<div class="rv" style="margin-top:24px">{socials()}</div>{contact_form()}</div></section>
+<div style="margin-top:24px">{socials()}</div>{contact_form()}</div></section>
 </div>"""
     page("/sobre", "Sobre", body, desc=S["descricao"], current="/sobre",
          image=img(S["foto"]))
@@ -530,7 +539,7 @@ def build_search_and_sitemap():
     idx += [{"t": p["titulo"], "u": f"/{p['slug']}", "x": plain(p.get("descricao", "") + " " + p["body"])} for p in projetos]
     idx += [{"t": a["titulo"], "u": f"/conteudos/{a['slug']}", "x": plain(a.get("resumo", "") + " " + a.get("categorias", "") + " " + a["body"])} for a in artigos]
     idx += [{"t": b["titulo"], "u": f"/conteudos/{b['slug']}", "x": plain(b.get("autor", "") + " " + b["body"])} for b in livros]
-    idx += [{"t": f["titulo"], "u": f"/conteudos/{f['slug']}", "x": plain(f["body"])} for f in figma]
+    idx += [{"t": f["titulo"], "u": f.get("link_figma") or f"/conteudos/{f['slug']}", "x": plain(f["body"])} for f in figma]
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "search.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
 

@@ -4,22 +4,174 @@
   var BASE = window.SITE_BASE || "";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Entrada dos elementos (com escalonamento) ---------- */
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    var batch = entries.filter(function (e) { return e.isIntersecting; });
-    batch.forEach(function (e, i) {
-      e.target.style.transitionDelay = Math.min(i * 80, 400) + "ms";
-      e.target.classList.add("in");
-      io.unobserve(e.target);
+  /* ---------- Movimento com mola (os mesmos valores do Framer) ----------
+     Cada elemento animado guarda x, y, rotação, escala e opacidade e anda até
+     o alvo com uma mola. Dá pra interromper no meio (hover, arrastar). */
+  var SPRING = {
+    appear: { k: 300, c: 24, m: 4 },   // entrada dos elementos
+    hover: { k: 400, c: 30, m: 1 },    // post-its e cards no hover
+    icon: { k: 307, c: 21, m: 3 }      // ícones sociais
+  };
+  var PROPS = ["x", "y", "r", "s", "o"];
+  var active = [];
+  var running = false;
+
+  function Mover(el, init, base) {
+    this.el = el;
+    this.base = base;
+    this.v = {}; this.vel = {}; this.t = {};
+    for (var i = 0; i < 5; i++) {
+      var k = PROPS[i];
+      this.v[k] = init[k]; this.t[k] = base[k]; this.vel[k] = 0;
+    }
+    this.sp = SPRING.appear;
+    this.render();
+  }
+  Mover.prototype.go = function (target, sp) {
+    for (var k in target) this.t[k] = target[k];
+    if (sp) this.sp = sp;
+    if (active.indexOf(this) < 0) active.push(this);
+    if (!running) { running = true; last = 0; requestAnimationFrame(tick); }
+  };
+  Mover.prototype.set = function (vals) {
+    for (var k in vals) { this.v[k] = vals[k]; this.t[k] = vals[k]; this.vel[k] = 0; }
+    this.render();
+  };
+  Mover.prototype.render = function () {
+    var v = this.v, st = this.el.style;
+    st.transform = "translate(" + v.x.toFixed(2) + "px," + v.y.toFixed(2) + "px) rotate(" + v.r.toFixed(2) + "deg) scale(" + v.s.toFixed(4) + ")";
+    st.opacity = Math.max(0, Math.min(1, v.o)).toFixed(3);
+  };
+  Mover.prototype.step = function (dt) {
+    var sp = this.sp, done = true;
+    for (var i = 0; i < 5; i++) {
+      var k = PROPS[i], x = this.v[k], t = this.t[k], vel = this.vel[k];
+      var a = (-sp.k * (x - t) - sp.c * vel) / sp.m;
+      vel += a * dt; x += vel * dt;
+      var tol = k === "s" || k === "o" ? 0.0005 : 0.01;
+      if (Math.abs(x - t) < tol && Math.abs(vel) < tol * 10) { x = t; vel = 0; } else done = false;
+      this.v[k] = x; this.vel[k] = vel;
+    }
+    return done;
+  };
+  var last = 0;
+  function tick(now) {
+    var dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+    last = now;
+    var n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+    active = active.filter(function (m) {
+      var done = false;
+      for (var i = 0; i < n; i++) done = m.step(h);
+      m.render();
+      return !done;
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }) : null;
+    if (active.length) requestAnimationFrame(tick); else running = false;
+  }
+
+  function num(el, name, def) {
+    var v = el.getAttribute(name);
+    return v === null || v === "" ? def : parseFloat(v);
+  }
+  function mover(el) {
+    if (el._m) return el._m;
+    var r = num(el, "data-r", 0);
+    var base = { x: 0, y: 0, r: r, s: 1, o: 1 };
+    var init = { x: 0, y: 40, r: r, s: 1, o: 0 };
+    var enter = el.getAttribute("data-enter");
+    if (enter) {
+      var e = enter.split(",").map(parseFloat);
+      init = { x: e[0], y: e[1], r: e[2], s: 1, o: e[3] };
+    }
+    if (reduce || !io) init = base;
+    el._m = new Mover(el, init, base);
+    return el._m;
+  }
+
+  /* ---------- Entrada dos elementos (aparecem quando metade está na tela) ---------- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var tall = e.boundingClientRect.height > window.innerHeight;
+      if (!e.isIntersecting || (e.intersectionRatio < 0.5 && !(tall && e.intersectionRect.height > window.innerHeight * 0.5))) return;
+      io.unobserve(e.target);
+      var m = mover(e.target);
+      setTimeout(function () {
+        m.go({ x: m.base.x, y: m.base.y, r: m.base.r, s: 1, o: 1 }, SPRING.appear);
+        e.target.classList.add("in");
+      }, num(e.target, "data-d", 0) * 1000);
+    });
+  }, { threshold: [0, 0.25, 0.5, 0.75, 1] }) : null;
 
   function reveal(root) {
     (root || document).querySelectorAll(".rv:not(.in)").forEach(function (el) {
-      if (!io || reduce) el.classList.add("in"); else io.observe(el);
+      var m = mover(el);
+      if (!io || reduce) { m.set(m.base); el.classList.add("in"); }
+      else io.observe(el);
     });
   }
   reveal();
+
+  /* ---------- Post-its: crescem e giram no hover, e dá pra arrastar ---------- */
+  document.querySelectorAll(".sticky").forEach(function (el) {
+    var m = mover(el);
+    var hr = num(el, "data-hr", m.base.r);
+    var drag = null, over = false;
+    function rest() { m.go({ s: 1, r: m.base.r }, SPRING.hover); }
+    el.addEventListener("pointerenter", function (ev) {
+      over = true;
+      if (ev.pointerType === "mouse" && !reduce) m.go({ s: 1.1, r: hr }, SPRING.hover);
+    });
+    el.addEventListener("pointerleave", function () { over = false; if (!drag) rest(); });
+    el.addEventListener("pointerdown", function (ev) {
+      if (ev.button !== 0) return;
+      ev.preventDefault();
+      el.setPointerCapture(ev.pointerId);
+      drag = { x: ev.clientX - m.v.x, y: ev.clientY - m.v.y };
+      el.classList.add("dragging");
+    });
+    el.addEventListener("pointermove", function (ev) {
+      if (!drag) return;
+      var x = ev.clientX - drag.x, y = ev.clientY - drag.y;
+      m.v.x = m.t.x = x; m.v.y = m.t.y = y; m.vel.x = m.vel.y = 0;
+      m.base.x = x; m.base.y = y;
+      m.render();
+    });
+    function end() {
+      if (!drag) return;
+      drag = null; el.classList.remove("dragging");
+      if (!over) rest();
+    }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  });
+
+  /* ---------- Cards de conteúdo: sobem 4px no hover ---------- */
+  document.querySelectorAll(".post").forEach(function (el) {
+    el.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType !== "mouse" || reduce) return;
+      var m = mover(el);
+      if (el.classList.contains("in")) m.go({ y: -4 }, SPRING.hover);
+    });
+    el.addEventListener("pointerleave", function () {
+      var m = el._m;
+      if (m && el.classList.contains("in")) m.go({ y: 0 }, SPRING.hover);
+    });
+  });
+
+  /* ---------- Ícones sociais: giram, crescem e o ícone vira seta ---------- */
+  document.querySelectorAll(".soc").forEach(function (el) {
+    var box = el.querySelector(".soc-in"), a = el.querySelector(".ic"), b = el.querySelector(".arr");
+    if (!box || !a || !b || reduce) return;
+    var mb = new Mover(box, { x: 0, y: 0, r: 0, s: 1, o: 1 }, { x: 0, y: 0, r: 0, s: 1, o: 1 });
+    var ma = new Mover(a, { x: 0, y: 0, r: 0, s: 1, o: 1 }, { x: 0, y: 0, r: 0, s: 1, o: 1 });
+    var mr = new Mover(b, { x: 0, y: 0, r: 0, s: 0.667, o: 0 }, { x: 0, y: 0, r: 0, s: 0.667, o: 0 });
+    el.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType !== "mouse") return;
+      mb.go({ r: -10, s: 1.1 }, SPRING.icon); ma.go({ s: 0.667, o: 0 }, SPRING.icon); mr.go({ s: 1, o: 1 }, SPRING.icon);
+    });
+    el.addEventListener("pointerleave", function () {
+      mb.go({ r: 0, s: 1 }, SPRING.icon); ma.go({ s: 1, o: 1 }, SPRING.icon); mr.go({ s: 0.667, o: 0 }, SPRING.icon);
+    });
+  });
 
   /* ---------- Animações Lottie (as mesmas do Framer) ---------- */
   var cache = {};
@@ -118,7 +270,8 @@
     if (!hits.length) { res.innerHTML = '<p class="srch-empty">Nada encontrado.</p>'; return; }
     res.innerHTML = hits.map(function (h) {
       var d = document.createElement("div"); d.textContent = h.it.t;
-      return '<a href="' + BASE + h.it.u + '"><b>' + d.innerHTML + "</b><small>" + h.it.u + "</small></a>";
+      var ext = /^https?:/.test(h.it.u);
+      return '<a href="' + (ext ? h.it.u : BASE + h.it.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + "><b>" + d.innerHTML + "</b><small>" + (ext ? "Figma Community" : h.it.u) + "</small></a>";
     }).join("");
   }
   if (srch) {
