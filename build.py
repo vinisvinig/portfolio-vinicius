@@ -22,6 +22,10 @@ import markdown
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+# Domínio: basta preencher "dominio" no site.json (ex.: "viniciusgirardi.com.br").
+# Com ele, o endereço vira https://dominio e o caminho base some sozinho.
+if CFG.get("dominio"):
+    CFG["url"], CFG["base"] = "https://" + CFG["dominio"].strip().strip("/"), ""
 BASE = CFG["base"].rstrip("/")          # "" quando estiver num domínio próprio
 SITE_URL = CFG["url"].rstrip("/")
 # "raiz": as páginas são geradas na raiz do repositório (GitHub Pages "Deploy from a branch").
@@ -201,10 +205,50 @@ SEARCH = ('<div class="srch" role="dialog" aria-modal="true" aria-label="Busca">
           '<div class="srch-res"></div></div></div>')
 
 
-def page(path, title, body, desc=None, current=None, image=None, og_type="website"):
-    desc = desc or CFG["descricao"]
+def resumo_txt(s, n=155):
+    """Texto puro e curto para meta description (corta na palavra)."""
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)|<[^>]+>", " ", s or "")
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"[#*_>`]", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+def abs_url(u):
+    return u if u.startswith("http") else SITE_URL + u
+
+
+PESSOA = {"@type": "Person", "@id": SITE_URL + "/#pessoa", "name": "Vinícius Souza Girardi",
+          "jobTitle": "Product Designer", "url": SITE_URL + "/",
+          "sameAs": [u for n, _, u in SOCIAL if n != "Currículo em PDF"]}
+
+
+def bc_ld(*parts):
+    """BreadcrumbList a partir dos mesmos itens do caminho de pão."""
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": abs_url(h if h.endswith("/") or "#" in h else h + "/")} if h else {})}
+        for i, (n, h) in enumerate(parts)]}
+
+
+def page(path, title, body, desc=None, current=None, image=None, og_type="website", ld=None, noindex=False,
+         publicado=None, atualizado=None, img_alt=None):
+    desc = resumo_txt(desc or CFG["descricao"])
+    if "Vinícius" not in title and path != "/404" and len(title) <= 45:
+        title = f"{title} | Vinícius Girardi"
     url = SITE_URL + (path if path.endswith("/") else path + "/")
     image = SITE_URL + (image or "/assets/img/og-home.jpg")
+    site_name = "Vinícius Souza Girardi"
+    meta_extra = ""
+    if publicado:
+        meta_extra += f'<meta property="article:published_time" content="{publicado}">'
+    if atualizado or publicado:
+        meta_extra += f'<meta property="article:modified_time" content="{atualizado or publicado}">'
+    if noindex:
+        meta_extra += '<meta name="robots" content="noindex,follow">'
+    ld_html = ""
+    if ld:
+        graph = {"@context": "https://schema.org", "@graph": ld if isinstance(ld, list) else [ld]}
+        ld_html = '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     ga = CFG.get("google_analytics", "")
     ga_tag = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>'
               f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>') if ga else ""
@@ -220,10 +264,23 @@ def page(path, title, body, desc=None, current=None, image=None, og_type="websit
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
+<meta name="author" content="Vinícius Souza Girardi">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="{esc(image)}">
+<meta property="og:image:alt" content="{esc(img_alt or title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(image)}">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">{meta_extra}
+{ld_html}
 <link rel="icon" href="/assets/img/m5OH4SGAeWz7lH0QeiYY1nLUFvI.png" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/assets/img/b52LKfNRv7TsCEMdbVGzmG5mMb8.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/gaegu-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -395,14 +452,23 @@ def build_home():
   <div class="posts opts">{opcoes_conteudo()}</div>
 </section>
 """
-    page("/", CFG["titulo"], body, current="/")
+    page("/", CFG["titulo"], body, current="/", ld=[
+        {"@type": "WebSite", "@id": SITE_URL + "/#site", "name": "Vinícius Souza Girardi", "url": SITE_URL + "/",
+         "inLanguage": "pt-BR", "publisher": {"@id": SITE_URL + "/#pessoa"}},
+        {**PESSOA, "description": CFG["descricao"]}])
 
 
 def build_projetos():
     body = f"""<div class="wrap page-head proj-head">{crumbs(("Início", "/"), ("Projetos", None))}
 <h1 class="rv">Projetos</h1><p class="sub rv">Os melhores projetos selecionados</p></div>
 <div class="pcards pcards-all">{''.join(project_card(p) for p in projetos)}</div>"""
-    page("/projetos", "Projetos", body, current="/projetos")
+    page("/projetos", "Projetos", body, current="/projetos",
+         desc="Estudos de caso de Product Design e UX/UI: pesquisa, fluxos, design system e resultados de cada projeto.",
+         ld=[{"@type": "CollectionPage", "name": "Projetos", "url": SITE_URL + "/projetos/",
+              "mainEntity": {"@type": "ItemList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "url": f"{SITE_URL}/{p['slug']}/", "name": p["titulo"]}
+                  for i, p in enumerate(projetos)]}},
+             bc_ld(("Início", "/"), ("Projetos", None))])
 
     for p in projetos:
         secs = (p["body"].split("<!-- secao -->") + ["", "", ""])[:3]
@@ -423,8 +489,13 @@ def build_projetos():
 {i(5)}
 <div class="rich rv">{md(secs[2])}</div>
 </article>"""
+        pimg = img(p.get("imagem1")) if p.get("imagem1", "").endswith((".jpg", ".png", ".webp")) else None
         page(f"/{p['slug']}", f"{p['titulo']} - Projeto", body, desc=p.get("descricao"), current="/projetos",
-             image=img(p.get("imagem1")) if p.get("imagem1", "").endswith((".jpg", ".png", ".webp")) else None)
+             image=pimg, img_alt=p.get("imagem1_alt"),
+             ld=[{"@type": "CreativeWork", "name": p["titulo"], "description": p.get("descricao", ""),
+                  "url": f"{SITE_URL}/{p['slug']}/", "inLanguage": "pt-BR", "creator": {"@id": SITE_URL + "/#pessoa"},
+                  **({"image": SITE_URL + pimg} if pimg else {}), "genre": p.get("rotulo", "")},
+                 PESSOA, bc_ld(("Início", "/"), ("Projetos", "/projetos"), (p["titulo"], None))])
 
 
 def pills(items, fixed):
@@ -474,7 +545,14 @@ def build_conteudos():
         body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), (nome, None))}
 <h1 class="rv">{esc(nome)}</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p></div>
 <div class="panel"><div class="posts">{cards[slug]}</div></div>"""
-        page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos")
+        itens = {"artigos": artigos, "arquivos-figma": figma, "livros": livros}[slug]
+        page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos",
+             ld=[{"@type": "CollectionPage", "name": nome, "url": f"{SITE_URL}/conteudos/{slug}/", "inLanguage": "pt-BR",
+                  "mainEntity": {"@type": "ItemList", "itemListElement": [
+                      {"@type": "ListItem", "position": i + 1, "name": it["titulo"],
+                       "url": (it.get("link_figma") if slug == "arquivos-figma" and it.get("link_figma") else f"{SITE_URL}/conteudos/{it['slug']}/")}
+                      for i, it in enumerate(itens)]}},
+                 bc_ld(("Início", "/"), ("Conteúdos", "/#conteudos"), (nome, None))])
 
     destino = {"livros": "livros", "figma": "arquivos-figma", "artigos": "artigos"}
     # /conteudos não existe mais como página: leva para a seção Conteúdos da home
@@ -482,7 +560,7 @@ def build_conteudos():
     body = f"""<div class="wrap page-head"><h1>Conteúdos</h1><p class="sub"><a href="/#conteudos">Ver os tipos de conteúdo</a></p></div>
 <script>(function(){{var q=new URLSearchParams(location.search),m={json.dumps(destino)},d=m[q.get("aba")],B=window.SITE_BASE||"";
 location.replace(B+(d?"/conteudos/"+d+"/":"/#conteudos"));}})();</script>"""
-    page("/conteudos", "Conteúdos", body, desc=CFG["sub_conteudos"], current="/conteudos")
+    page("/conteudos", "Conteúdos", body, desc=CFG["sub_conteudos"], current="/conteudos", noindex=True)
 
     for a in artigos:
         body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Artigos", "/conteudos/artigos"))}
@@ -493,8 +571,17 @@ location.replace(B+(d?"/conteudos/"+d+"/":"/#conteudos"));}})();</script>"""
 <p class="lead" style="margin-top:8px">{esc(a.get('resumo',''))}</p></div>
 <div class="rich">{md(a['body'])}</div>
 </article>"""
-        page(f"/conteudos/{a['slug']}", f"{a['titulo']} | Conteúdos", body, desc=a.get("resumo"),
-             current="/conteudos", image=img(a.get("capa")), og_type="article")
+        cap = img(a.get("capa")) if a.get("capa") else None
+        page(f"/conteudos/{a['slug']}", a["titulo"], body, desc=a.get("resumo"),
+             current="/conteudos", image=cap, og_type="article", img_alt=a.get("capa_alt"),
+             publicado=a.get("data") or None, atualizado=a.get("atualizado") or None,
+             ld=[{"@type": "BlogPosting", "headline": a["titulo"], "description": a.get("resumo", ""),
+                  "url": f"{SITE_URL}/conteudos/{a['slug']}/", "mainEntityOfPage": f"{SITE_URL}/conteudos/{a['slug']}/",
+                  "inLanguage": "pt-BR", "author": {"@id": SITE_URL + "/#pessoa"}, "publisher": {"@id": SITE_URL + "/#pessoa"},
+                  **({"datePublished": a["data"], "dateModified": a.get("atualizado") or a["data"]} if a.get("data") else {}),
+                  **({"image": SITE_URL + cap} if cap else {}),
+                  "keywords": ", ".join(cats(a.get("categorias"))), "timeRequired": a.get("leitura", "")},
+                 PESSOA, bc_ld(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Artigos", "/conteudos/artigos"), (a["titulo"], None))])
 
     for b in livros:
         amz = b.get("link_amazon", "")
@@ -512,8 +599,15 @@ location.replace(B+(d?"/conteudos/"+d+"/":"/#conteudos"));}})();</script>"""
 <div><p class="cats-line">{esc(b.get('categorias',''))}</p><h2>Por que eu recomendo</h2><div class="rich" style="margin-top:0">{md(b['body'])}</div>{btn}</div></div>
 {about}{video}{cta}
 </article>"""
-        page(f"/conteudos/{b['slug']}", f"{b['titulo']} | Livros que recomendo", body, desc=b["body"][:160],
-             current="/conteudos", image=img(b.get("capa")))
+        bcap = img(b.get("capa")) if b.get("capa") else None
+        page(f"/conteudos/{b['slug']}", f"{b['titulo']} | Livro recomendado", body,
+             desc=f"Por que eu recomendo {b['titulo']}" + (f", de {b['autor']}" if b.get("autor") else "") + ": " + resumo_txt(b["body"], 400),
+             current="/conteudos", image=bcap, img_alt=f"Capa do livro {b['titulo']}",
+             ld=[{"@type": "WebPage", "name": f"{b['titulo']} | Livros que recomendo", "url": f"{SITE_URL}/conteudos/{b['slug']}/",
+                  "inLanguage": "pt-BR", "author": {"@id": SITE_URL + "/#pessoa"},
+                  "about": {"@type": "Book", "name": b["titulo"], **({"author": {"@type": "Person", "name": b["autor"]}} if b.get("autor") else {}),
+                            **({"image": SITE_URL + bcap} if bcap else {})}},
+                 PESSOA, bc_ld(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Livros", "/conteudos/livros"), (b["titulo"], None))])
 
     for f in figma:
         link = f.get("link_figma", "")
@@ -523,8 +617,13 @@ location.replace(B+(d?"/conteudos/"+d+"/":"/#conteudos"));}})();</script>"""
 <div class="rich rv">{md(f['body'])}</div>
 {f'<a class="btn-amz rv" href="{esc(link)}" target="_blank" rel="noopener">Abrir no Figma →</a>' if link else ''}
 </article>"""
-        page(f"/conteudos/{f['slug']}", f"{f['titulo']} | Arquivos Figma", body, desc=f["body"][:160],
-             current="/conteudos", image=img(f.get("capa")))
+        fcap = img(f.get("capa")) if f.get("capa") else None
+        page(f"/conteudos/{f['slug']}", f"{f['titulo']} | Arquivo Figma", body, desc=f["body"],
+             current="/conteudos", image=fcap, img_alt=f["titulo"],
+             ld=[{"@type": "CreativeWork", "name": f["titulo"], "description": resumo_txt(f["body"]),
+                  "url": f"{SITE_URL}/conteudos/{f['slug']}/", "inLanguage": "pt-BR", "creator": {"@id": SITE_URL + "/#pessoa"},
+                  **({"sameAs": link} if link else {}), **({"image": SITE_URL + fcap} if fcap else {})},
+                 PESSOA, bc_ld(("Início", "/"), ("Conteúdos", "/#conteudos"), ("Arquivos Figma", "/conteudos/arquivos-figma"), (f["titulo"], None))])
 
 
 def build_sobre():
@@ -555,12 +654,16 @@ def build_sobre():
 <div style="margin-top:24px">{socials()}</div>{contact_form()}</div></section>
 </div>"""
     page("/sobre", "Sobre", body, desc=S["descricao"], current="/sobre",
-         image=img(S["foto"]))
+         image=img(S["foto"]), img_alt=S.get("foto_alt"),
+         ld=[{"@type": "ProfilePage", "url": SITE_URL + "/sobre/", "inLanguage": "pt-BR", "mainEntity": {"@id": SITE_URL + "/#pessoa"}},
+             {**PESSOA, "description": S["descricao"], "address": {"@type": "PostalAddress", "addressRegion": "RS", "addressCountry": "BR"},
+              "knowsAbout": S.get("habilidades", [])},
+             bc_ld(("Início", "/"), ("Sobre", None))])
 
 
 def build_404():
     body = f"""<div class="nf"><h1>404</h1><p>Essa página não existe.</p>{txt_link("Voltar para o início", "/")}</div>"""
-    page("/404", "404", body, desc="Página não encontrada.")
+    page("/404", "404", body, desc="Página não encontrada.", noindex=True)
 
 
 def build_search_and_sitemap():
@@ -582,12 +685,64 @@ def build_search_and_sitemap():
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "search.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
 
-    urls = [i["u"] for i in idx if "#" not in i["u"]]
+    urls = [i["u"] for i in idx if "#" not in i["u"] and not i["u"].startswith("http")]
+    datas = {f"/conteudos/{a['slug']}": (a.get("atualizado") or a.get("data")) for a in artigos}
+    datas["/conteudos/artigos"] = datas["/"] = max((d for d in datas.values() if d), default=None)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f"<url><loc>{SITE_URL}{u if u.endswith('/') else u + '/'}</loc></url>" for u in urls]
+    xml += [f"<url><loc>{SITE_URL}{u if u.endswith('/') else u + '/'}</loc>"
+            + (f"<lastmod>{datas[u]}</lastmod>" if datas.get(u) else "") + "</url>" for u in urls]
     xml.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(xml), encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+    # ícone de app (Android / "adicionar à tela inicial")
+    (OUT / "site.webmanifest").write_text(json.dumps({
+        "name": "Vinícius Souza Girardi | Product Designer", "short_name": "Vinícius",
+        "start_url": (BASE or "") + "/", "scope": (BASE or "") + "/", "display": "standalone",
+        "background_color": "#ffffff", "theme_color": "#ffffff", "lang": "pt-BR",
+        "icons": [{"src": f"{BASE}/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": f"{BASE}/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+
+    build_llms()
+
+
+def build_llms():
+    """llms.txt (resumo do site para IAs, padrão llmstxt.org) e llms-full.txt (texto completo)."""
+    u = lambda path: SITE_URL + (path if path.endswith("/") else path + "/")
+    S = json.loads((CONTENT / "sobre.json").read_text(encoding="utf-8"))
+    L = [f"# Vinícius Souza Girardi", "",
+         f"> {S['descricao']} Portfólio com estudos de caso, artigos sobre UX, arquivos gratuitos no Figma Community e livros que ele recomenda.", "",
+         "Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo formulário em " + u("/sobre") + ".", "",
+         "## Páginas", "",
+         f"- [Início]({u('/')}): apresentação, projetos em destaque e os 3 tipos de conteúdo",
+         f"- [Sobre]({u('/sobre')}): experiência, competências e formação",
+         f"- [Projetos]({u('/projetos')}): todos os estudos de caso", "",
+         "## Projetos (estudos de caso)", ""]
+    L += [f"- [{p['titulo']}]({u('/' + p['slug'])}): {resumo_txt(p.get('descricao', ''), 300)}" for p in projetos]
+    L += ["", "## Artigos", ""]
+    L += [f"- [{a['titulo']}]({u('/conteudos/' + a['slug'])}): {resumo_txt(a.get('resumo', ''), 300)}" for a in artigos]
+    L += ["", "## Arquivos Figma (gratuitos)", ""]
+    L += [f"- [{f['titulo']}]({f.get('link_figma') or u('/conteudos/' + f['slug'])}): {resumo_txt(f['body'], 200)}" for f in figma]
+    L += ["", "## Livros que recomenda", ""]
+    L += [f"- [{b['titulo']}]({u('/conteudos/' + b['slug'])})" + (f", de {b['autor']}" if b.get("autor") else "") + f": {resumo_txt(b['body'], 200)}" for b in livros]
+    L += ["", "## Opcional", "",
+          f"- [Texto completo de projetos e artigos]({SITE_URL}/llms-full.txt)",
+          f"- [Currículo em PDF]({CFG['curriculo']})",
+          f"- [LinkedIn]({LINKEDIN})", ""]
+    (OUT / "llms.txt").write_text("\n".join(L), encoding="utf-8")
+
+    def limpo(t):
+        t = re.sub(r"<p class=\"sp0?\"></p>|<span class=\"l(sp|gap)\"></span>|<!-- secao -->", "", t)
+        t = re.sub(r"<[^>]+>", "", t)
+        t = re.sub(r"\]\(/", "](" + SITE_URL + "/", t)
+        return re.sub(r"\n{3,}", "\n\n", t).strip()
+    F = [f"# Vinícius Souza Girardi: projetos e artigos (texto completo)", "", f"> {S['descricao']}", ""]
+    for p in projetos:
+        F += [f"## Projeto: {p['titulo']}", "", f"URL: {u('/' + p['slug'])}", "", resumo_txt(p.get("descricao", ""), 400), "", limpo(p["body"]), ""]
+    for a in artigos:
+        F += [f"## Artigo: {a['titulo']}", "", f"URL: {u('/conteudos/' + a['slug'])}", f"Data: {a.get('data', '')}", "", limpo(a["body"]), ""]
+    (OUT / "llms-full.txt").write_text("\n".join(F), encoding="utf-8")
 
 
 def main():
@@ -618,7 +773,7 @@ def main():
         (OUT / "CNAME").write_text(CFG["dominio"] + "\n")
     build_home(); build_projetos(); build_conteudos(); build_sobre(); build_404(); build_search_and_sitemap()
     if NA_RAIZ:
-        GERADOS.update(["sitemap.xml", "robots.txt", "assets/search.json"])
+        GERADOS.update(["sitemap.xml", "robots.txt", "assets/search.json", "site.webmanifest", "llms.txt", "llms-full.txt"])
         MANIFEST.write_text("\n".join(sorted(GERADOS)) + "\n")
     agendados = [a for a in artigos_todos if a["_d"] and a["_d"] > TODAY]
     print(f"Site gerado em {OUT}: {len(projetos)} projetos, {len(artigos)} artigos, {len(livros)} livros, {len(figma)} arquivos Figma.")

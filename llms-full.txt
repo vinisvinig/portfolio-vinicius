@@ -1,0 +1,1654 @@
+# Vinícius Souza Girardi: projetos e artigos (texto completo)
+
+> Vinícius Souza Girardi é Product Designer com experiência em produtos digitais de saúde, educação, serviços e entretenimento, atuando do discovery ao handoff.
+
+## Projeto: Nova Experiência Uhuu
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/nova-experiencia-uhuu/
+
+Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuários.
+
+## Resumo
+
+**Problema:** 63% das pessoas param entre a página do evento e a escolha de setores, 75% entre setores e login, e a página do evento converte 2,1%, num funil de 8 mi de visitantes.
+
+**O que fiz:** fui o único designer, da análise de dados (GA4, Hotjar, Mouseflow e 243 relatos) até um protótipo funcional em código, testado com 8 pessoas em 4 rodadas.
+
+**Resultado até agora:** 4,2/5 de facilidade, 27 de 33 problemas corrigidos antes do lançamento e uma regra de mapa que evita custo de Seats.io. O combo automático, que propus, foi aprovado e está em desenvolvimento. O site ainda não foi lançado; o A/B contra a home atual já está definido.
+
+Na Uhuu, a maior perda do funil acontece antes do carrinho: 63% das pessoas param entre a página do evento e a escolha de setores, e 75% param entre setores e login. Liderei a frente de UX da Nova Experiência, o novo site da Uhuu.com, da análise de dados à validação com usuários.
+
+Fui o único designer do projeto. Revisei o design anterior, de cerca de três anos, à luz de dados atuais: Mouseflow, Hotjar, GA4, 243 relatos de clientes e acompanhamentos com os times de Operação e Relacionamento. Como ele não resolvia os problemas de hoje, refiz a experiência do zero, apoiada no [Uhuu Design System](https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system), que também criei: redesenhei a home e uni a página do evento e a compra em uma só tela. Construí um protótipo funcional no Kiro e testamos com 8 pessoas em 4 rodadas.
+
+Também comparei duas formas de oferecer desconto para grupos: pacotes separados e cortesia automática. A cortesia automática foi a preferida, foi aprovada pelas áreas e está em desenvolvimento.
+
+Dá para testar a compra no [protótipo funcional](https://vinisvinig.github.io/kiro-testes/#/), que construí no Kiro e publiquei no meu GitHub (acesso com senha, enviada sob pedido). Os eventos Guns N’Roses e Kim Walker-Smith mostram a cortesia automática.
+
+| Visão geral | Informação |
+| --- | --- |
+| Empresa | Uhuu.com, plataforma de venda de ingressos |
+| Meu papel | Product Designer, único designer do projeto |
+| Período | 2026, logo após o projeto Contas. Em andamento |
+| Plataformas | Site responsivo, com foco em mobile (cerca de 90% dos acessos) |
+| Equipe | Produto (moderação dos testes), PO do projeto Contas (área de perfil), Marketing, Tecnologia e áreas de negócio |
+| Ferramentas | Figma, Kiro, ChatGPT, Mouseflow, Hotjar, GA4, Notion |
+| Status | Ainda não lançado; o combo automático foi aprovado e está em desenvolvimento |
+| Protótipo | Funcional, feito por mim no Kiro, com acesso por senha: [abrir o protótipo](https://vinisvinig.github.io/kiro-testes/#/) |
+
+## O problema
+
+As pessoas chegam com intenção de compra, mas a jornada as faz voltar atrás. No funil acumulado de janeiro a maio de 2026, só 2,1% de quem abriu a página de um evento concluiu a compra. E cerca de 90% dos usuários acessam pelo celular, então desenhei e testei pensando primeiro na tela pequena.
+
+| Etapa | Pessoas | Perda na etapa |
+| --- | --- | --- |
+| Home | 8,08 mi | – |
+| Página do evento | 7,11 mi | −12% |
+| Setores | 2,61 mi | −63% |
+| Login | 650 mil | −75% |
+| Carrinho | 327 mil | −50% |
+| Pagamento | 249 mil | −24% |
+| Cartão ou PIX | 240 mil | −3% |
+| Compra concluída | 147 mil | −39% |
+
+Três sinais apontavam para a mesma causa.
+
+**A informação e a compra estavam em páginas diferentes.** No GA4, o caminho mais comum no evento Flashdance foi Evento → Setores → Evento → Setores. A pessoa voltava para conferir data, local, preço e descrição antes de decidir.
+
+**A área mais nobre da home não levava ao evento.** Uma grade de botões de locais ocupava o espaço logo abaixo da busca e recebia uma fração mínima dos cliques.
+
+**Não havia evidência de usuário para decidir.** No último ano, o site não tinha passado por nenhum teste A/B ou pesquisa, e a busca interna nem era medida corretamente.
+
+O custo disso aparece no atendimento: 45.834 tickets em seis meses, de outubro de 2025 a março de 2026. E 34,98% dos novos cadastros de 2026 nunca fizeram uma compra.
+
+Para entender o que as pessoas relatam, classifiquei 243 relatos de clientes sobre a jornada de compra (171 tickets e 72 do Reclame Aqui, de dezembro de 2025 a maio de 2026):
+
+| Etapa da jornada | Relatos |
+| --- | --- |
+| Validação do pagamento por código na fatura | 112 |
+| Navegação, seleção e continuidade da compra | 49 |
+| Pagamento, confirmação e Meus Ingressos | 46 |
+| Clareza sobre o seguro Ingresso Protegido | 28 |
+| Cupom, desconto, benefício e tipos de ingresso | 8 |
+
+A validação por código e o login ficam com outros projetos, como o Contas. A Nova Experiência ataca o que acontece antes e durante a escolha: navegação, clareza de preço, seguro e descontos.
+
+## Meu papel
+
+Fui o único designer da Nova Experiência e desenhei a experiência de ponta a ponta, usando o design system que eu mesmo criei. Analisei os dados de uso e escrevi o relatório que embasou a nova home. Desenhei a home, a página do evento e o fluxo de compra no Figma, e construí o protótipo funcional no Kiro com três variantes de desconto para grupos.
+
+Planejei os testes com usuários e escrevi o roteiro, com perguntas extras da PO. Conduzimos as sessões em dupla e revezávamos: em uma eu entrevistava e ela anotava, na seguinte invertíamos. Organizei as evidências por etapa da jornada e transformei cada achado em ajuste no protótipo. Também especifiquei uma solução paliativa para o site atual, que reduz o custo do mapa de assentos.
+
+Antes de desenhar, revisei o design anterior, feito por outro designer cerca de três anos antes (análise de UX/UI em abril e análise crítica em junho) e acompanhei presencialmente os times de Operação, por 3h30, e de Relacionamento, por 2h.
+
+A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o Lorenzo, PO do Contas com experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.
+
+As decisões de negócio, como aprovar o combo automático, ficam com as áreas da Uhuu. Meu papel foi gerar as evidências para essa decisão.
+
+## Discovery
+
+Comecei revisando o que já existia e ouvindo quem atende o cliente. Depois, os dados mostraram que a home gastava sua área mais visível com o que as pessoas menos usavam.
+
+### Ponto de partida: um design de três anos
+
+Existia um design anterior, feito por outro designer cerca de três anos antes, com home, busca e página do evento. Em abril, fiz uma análise de UX/UI dessas telas em modo claro e escuro e priorizei os ajustes com MoSCoW:
+
+- A fonte padrão do Figma deu lugar à Barlow, usada em toda a comunicação da Uhuu.
+- As categorias, que ocupavam 4 linhas de cards grandes, viraram atalhos compactos.
+- Faltavam filtros, ordenação e breadcrumb nas páginas de resultado, e o header nas páginas de erro.
+- Textos secundários em cinza claro ficavam no limite do contraste mínimo da WCAG.
+
+Em junho, consolidei os dados de funil e de atendimento numa análise crítica que redirecionou o projeto para três pilares: descoberta eficiente, jornada sem fricção e transparência de preço e setores.
+
+A conclusão foi que ajustar não bastava. O design antigo não resolvia os problemas que os dados de hoje mostravam, então refiz a experiência do zero, apoiando as telas no design system que criei.
+
+### Ouvindo quem atende o cliente
+
+Passei uma tarde com o time de Operação e outra com o de Relacionamento. Três pontos voltaram para o desenho do site:
+
+- **Seguro:** clientes entendem o Ingresso Protegido como um cancelamento livre e o acionam fora do prazo. A recomendação foi mostrar o que cobre e o que não cobre com o mesmo destaque.
+- **Dúvidas evitáveis:** muitos contatos perguntam sobre local, lugar e troca de assento, informações que já estão no site mas não ficam visíveis.
+- **Mapa de assentos:** montar um mapa no Seats.io pode levar dias, e o mapa interativo carregava até para quem ia comprar pista.
+
+### A home: quem recebe os cliques
+
+No Mouseflow, entre 30/07 e 10/08/2026, as páginas ligadas aos 17 botões de locais, que chamamos de vitrines, somaram 983 dos 34.698 cliques do site. As categorias somaram 5.
+
+| Elemento da home | Cliques | Participação |
+| --- | --- | --- |
+| Vitrines de locais (17 botões) | 983 de 34.698 no site | 2,83% |
+| Categorias | 5 de 34.698 no site | 0,014% |
+| Pop-up de seleção de cidade | 260 de 872 na home (julho) | 29,82% |
+
+O uso das vitrines era concentrado: duas delas, Teatro Riachuelo Natal e Teatro Bradesco SP, tinham 55,44% dos cliques do grupo. Outras chegavam a zero. No mapa de calor, a atenção ia para a busca, o banner e os cards de evento.
+
+O pop-up de cidade era obrigatório e distorcia a leitura: quase 3 em cada 10 cliques da home eram só para fechá-lo ou preenchê-lo. Excluí esses cliques da comparação.
+
+Recomendei tirar as vitrines da primeira dobra e priorizar busca, eventos em alta e agenda local. As páginas dos locais continuam existindo para SEO e campanhas. Deixei explícito no relatório um limite do método: o export do Mouseflow é agregado por página de destino, e não por botão. Por isso, recomendei medir o clique por elemento ou rodar um teste A/B antes do lançamento.
+
+Levei a recomendação ao CEO e aos heads de Marketing, Negócio e Operação, e ela foi aprovada. Precisei insistir com os dados e negociar:
+
+- **Vitrines:** saíram da home, mas as páginas continuam no ar. As pessoas chegam nelas por e-mail marketing, Instagram e Google, e não pela home.
+- **Categorias:** ficaram menores e subiram na página. A regra combinada é simples: se não receberem cliques depois do lançamento, voltam para baixo.
+
+### O mapa de assentos também custava dinheiro
+
+O mapa interativo usa o Seats.io, que cobra por assento usado: cada lugar reservado ou selecionado conta, inclusive em áreas de pista. No plano Gold, o assento adicional custa €0,12. No site atual, a pista passava pelo mapa interativo mesmo sem lugar marcado.
+
+Especifiquei um modelo híbrido. Ele já entrou no site atual como solução paliativa e, na Nova Experiência, vale para todos os eventos. Na pista, a seleção é por tipo e quantidade, sem carregar o Seats.io. Nos setores de lugar marcado, aparece primeiro uma prévia estática e leve do local. O mapa interativo só carrega quando a pessoa escolhe um setor com assento marcado.
+
+É uma regra de negócio mais do que de usabilidade. Nos testes, as pessoas gostavam de clicar no mapa, mas na pista a posição não muda nada e o mapa estático já mostra onde fica cada setor. A economia ainda não foi medida: ela depende de quantos ingressos de pista deixam de passar pelo Seats.io.
+
+### O que as pessoas precisam saber antes de comprar
+
+Nas perguntas de hábito, no início de cada teste, os participantes repetiram o que precisam antes de comprar: preço, tipos de ingresso como meia-entrada, data e localização do setor. A maioria compra pelo celular e para mais de uma pessoa.
+
+### Referências
+
+Mapeei o fluxo antigo numa matriz CSD (certezas, suposições e dúvidas) e estudei concorrentes no celular. Cada referência respondeu a uma pergunta específica.
+
+| Referência | O que levei para a Uhuu |
+| --- | --- |
+| Fever e Sympla | Informação do evento e compra na mesma página |
+| Buyticket | Busca com sugestões e quantidade de ingressos visível |
+| Petlove | Checkout em etapas que se revelam uma de cada vez |
+| Shopee | Saldo da carteira aplicado com um toque, base das Moedas Uhuu |
+| iFood | Desconto de cupom e benefícios destacados no resumo |
+
+### Imersão: da referência à jornada votada
+
+A jornada não saiu de uma opinião só. Num dia de imersão, em 22/09/2026, partimos do benchmark de nove plataformas de ingressos e de seis fluxos de compra percorridos no desktop e no celular. Cada participante gerou uma jornada para a Uhuu com uma ferramenta de IA diferente: Manus, Lovable, Stitch, Kiro e Figma.
+
+Colocamos os prints lado a lado no FigJam e cada pessoa votou nas melhores soluções de cada etapa. As mais votadas viraram uma jornada única, a base da Nova Experiência. Desenhei essa jornada no Figma, primeiro no desktop, e levei para o Kiro, que já entregava as telas responsivas. Com o protótipo estável, passei o mobile para o Figma.
+
+## Decisões de design
+
+Cada decisão responde a um dos sinais do discovery. O princípio foi um só: a pessoa precisa decidir sem sair da tela em que está.
+
+### 1. Uma home que leva ao evento
+
+A busca foi para o topo, com campo de data. Logo abaixo vêm o destaque principal, as categorias como atalhos e a seção Em alta agora, com selos como Mais vendidos, Acabando e Últimos ingressos. Depois vêm a agenda da cidade, as coleções e, no fim, as casas de show. Cada card de evento já mostra a faixa de preço, como “De R$ 89 a R$ 450”, para a pessoa comparar antes de clicar.
+
+### 2. Informação e compra na mesma página
+
+Para acabar com o vai-e-volta entre evento e setores, a página do evento ganhou duas abas: Informações do evento e Comprar ingressos. Fever e Sympla já seguem esse modelo, e a Sympla foi a referência mais citada pelos participantes dos testes. Na aba de informações, os ingressos aparecem em uma tabela por setor, com preço, taxa e total, junto de local, horário, classificação, acessibilidade, estacionamento e pontos de venda.
+
+### 3. Preço total desde o primeiro clique
+
+A pessoa vê o preço “a partir de”, a taxa e o total à vista já na página do evento. Na compra, o resumo do pedido fica fixo ao lado no desktop e numa barra inferior no celular, e se atualiza a cada ingresso adicionado. No cartão, cada opção de parcelamento mostra o total com juros.
+
+### 4. Setor livre ou assento marcado, sem adivinhar
+
+Os setores ficam em uma lista única. Os de lugar marcado têm um selo próprio, e só eles abrem o mapa interativo. O mapa do local aparece como referência ao lado da lista.
+
+No evento da Kim, testamos escolher primeiro todos os assentos e depois todas as tarifas. Alguns participantes disseram preferir esse modelo, mas na prática se perdiam menos escolhendo um assento e a tarifa dele por vez, principalmente no celular. A jornada ficou assim: um assento, uma tarifa.
+
+### 5. Reserva visível
+
+Um temporizador mostra por quanto tempo os ingressos ficam reservados. Isso responde a um medo comum: perder o lugar durante o cadastro.
+
+### 6. Um checkout que se revela em etapas
+
+O checkout virou uma jornada progressiva: resumo e cupom, seguro, Clube Planeta, entrega e pagamento, e cada etapa libera a próxima. A referência foi o checkout da Petlove. O seguro começa desmarcado, com o botão “Continuar sem seguro” em destaque, e cada oferta abre em camadas: o que cobre, o que não cobre e quem opera o seguro.
+
+O seguro começa desmarcado. Marcar por padrão colocaria no total um custo que a pessoa não escolheu, um dark pattern. O protótipo e o Figma seguem essa regra.
+
+### 7. Todos os estados, e não só o caminho feliz
+
+Só o fluxo de compra no celular tem 32 telas no Figma, da página do evento ao pedido confirmado. Além delas, desenhei os estados que costumam ficar para depois: carregamento, busca sem resultado, páginas de erro, reserva acabando, tempo esgotado, evento encerrado com a opção Avise-me, fila virtual para eventos concorridos, validação de cartão parceiro, dois cupons no mesmo pedido, endereço de entrega e pagamento recusado. Também entraram modo escuro, atalhos de acessibilidade e o aviso da Lei Brasileira de Inclusão.
+
+## O experimento do combo
+
+O desconto para grupos só funciona se a pessoa não precisar procurá-lo. Na primeira rodada, ninguém comprou o combo quando ele era uma opção separada. Na comparação direta, o modelo em que o desconto entra sozinho foi o preferido.
+
+### O combo que ninguém comprava
+
+O desenho partiu das regras que Operação e Produto fecharam para o MVP do combo, em agosto: um combo por pedido, ingressos de um mesmo setor e composição de inteiras com uma cortesia de valor zerado. A pergunta para o design era como mostrar isso sem que a pessoa precisasse procurar.
+
+Na primeira versão, o combo era um caminho à parte: a pessoa escolhia entre Ingresso e Pacote de ingressos. No cenário “você vai com mais 4 amigos, encontre a opção mais vantajosa”, um participante comprou cinco ingressos avulsos e nunca abriu os pacotes. Outros clicaram no combo só para entender o que era e seguiram pelo menor preço.
+
+Um participante explicou o motivo: para ele, “combo” lembrava pipoca e refrigerante de cinema, e não desconto em ingresso. O nome e a posição da oferta escondiam a vantagem.
+
+### Três variantes no protótipo
+
+Para comparar, montei três eventos no protótipo, cada um com uma regra.
+
+| Evento | Como o desconto aparece | Resultado |
+| --- | --- | --- |
+| O Estranho Mundo de Jack | Pacotes separados: cinco opções de 5 ingressos, escolhidas antes do setor | Descartado. Nota 3 de 5 na comparação direta; nomes e benefícios parecidos confundiram |
+| Guns N’ Roses | Cortesia automática: a cada 5 ingressos, 1 sai de graça, com um contador mostrando quanto falta | Aprovado no teste. Nota 4 de 5 na comparação direta |
+| Kim Walker-Smith | Duas regras automáticas ao mesmo tempo: 5 inteiras dão 1 grátis; 2 inteiras e 1 meia dão a meia grátis | Testado com usuários. A regra dupla segue em validação com as áreas de negócio |
+
+Na variante automática, o desconto aparece no resumo como uma linha própria. Por exemplo, 5 inteiras de R$ 195,50 viram 4 pagas e 1 cortesia, com R$ 195,50 a menos no total.
+
+O que ainda precisa de ajuste: o participante que preferiu o automático entendeu que, ao comprar cinco, ganharia um sexto. A regra real é outra: cinco no total, um deles grátis. A próxima versão precisa dizer quantos ingressos são pagos e quantos são cortesia antes do clique, e não só no resumo.
+
+Na quarta rodada, depois dos ajustes no texto, o resultado foi outro. O participante entendeu o benefício progressivo logo de cara e decidiu levar mais um ingresso para ganhar a cortesia: fechou com 4 inteiras e 1 ingresso grátis de Pista Premium e deu nota 5 para a facilidade da compra.
+
+## Validação com usuários
+
+Testamos o protótipo com 8 pessoas em 4 rodadas, entre 10 e 18 de novembro de 2026. A nota média de facilidade foi 4,2 de 5, considerando as 7 notas registradas, e o pagamento foi apontado como a parte mais fácil.
+
+Cada sessão tinha perguntas de hábito, um cenário de compra e perguntas pós-teste, e o participante gravava a tela. As notas eram feitas ao vivo, então cada evidência do painel aponta para o trecho da gravação. Os cenários cobriram compra padrão, escolha de assentos lado a lado, cupom com cartão recusado e compra em grupo. Entre uma rodada e outra, eu corrigia o protótipo e testávamos de novo.
+
+| Rodada | Participante | Perfil de compra | Dispositivo | Cenário | Nota (1 a 5) |
+| --- | --- | --- | --- | --- | --- |
+| 10/11 | P1 | Eventual, compra para a família | iPhone | Compra padrão | 4,5 |
+| 10/11 | P2 | 2 vezes por ano | Computador | Assentos lado a lado | 5 |
+| 10/11 | P3 | 1 vez por ano | Android | Cupom e cartão recusado | 3 |
+| 10/11 | P4 | Raro, compra só para si | Celular | Compra para 5 pessoas | 4 |
+| 12/11 | P5 | 4 a 5 vezes por ano | iPhone | Compra para 5 pessoas, com cadeira | 4 |
+| 12/11 | P6 | Baixa frequência | Celular | Compra livre | Não registrada |
+| 17/11 | P7 | 3 vezes por ano | Celular | Combo automático x pacotes | 4 (automático) e 3 (pacotes) |
+| 18/11 | P8 | Menos de 5 vezes por ano | Celular | Compra livre, com benefício progressivo | 5 |
+
+### O que aprendi e o que mudou
+
+Organizei 33 evidências em seis etapas da jornada, cada uma com o print e o trecho da gravação. Ao fim da quarta rodada, 27 estavam resolvidas no protótipo, 5 foram descartadas com justificativa registrada e 1 seguia em revisão.
+
+A quarta rodada, em 18/11, trouxe pontos novos de descoberta no celular: o campo de busca começava fora da vista, a busca não sugeria o evento quando o nome era digitado de outro jeito (“Guns and ro”) e o banner do evento ocupava boa parte da tela. O participante também pediu para ver o mapa antes dos tipos de ingresso e disse que sairia para procurar um cupom antes de pagar. Foi uma intenção declarada, não um abandono observado.
+
+| Achado | Evidência | O que mudou |
+| --- | --- | --- |
+| Ninguém queria ler seguro e clube | Blocos longos antes do pagamento. Ao recusar o seguro, a rolagem automática fez um participante achar que tinha voltado no fluxo | Redesenhei a etapa com benefício, preço e “Continuar sem” em destaque, e a tela deixou de rolar sozinha |
+| Preços e tipos de ingresso ficavam escondidos | Uma participante não quis avançar sem ver valores e precisou de ajuda para achar a meia-entrada | Preço, taxa e total passaram a aparecer na página do evento e no card de cada setor |
+| O “a partir de” confundia | O menor preço exibido era o da meia (R$ 89), e a inteira custava R$ 178 | Em revisão: dizer a qual tarifa o menor preço se refere |
+| O mapa de referência parecia clicável | Três participantes tocaram no mapa estático esperando escolher o lugar ali | Em revisão: sinalizar que é referência e ligar mapa e lista de setores |
+| Escolher o tipo de ingresso cadeira por cadeira cansava | Dois participantes pediram para escolher todos os lugares primeiro e definir inteira ou meia depois. Um terceiro preferiu o contrário | Em aberto: depende do que a integração com o Seats.io permite |
+| O limite do cupom não ficava claro | Um participante achou que o desconto valia para todos os ingressos | Em revisão: mostrar quantos ingressos recebem o desconto e o valor em reais |
+
+Algumas falhas eram do protótipo, e não do design: a tela parava no rodapé depois do login, não subia ao escolher PIX e mostrava parcelamento na tela do QR Code. Separei essas falhas dos achados de experiência para que não contaminassem a análise. As duas falhas do PIX já foram corrigidas.
+
+O que funcionou e deve ser mantido: participantes descreveram a compra como “simples, clara, limpa” e “simples, rápido, seguro”. Outro achou a jornada mais rápida e com menos passos que a atual. A recuperação do cartão recusado foi fácil e intuitiva.
+
+## IA no processo
+
+Usei IA para chegar mais rápido ao teste com usuário, e não para pular etapas de decisão.
+
+**Protótipo funcional no Kiro, com Claude Opus.** Construí e publiquei o protótipo no meu GitHub. Em vez de um protótipo de cliques no Figma, os participantes usaram um site que calcula preço, taxa, cupom e cortesia de verdade, com login, cartão recusado e PIX simulados. Isso permitiu testar regras de negócio, como o combo automático, que um protótipo estático não mostraria. As quatro rodadas couberam em nove dias, com o protótipo corrigido entre elas.
+
+**Síntese das evidências.** Usei o ChatGPT para organizar os feedbacks em um painel por etapa da jornada, com o print e o minuto da gravação. Revisei cada registro contra o vídeo e o roteiro, e separei o que era opinião de um participante do que se repetia entre vários.
+
+**Exploração.** No Brainstorm do Figma há telas e cards gerados com IA como ponto de partida, lado a lado com os concorrentes. Elas serviram para abrir alternativas, e as decisões vieram dos dados e dos testes.
+
+O custo também apareceu: algumas falhas da segunda rodada vinham do protótipo gerado, e não do design. Por isso, cada achado no painel indica se é problema de experiência ou do protótipo.
+
+## Resultados e limites
+
+A Nova Experiência ainda não foi lançada, então ainda não há impacto em conversão para mostrar. O que existe hoje é uma recomendação para a home baseada em dados, com método e limites documentados, e uma regra de carregamento do mapa que evita o custo do Seats.io em setores sem assento marcado.
+
+Também existe um protótipo funcional validado com 8 pessoas, com nota média de 4,2 de 5, e 33 evidências com print e gravação, num site que até junho não tinha passado por nenhum teste ou pesquisa no último ano. A cortesia automática, que propus para o desconto de grupo, foi aprovada pelas áreas e está em desenvolvimento.
+
+### Limites
+
+Oito participantes mostram problemas, mas não medem proporções. A comparação direta entre os modelos de combo foi feita por uma pessoa, e a cortesia automática foi testada por duas, com leituras diferentes da regra. O recrutamento foi por conveniência, e parte dos participantes trabalha com design ou em empresas próximas da Uhuu. Os dados do Mouseflow são agregados por página, e não por botão da home.
+
+### Como vamos medir depois do lançamento
+
+As métricas principais são a passagem da página do evento para a escolha de setores, hoje com perda de 63%, e de setores para login, hoje com perda de 75%. Também vamos acompanhar a conversão a partir da página do evento, hoje em 2,1%, o uso da busca e os cliques em eventos na home, num teste A/B contra a home atual. Para o combo, a medida é a quantidade de pedidos com cortesia aplicada e o tamanho médio do pedido.
+
+## O que este projeto demonstra
+
+**Decidir com dado e dizer até onde ele vai.** A recomendação da home veio com os números e com o limite do método.
+
+**Design que considera custo.** A regra do mapa de assentos reduz um custo por uso sem piorar a escolha do lugar.
+
+**Testar regra de negócio, e não só tela.** O protótipo funcional permitiu comparar modelos de desconto com preços calculados de verdade.
+
+**Iterar rápido entre rodadas.** Cada achado virou ajuste no protótipo antes da rodada seguinte.
+
+**Separar sinal de opinião.** Alguns participantes disseram preferir escolher todos os assentos antes das tarifas, mas se perdiam menos escolhendo um assento e uma tarifa por vez. Fiquei com o que observei, e não com o que foi dito.
+
+## Projeto: Redesign Autenticação
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu/
+
+Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.
+
+## Resumo
+
+**Problema:** 50% de perda entre login e carrinho, 4.788 chamados de suporte sobre conta em 6 meses e estrangeiros sem conseguir se cadastrar.
+
+**O que fiz:** fui o único designer e, em 7 semanas, refiz login, cadastro, recuperação e perfil, com Magic Link, mobile-first e sobre o Design System Uhuu.
+
+**Status:** em desenvolvimento, perto de produção. Vou medir conclusão de cadastro, sucesso de login e chamados.
+
+Liderei o redesign completo do fluxo de autenticação (Login, Cadastro, Recuperação de Senha e Perfil) da Uhuu, uma das principais plataformas de entretenimento do Brasil. Em 7 semanas, como único designer do projeto, transformei um fluxo fragmentado, dependente de um sistema legado externo e com alta fricção, em uma experiência unificada, mobile-first e acessível. O projeto incluiu a migração de toda a arquitetura de contas para dentro de casa, telas construídas sobre o [Uhuu Design System](https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system) e a abertura da plataforma para o mercado internacional. O projeto está em desenvolvimento, perto de ir para produção.
+
+## O Problema
+
+A experiência de autenticação da Uhuu apresentava desafios críticos que impactavam diretamente o negócio:
+
+- **Dependência de sistema legado:** o sistema de contas e o banco de dados ficavam com um fornecedor externo, e a Uhuu não conseguia editar os dados dos usuários. Para trocar nome, e-mail ou telefone, que muda com frequência, o usuário precisava falar com o suporte; o time de Operação confirmava a identidade e abria uma solicitação ao fornecedor, que fazia a alteração. Às vezes o evento já tinha passado quando o dado era corrigido, e a venda se perdia. 
+
+- **Custo no atendimento:** entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados: 4.788 de 45.834 tickets, cerca de 10%. Foi também o segundo motivo no Reclame Aqui e o primeiro nas redes sociais. 
+
+- **Fricção e duplicidade:** Fluxos separados para login e cadastro geravam confusão, resultando em contas duplicadas e abandono de carrinho. 
+
+- **Login como gargalo da compra:** no funil do site levantado pelo time de Produto, 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho, uma queda de 50%. O login não explica sozinho essa perda, mas é a etapa em que a fricção de entrar e cadastrar pesa. 
+
+- **Bloqueio de conta:** depois de algumas tentativas de senha erradas, o sistema bloqueava a conta. Como o login é obrigatório para comprar, o bloqueio impedia a compra. 
+
+- **Barreira internacional:** A exigência obrigatória de CPF e a ausência de suporte a telefones internacionais impediam o cadastro de estrangeiros. A "solução" existente era um botão que direcionava o estrangeiro para falar com o suporte para criar uma conta manualmente. 
+
+- **Recuperação de senha ineficiente:** O fluxo era confuso, sem feedback claro, gerando alto volume de chamados no suporte. 
+
+- **Design ultrapassado:** Havia um projeto anterior (2023) feito por outro designer que era datado e não escalável. A proposta era adaptar esse design antigo com ajustes pontuais, o que recusei por não ser escalável. Se era para atualizar o sistema, precisava ser algo escalável e funcional a longo prazo.
+
+### Decisões Baseadas em Dados: Por que Magic Link?
+
+Analisando os dados de acesso da plataforma, identifiquei um padrão decisivo para a arquitetura da solução:
+
+| Período | Novos Cadastros | Apenas 1 compra | Sem compra | Recorrentes (2+) |
+| --- | --- | --- | --- | --- |
+| Desde 2020 | 2.963.441 | 53,2% | 21,7% | 25,1% |
+| Desde 2025 | 690.858 | 60,6% | 25,9% | 13,5% |
+| Em 2026 | 171.229 | 57,3% | 35,0% | 7,7% |
+
+**O dado mais relevante: dos cadastros feitos em 2026, 92,3% compraram no máximo uma vez (57,3% com uma compra e 35% sem nenhuma).** Quem compra tão raramente provavelmente não lembra de uma senha criada meses atrás.  
+  
+Essa descoberta justificou a implementação do Magic Link como método principal de autenticação: o usuário entra com e-mail ou telefone, recebe um código e acessa. Seguro, rápido e alinhado com o comportamento real dos usuários. Também mantive o login com Google. O login com Apple estava previsto, mas o time de desenvolvimento avaliou a implementação como complexa demais para o prazo; fiz o trade-off de lançar sem ele, já que o acesso por e-mail ou telefone cobre todos os usuários.
+
+## Meu Papel e Processo
+
+Fui o único designer do projeto, com o PO apoiando nas regras de negócio e na finalização das telas de perfil. Meu processo envolveu:
+
+### 1. Postura e Liderança
+
+Ao iniciar o projeto, havia uma proposta de adaptar o design ultrapassado existente (2023) com ajustes pontuais. Recusei essa abordagem. Se o objetivo era migrar o sistema de contas para dentro de casa, a interface precisava acompanhar: escalável, moderna e reutilizável em múltiplos contextos (site, sistemas internos, aplicações institucionais). Propus e executei o redesign completo.
+
+### 2. Pesquisa e Alinhamento com Stakeholders
+
+Conduzi reuniões com múltiplas equipes para alinhar requisitos e resolver conflitos:
+
+- **Equipe de Risco:** Definição de quais campos podem ser editáveis pelo usuário sem comprometer a segurança. 
+
+- **Marketing:** Alinhamento da identidade visual e tom de comunicação. 
+
+- **Jurídico:** Conformidade com LGPD, especialmente no fluxo de exclusão de conta. 
+
+- **Financeiro:** Impacto da autonomia do usuário na redução de chargebacks e tickets.
+
+Houve conflitos entre áreas (ex: "o usuário pode editar o nome?" Risco dizia não, Jurídico dizia sim). Resolvi com benchmarking: utilizei o modelo do Spotify como referência, onde todos os campos são editáveis e o usuário possui um ID interno inalterável. Assim, mesmo que o usuário edite tudo, a referência de segurança permanece intacta.
+
+### 3. Reestruturação da Arquitetura de Conta
+
+- **Entrada Unificada:** Projetei um fluxo de "Entrar ou criar conta" com um único campo inteligente ("E-mail ou Telefone"), eliminando a decisão cognitiva inicial. 
+
+- **Magic Link:** Método principal de verificação baseado nos dados de acesso (92% dos cadastros de 2026 compraram no máximo uma vez). 
+
+- **Autonomia do Usuário:** O usuário agora pode editar a maioria dos seus dados sem depender de suporte. CPF e data de nascimento permanecem não editáveis pelo usuário, mas o suporte interno pode alterar via back office. 
+
+- **Suporte a Estrangeiros:** Cadastro autônomo com passaporte ou documento de identidade, sem necessidade de contatar suporte. 
+
+- **Sem bloqueio de conta:** excesso de tentativas passa a pedir uma verificação de reCAPTCHA em vez de bloquear a conta, e o código de acesso dispensa lembrar a senha.
+
+### 4. Design System e UI (Mobile-First)
+
+Desenhei uma interface limpa e focada em conversão sobre o Uhuu Design System: tipografia **Barlow Semi Condensed**, **Rosa Uhuu (#EE3680)** e componentes reutilizáveis e acessíveis. O Contas foi o primeiro projeto a usar o design system, e os dois cresceram juntos: quando uma tela precisava de um botão ou campo novo, eu criava o componente no design system e reaproveitava no Contas. As primeiras telas demoraram mais, porque os componentes ainda não existiam; as seguintes saíram bem mais rápido, porque já estavam prontos.
+
+### 5. Conformidade e Segurança
+
+Integrei requisitos da LGPD, especialmente no fluxo de exclusão de conta, garantindo transparência legal.
+
+# A Evolução Visual (Antes e Depois)
+
+A transformação visual e de usabilidade é evidente ao compararmos as versões:
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
+
+**Versão 2023:** Design datado, com excesso de elementos visuais, reCAPTCHA intrusivo e hierarquia confusa.
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/zhRlDVOf7r2viC6UnRUUYxuzw50.png)
+
+**Interface em produção:** Melhoria sutil sobre versão de 2023, mas ainda mantém separação entre Login e Cadastro, gerando atrito cognitivo. Estrangeiros são direcionados ao suporte.
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/8k76oCWB48ql4bnhpWxRvRnlU.png)
+
+**Minha Solução (2026):** Design minimalista, focado na conversão. Entrada unificada ("Entrar ou criar conta"), campo inteligente, tipografia moderna e hierarquia clara das opções de login social.
+
+## Jornadas Completas Projetadas
+
+Além da tela inicial, projetei todos os fluxos adjacentes para garantir uma experiência fluida de ponta a ponta:
+
+- **Fluxo de Login:** Detecção automática de usuário existente e opções flexíveis de verificação (senha, e-mail, SMS). 
+
+- **Fluxo de Cadastro:** Coleta progressiva de dados, suporte a estrangeiros e onboarding simplificado. 
+
+- **Recuperação de Senha:** Fluxo dedicado, com feedback visual claro e redução de passos. 
+
+- **Perfil do Usuário:** Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. 
+
+- **Créditos:** a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas. 
+
+- **Comunicação Sistêmica:** Padronização de **13 templates** de e-mail transacionais para manter a consistência da marca fora da plataforma.
+
+## Status e o que espero medir
+
+O projeto está em desenvolvimento, perto de ir para produção, então ainda não há resultados medidos. Também não houve teste com usuários: login e cadastro seguem padrões consolidados, e me apoiei em heurísticas de usabilidade e boas práticas. Estes são os efeitos esperados, que vou acompanhar depois do lançamento:
+
+- **Reduzir custos operacionais:** A autonomia do usuário para editar dados e o Magic Link podem reduzir significativamente o volume de chamados no suporte, eliminando a dependência do fornecedor externo. Linha de base: 4.788 chamados de atualização de cadastro em seis meses. 
+
+- **Impactar positivamente a conversão:** A eliminação da fricção inicial, o Magic Link alinhado ao comportamento real (92% compram no máximo uma vez) e o design mobile-first tendem a facilitar a conclusão de cadastros e compras. Linha de base: queda de 50% entre o login e o carrinho. 
+
+- **Expansão de Mercado:** O suporte a estrangeiros abre a plataforma para um público internacional que antes era bloqueado. 
+
+- **Garantir escalabilidade:** O sistema de contas agora é interno, com Design System documentado, permitindo evolução contínua sem dependência externa.
+
+Os indicadores definidos com o time de Produto para acompanhar o lançamento são: taxa de conclusão e tempo médio de cadastro, taxa de sucesso de login, chamados de alteração cadastral, de redefinição de senha e de cadastro de estrangeiros, e duplicidade de contas.
+
+## Conclusão
+
+A decisão mais importante do projeto veio do dado, não da tela: quem compra uma vez por ano não lembra senha, e isso definiu a arquitetura de acesso. Somando o alinhamento entre as áreas e a recusa de um remendo de curto prazo, o resultado é um fluxo de contas que a Uhuu controla e pode evoluir sem depender de fornecedor.
+
+O novo fluxo de autenticação foi **projetado para ser reutilizável em múltiplos contextos:** site uhuu.com, sistemas internos e aplicações institucionais.
+
+## Projeto: Linha de Cuidados
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/linha-de-cuidados/
+
+O produto digital do programa Cuidado Coordenado em Depressão e Ansiedade.
+
+## Resumo
+
+Liderei a frente de Product Design da Linha de Cuidados SESI como único designer responsável pela experiência digital do produto. A plataforma integra o programa institucional Cuidado Coordenado em Depressão e Ansiedade, criado para apoiar rastreamento, tratamento, monitoramento e prevenção em saúde mental para trabalhadores da indústria. Durante aproximadamente cinco meses, conduzi a pesquisa de produto, defini a arquitetura de perfis e permissões, estruturei as jornadas, projetei a interface e acompanhei a implementação junto ao PO, profissionais de saúde, empresas e uma equipe terceirizada de desenvolvimento.
+
+A solução foi posteriormente aplicada em um piloto com InBetta e Kepler Weber, que registrou mais de 700 atendimentos realizados por enfermeira navegadora, psicóloga e psiquiatra. Segundo as equipes de saúde das indústrias, o acompanhamento contribuiu para extinguir filas de espera e reduzir significativamente casos de crise e urgência em saúde mental nos ambulatórios internos.
+
+O desafio exigia mais do que digitalizar um questionário. Era necessário criar uma experiência discreta para o trabalhador, preservar a confidencialidade dos dados clínicos, organizar diferentes níveis de acesso e oferecer aos profissionais de saúde uma forma prática de transformar uma avaliação em acompanhamento contínuo.
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | 2025 |
+| Duração | Aproximadamente quatro a cinco meses |
+| Minha função | Único Product Designer responsável pelo projeto |
+| Time principal | Product Designer, PO, dois profissionais de saúde do SESI e equipe terceirizada de desenvolvimento |
+| Participantes da descoberta | Gestão, coordenação e profissionais de saúde da inBetta, além da equipe do SESI |
+| Escopo | Discovery, arquitetura de informação, fluxos, wireframes, protótipo navegável, interface, validação e acompanhamento da implementação |
+| Status | Produto desenvolvido, piloto realizado em duas empresas e jornada inicial disponível publicamente [**[1]**](https://www.linhasdecuidadosesi.com.br) [[2]](https://www.sesirs.org.br/noticia/sistema-fiergs-apresenta-em-sao-paulo-projeto-sobre-linha-de-cuidado-em-depressao-e) |
+
+## O contexto
+
+O SESI identificou uma demanda das indústrias por formas mais estruturadas de prevenção e acompanhamento em saúde mental. As empresas precisavam oferecer suporte a trabalhadores em situações relacionadas a estresse, ansiedade, burnout e outros fatores de risco, enquanto os profissionais de saúde ainda dependiam de processos fragmentados e registros em papel.
+
+A proposta inicial considerava uma unidade móvel de atendimento dentro das empresas. A presença de uma estrutura visualmente associada à saúde mental, porém, poderia expor quem buscasse ajuda. Em um contexto no qual o trabalhador poderia sofrer constrangimento diante de colegas, visibilidade excessiva representava uma barreira de acesso.
+
+O problema de produto passou a ser:
+
+*Como oferecer avaliação e acompanhamento em saúde mental dentro das indústrias, preservando a confidencialidade do trabalhador e dando aos profissionais de saúde uma estrutura eficiente para conduzir o cuidado?*
+
+## Minha responsabilidade
+
+Liderei toda a frente de Design e UX como único designer dedicado ao projeto. Conduzi a transformação das necessidades apresentadas por empresas e especialistas em uma arquitetura de produto, defini jornadas e permissões, criei os wireframes e a interface final e acompanhei a implementação com o time terceirizado.
+
+O trabalho foi realizado em parceria direta com o PO, que articulava as áreas de Saúde e Desenvolvimento. As decisões clínicas eram definidas pelos profissionais de saúde. Minha responsabilidade era compreender essas regras, questionar pontos ambíguos e traduzi-las em uma experiência clara, viável e coerente.
+
+As propostas de experiência eram validadas com profissionais de saúde do SESI e com os stakeholders das empresas. Esse modelo me deu autonomia para estruturar soluções e, ao mesmo tempo, manteve as decisões compatíveis com o domínio clínico e com a realidade operacional das indústrias.
+
+## Pesquisa com uma indústria de referência
+
+Realizamos duas reuniões de descoberta com a inBetta, utilizada como contexto industrial de referência. Participaram o PO, dois profissionais de saúde do SESI, representantes de gestão e coordenação da empresa e profissionais responsáveis pelo cuidado dos trabalhadores.
+
+A pesquisa teve caráter exploratório. Em vez de aplicar um roteiro fechado, levei dúvidas previamente registradas e aprofundei os pontos que surgiam durante as conversas. Na segunda reunião, já havia questões mais específicas sobre funcionamento, privacidade, acompanhamento e operação.
+
+A investigação revelou três desafios centrais:
+
+| Evidência do contexto | Implicação para o produto |
+| --- | --- |
+| Procurar atendimento em uma unidade identificada poderia expor o trabalhador | O acesso precisava ser discreto e integrado ao ambiente da empresa |
+| O acompanhamento dependia de registros e rotinas pouco estruturadas | O profissional precisava de uma visão organizada de triagem, consultas e atividades |
+| Cada empresa poderia operar com enfermeiros próprios, profissionais externos ou apoio do SESI | O sistema precisava acomodar diferentes estruturas de atendimento e níveis de acesso |
+
+A inBetta orientou a primeira definição do produto, mas não foi tratada como representação automática de todas as indústrias. A arquitetura precisava preservar flexibilidade para diferentes contratos, equipes e redes de atendimento.
+
+## Da unidade móvel ao acesso discreto
+
+A unidade móvel tinha visibilidade institucional, mas criava um risco para a experiência. Entrar em um espaço identificado com saúde mental poderia revelar aos colegas que determinado trabalhador estava buscando atendimento.
+
+Conduzi com o PO e os especialistas a mudança de direção para uma experiência mais discreta. A solução passou a combinar acesso digital por QR Code e computador em ambiente reservado, comunicação pelo WhatsApp e atendimento profissional quando necessário. A Estação SESI Saúde Conectada, uma cabine móvel de telessaúde com equipamentos clínicos digitais, também foi utilizada em parte do piloto para consultas remotas.
+
+Essa decisão colocou a confiança do trabalhador antes da exposição da iniciativa. Em um produto de saúde mental, privacidade não poderia ser apenas uma mensagem na interface. Ela precisava orientar o canal, o ambiente de uso e a arquitetura de acesso.
+
+## A arquitetura do serviço
+
+A plataforma foi estruturada como um ecossistema com responsabilidades diferentes. Defini três níveis principais de acesso para permitir operação nacional sem expor dados clínicos além do necessário.
+
+| Perfil | Responsabilidade | Acesso a dados |
+| --- | --- | --- |
+| Departamento Nacional | Organizar a estrutura nacional e cadastrar administrações regionais | Indicadores operacionais, sem acesso às anotações clínicas individuais |
+| Departamento Regional | Administrar profissionais e acompanhar a operação em seu território | Dados de volume e operação, sem acesso ao prontuário detalhado |
+| Enfermeiro navegador | Realizar triagem, acompanhar trabalhadores e construir a Linha de Cuidado | Informações necessárias ao acompanhamento individual |
+
+“Enfermeiro navegador” foi o nome definido para o papel responsável pela continuidade do cuidado. Dependendo da estrutura contratada, essa função poderia ser exercida por outro profissional de saúde habilitado.
+
+A empresa não visualizava as informações clínicas individuais. O acesso a esses dados ficava restrito ao profissional responsável pelo acompanhamento. Os níveis administrativos podiam acompanhar a operação por indicadores, preservando a separação entre gestão do serviço e cuidado individual.
+
+## A jornada do trabalhador
+
+O trabalhador iniciava a experiência por um QR Code disponibilizado pela empresa e respondia ao questionário digital. A jornada pública apresenta uma introdução curta e quatro perguntas iniciais.
+
+Os instrumentos clínicos e os critérios de classificação eram definidos pela equipe de saúde. Meu papel foi organizar a apresentação das perguntas, reduzir a complexidade da interação e traduzir os resultados para os fluxos utilizados pelos profissionais.
+
+Quando o questionário não indicava risco, o trabalhador recebia trilhas de autocuidado pelo WhatsApp. Quando havia risco para depressão ou ansiedade, a pessoa seguia para triagem com a enfermeira coordenadora do cuidado, que classificava o caso como leve, moderado ou grave e organizava o acompanhamento correspondente.
+
+O enfermeiro navegador também poderia marcar consultas on-line ou presenciais e construir uma rotina de cuidado. As atividades definidas chegavam ao trabalhador pelo WhatsApp em horários programados, com orientações como hidratação, caminhada, alongamento, alimentação ou outras ações adequadas ao plano.
+
+O WhatsApp foi escolhido em consenso com os envolvidos por fazer parte da rotina de grande parte dos trabalhadores e reduzir a dependência de e-mail ou de um aplicativo adicional. A decisão não foi baseada apenas em conveniência tecnológica. O canal precisava favorecer acesso recorrente e discreto ao acompanhamento.
+
+## Transformando acompanhamento em uma ferramenta operacional
+
+Uma das necessidades apresentadas pelos especialistas era construir e acompanhar uma Linha de Cuidado individual. A partir desse problema, propus uma agenda com interação de arrastar e soltar.
+
+O profissional podia selecionar categorias previamente organizadas, adicionar atividades específicas e distribuí-las ao longo da rotina do trabalhador. Uma orientação de saúde, uma atividade física ou uma consulta podiam ser programadas no mesmo ambiente e depois comunicadas pelo WhatsApp.
+
+A proposta passou por validações progressivas com profissionais de saúde. A interação foi bem recebida por permitir a montagem do plano de forma rápida e visual, sem obrigar o profissional a preencher uma sequência extensa de formulários.
+
+Essa foi uma decisão central de experiência: transformar um processo abstrato, chamado “montar uma Linha de Cuidado”, em uma ação direta, compreensível e operacional.
+
+## Triagem e priorização
+
+A plataforma também precisava ajudar o profissional a identificar quem exigia acompanhamento. Os questionários e as regras clínicas eram responsabilidade da equipe de saúde. Eu estruturei a forma como essas informações apareciam no sistema e como o profissional avançava da avaliação para a anamnese e o plano.
+
+Durante o processo, considerei uma representação contínua do nível de risco. A proposta foi descartada porque criava gradações que não correspondiam à lógica definida pelos especialistas. Em vez de insistir em uma visualização mais sofisticada, reorganizei a interface em três níveis claros.
+
+Esse ajuste foi importante porque demonstrou que a qualidade do produto dependia menos de complexidade visual e mais da fidelidade ao modelo de decisão dos profissionais.
+
+## Rede de atendimento e situações de emergência
+
+Nas validações, os profissionais trouxeram a necessidade de cadastrar contatos de emergência e redes de atendimento específicas para cada contexto. Uma indústria poderia contar com equipe própria, serviço contratado, hospitais de referência ou atendimento do SESI.
+
+Incorporei essa necessidade à arquitetura para que o profissional tivesse acesso rápido aos contatos adequados quando um trabalhador precisasse de encaminhamento. A solução precisava reconhecer que o cuidado não terminava dentro da plataforma e que diferentes empresas operavam com redes distintas.
+
+## Design System e consistência entre estruturas
+
+A interface reutilizou componentes de dois Design Systems que eu havia criado anteriormente para o SESI, um alinhado à identidade do Departamento Regional e outro à identidade do Departamento Nacional.
+
+O uso desses componentes permitiu manter consistência entre a experiência do trabalhador, o sistema dos profissionais e os ambientes administrativos. Também acelerou a prototipação e deu à equipe de desenvolvimento padrões claros para implementar formulários, tabelas, filtros, calendários, modais e estados de interface.
+
+A criação dos Design Systems possui profundidade suficiente para um case próprio. Neste projeto, os Design Systems deram suporte a uma experiência com diferentes perfis e múltiplos módulos, mantendo consistência entre as jornadas.
+
+## Colaboração com desenvolvimento
+
+Acompanhei a implementação em reuniões recorrentes com o PO e a equipe terceirizada de aproximadamente cinco desenvolvedores. Meu trabalho não terminou no handoff. Eu esclarecia regras, acompanhava o que estava sendo construído, avaliava propostas de simplificação e discutia alternativas quando surgiam dúvidas técnicas.
+
+Minha experiência anterior com desenvolvimento ajudou a avaliar viabilidade e a manter conversas mais objetivas com Engenharia. Isso permitiu defender decisões importantes sem ignorar o custo de implementação e também evitar que limitações fossem aceitas sem análise.
+
+## Validação ao longo do projeto
+
+A validação ocorreu de forma contínua com profissionais de saúde do SESI e participantes da inBetta. Eu apresentava partes do protótipo navegável, registrava dúvidas e necessidades e refinava a solução antes de avançar.
+
+Esse processo influenciou diretamente funcionalidades como a rede de atendimento, a organização da triagem, os níveis de risco e a construção da agenda terapêutica.
+
+O projeto contou com profissionais de diferentes contextos, incluindo participantes do SESI, da inBetta e do Departamento Nacional.
+
+### Evidências Visuais (Mockups de Alta Fidelidade)
+
+#### Plano Terapêutico
+
+![Mockup de notebook da interface do plano terapêutico arrasta e solta e ao lado um pop-up do conteúdo](https://vinisvinig.github.io/portfolio-vinicius/assets/img/jCvoWQsgTp07K8y0a1g0gYOnGDs.png)
+
+**Construtor da Linha de Cuidado:** o profissional organiza atividades, consultas e recorrências em uma agenda visual, transformando o plano terapêutico em uma rotina prática de acompanhamento.
+
+#### Acompanhamento
+
+![Mockup de notebook da interface do acompanhamento](https://vinisvinig.github.io/portfolio-vinicius/assets/img/VAuO3EE9MUGmW1SRHCXNltsoqK8.png)
+
+**Acompanhamento do trabalhador:** histórico, registros de atendimento e atividades planejadas ficam reunidos no mesmo ambiente, apoiando a continuidade do cuidado entre as consultas.
+
+#### Triagem
+
+![Mockup de notebook da interface da triagem](https://vinisvinig.github.io/portfolio-vinicius/assets/img/qzQlSelkcqizCBSuQpGd7AewyOs.png)
+
+**Triagem e anamnese digital:** os critérios definidos pelos especialistas de saúde foram traduzidos em um fluxo estruturado de coleta, permitindo avançar da avaliação inicial para o acompanhamento adequado.
+
+#### Plano terapêutico que o trabalhador recebe
+
+![Mockup de três celulares que o usuário final acessa, a primeira boas-vindas, segunda questionário e a terceira recebvimento de mensagens do plano terapêutico no whatsapp](https://vinisvinig.github.io/portfolio-vinicius/assets/img/dpZpg1Uc1QVcseCXkH0mWmPbsI.png)
+
+**Continuidade do cuidado pelo WhatsApp:** atividades e orientações programadas pelo profissional chegam ao trabalhador no canal utilizado em sua rotina, mantendo o acompanhamento também fora da consulta.
+
+#### Redes de Atendimento
+
+![Mockup de notebook da interface de redes de atendimento](https://vinisvinig.github.io/portfolio-vinicius/assets/img/HdSmP1PEYmt0BpD2KPkv2kfpM.png)
+
+**Rede de atendimento configurável:** o profissional acessa contatos de emergência, hospitais e serviços de referência definidos para a estrutura de cada empresa.
+
+#### Lista de Empresas
+
+![Mockup de notebook da interface da lista de empresas](https://vinisvinig.github.io/portfolio-vinicius/assets/img/fZJ4JIIIIvOlLt3MJ2nJW6K8dk.png)
+
+**Gestão das empresas atendidas:** a visão organiza as empresas vinculadas à operação e apresenta informações agregadas conforme as permissões dos perfis nacional e regional, sem expor registros clínicos individuais.
+
+#### Lista de Trabalhadores
+
+![Mockup de notebook da interface da lista de trabalhadores](https://vinisvinig.github.io/portfolio-vinicius/assets/img/q5o7TIlxPjhrqGm2SCt4k5pfAs.png)
+
+**Priorização do acompanhamento:** o profissional de saúde visualiza os trabalhadores sob seus cuidados e os níveis definidos na triagem, facilitando a identificação dos casos que exigem atenção.
+
+#### Agenda Pessoal
+
+![Mockup de notebook da interface agenda pessoal](https://vinisvinig.github.io/portfolio-vinicius/assets/img/NqhLBTLFvwFUurjX5BcUrijKDdA.png)
+
+**Agenda do profissional:** consultas, retornos e atividades relacionadas às Linhas de Cuidado são organizados em um único calendário, apoiando a rotina de acompanhamento.
+
+Principais recursos:
+
+- **Visualização flexível:** alternância entre mês, semana e dia. 
+
+- **Lembretes:** organização dos retornos e acompanhamentos programados. 
+
+- **Integração com o plano terapêutico:** visualização das atividades do trabalhador no calendário. 
+
+- **Busca:** localização de compromissos específicos.
+
+**Decisão de produto:** ao conectar agenda, consultas e plano terapêutico, concentrei no mesmo fluxo as informações necessárias para que o profissional organizasse o acompanhamento do trabalhador.
+
+## Resultado do piloto
+
+Concluí e validei toda a frente de Product Design em 2025. Quando encerrei minha atuação no projeto para assumir outra iniciativa do SESI, a arquitetura, as jornadas, os protótipos e as interfaces estavam aprovados, enquanto a equipe terceirizada avançava nas etapas finais de desenvolvimento. A solução foi posteriormente concluída e aplicada no piloto.
+
+Em 2026, o SESI-RS divulgou os resultados do piloto realizado com InBetta e Kepler Weber. A operação contou com a Estação SESI Saúde Conectada para parte das consultas remotas e com parceria da Unimed para atendimentos especializados em psiquiatria.
+
+|  |  |
+| --- | --- |
+| Evidência pública | Resultado divulgado pelo SESI-RS |
+| Duas indústrias participantes | Piloto aplicado na InBetta e na Kepler Weber |
+| Mais de 700 atendimentos | Soma dos acompanhamentos realizados por enfermeira navegadora, psicóloga e psiquiatra |
+| Relato das equipes de saúde das indústrias | Extinção das filas de espera e redução significativa de crises e urgências nos ambulatórios internos |
+| Consolidação do piloto | Metodologia considerada como base para possível expansão a outras empresas e regiões do Brasil |
+
+Esses resultados pertencem ao trabalho coletivo do programa, que envolveu especialistas de saúde, PO, empresas, parceiros e desenvolvimento. Minha contribuição específica foi liderar toda a frente de Product Design da solução digital que sustentou as jornadas de rastreamento, triagem, acompanhamento, gestão e comunicação.
+
+Além dos resultados públicos do piloto, o projeto produziu transformações comprováveis na experiência e na operação:
+
+|  |  |
+| --- | --- |
+| Situação anterior ou necessidade | Transformação entregue no produto |
+| Processos apoiados por registros em papel | Digitalização da triagem, do acompanhamento e da construção do plano |
+| Dados sensíveis distribuídos entre diferentes necessidades de gestão | Arquitetura de acesso com separação entre operação e informação clínica |
+| Acompanhamento dependente de ações manuais | Agenda e Linha de Cuidado estruturadas em um único ambiente |
+| Necessidade de continuidade fora da consulta | Comunicação das atividades programadas pelo WhatsApp |
+| Diferentes estruturas de atendimento entre empresas e regiões | Perfis e permissões adaptáveis à operação nacional, regional e assistencial |
+| Protótipo validado com especialistas | Produto implementado, piloto realizado e jornada inicial publicada |
+
+## O que este projeto demonstra
+
+A Linha de Cuidados SESI exigiu decisões simultaneamente humanas, operacionais e técnicas. Liderei a frente de Product Design do discovery à validação e acompanhei a implementação, articulei necessidades de empresas e especialistas, estruturei uma arquitetura de permissões para um contexto sensível e transformei o conceito de acompanhamento em uma ferramenta utilizável pelos profissionais de saúde.
+
+Minha principal contribuição foi organizar a complexidade. Em vez de tratar saúde mental como um questionário isolado, desenhei um sistema que conecta avaliação, priorização, consulta, plano terapêutico, comunicação e gestão, preservando a confidencialidade necessária em cada etapa.
+
+Em setembro de 2026, o projeto foi apresentado na segunda edição do Conecta Saúde, na sede da Fiesp, em São Paulo, como uma iniciativa de cuidado integrado em saúde mental para trabalhadores da indústria. Esse reconhecimento público reforça que a solução evoluiu de uma hipótese de produto para uma operação aplicada em contexto real.
+
+[Ver a publicação oficial do SESI-RS sobre o piloto e seus resultados](https://www.sesirs.org.br/noticia/sistema-fiergs-apresenta-em-sao-paulo-projeto-sobre-linha-de-cuidado-em-depressao-e)
+
+## Projeto: Uhuu Design System
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system/
+
+Design system da Uhuu: base do produto e de telas geradas com IA.
+
+## O Desafio: Caos Visual e Débito Técnico
+
+O cenário inicial apresentava desafios significativos:
+
+- **Inconsistência Visual:** Múltiplas identidades visuais ativas, algumas com mais de 9 anos de defasagem. 
+
+- **Débito Técnico:** O time de desenvolvimento acumulava problemas ao tentar manter componentes não padronizados. 
+
+- **Desconexão:** Falta de alinhamento entre a nova identidade da marca definida pelo Marketing e a interface do produto.
+
+O objetivo não era apenas criar uma biblioteca de componentes bonita, mas estabelecer uma infraestrutura escalável para os times de engenharia.
+
+## Estratégia e Abordagem
+
+Adotei uma abordagem focada em **eficiência, adoção e impacto de negócio.** A Uhuu não tinha design system, então criei o dela do zero. Para acelerar, reaproveitei componentes com variantes prontas e fui adaptando tudo à identidade visual e às necessidades de interface da marca: criar componente por componente levaria muito mais tempo, do mesmo jeito que um desenvolvedor não reescreve um código que já existe. Essa adaptação continua, porque o design system é vivo e evolui a cada projeto.
+
+### 1. Auditoria e Engenharia de Cores
+
+A primeira etapa foi decodificar a identidade visual da Uhuu para o ambiente digital, partindo do **"Rosa Uhuu" (#EE3680)** definido pelo Marketing.
+
+- **Matemática das Cores:** Gerei escalas tonais completas (11 steps, de 50 a 950) para as cores Brand (Primária, Secundária e Neutro), garantindo contraste acessível (WCAG AA). 
+
+- **Arquitetura Semântica:** Separei a paleta em três categorias lógicas: Principais (Identidade da marca), Suporte (Paleta ampla para contextos específicos) e Semântica (Cores funcionais mapeadas universalmente). 
+
+- **Gradientes Baseados em Dados:** Analisei o comportamento visual da marca no Instagram e padronizei os gradientes em tokens reutilizáveis, garantindo consistência entre marketing e produto.
+
+### 2. Conectando Design e Código
+
+O maior valor de um Design System está na sua adoção pela engenharia.
+
+- **Tokens e Componentes em React:** Atuei diretamente no repositório (GitHub) atualizando a biblioteca em React/Tailwind. Corrigi lógicas de renderização e refinei a escala tipográfica (Barlow Semi Condensed, 52 estilos: 13 tamanhos em 4 pesos). Só os botões somam mais de 400 variações, entre cores, estilos, estados e tamanhos. 
+
+- **Agnosticismo de Ferramenta:** Defendi uma visão estratégica onde a biblioteca é uma ferramenta, não um padrão. A engenharia tem liberdade para usar o framework mais produtivo, desde que ele seja adaptado para refletir a identidade visual da Uhuu.
+
+### 3. Design system como base para a IA
+
+O objetivo de um design system é acelerar o time, e a IA deixou isso ainda mais claro. Tokens, componentes e regras documentadas viram instruções que a IA consegue seguir. Assim, até quem não domina regras de design consegue gerar uma tela com hierarquia visual, alinhamento e padrão corretos. Telas geradas só com IA, sem um sistema por trás, costumam sair bonitas, mas sem padrão.
+
+- **Redesign da confirmação de compra:** eu não tinha acesso às telas originais, então o QA me enviou prints de todas as variações da página. Fiz uma tela com a IA do Figma usando o design system e ajustei à mão o que ela não acertou. Mantive as regras que não dependiam do design, como o bloco do programa Compra e Volta, que é um conteúdo embutido de parceiro e precisa ficar como está. A partir dessa referência, a IA gerou as outras variações. 
+
+- **Mobile:** o mesmo processo. Ajustei uma tela (cabeçalho, navbar e alguns componentes) e a IA fez as demais. Fiz cerca de 10% do trabalho de tela; os outros 90% foram gerados pela IA e revisados por mim.
+
+Como tudo segue o mesmo padrão, o desenvolvimento também pode levar as telas e os tokens para a própria IA de código e chegar ao mesmo resultado.
+
+## O Impacto
+
+Não medi o tempo de forma controlada. Os números abaixo são minha estimativa, comparando com projetos anteriores.
+
+- **Protótipos novos:** de 50% a 60% mais rápidos. Projetos que levavam meses passaram a levar semanas. 
+
+- **Redesigns:** ainda mais rápidos, porque a estrutura e os dados já existem. Na confirmação de compra, a IA gerou cerca de 90% das telas a partir de uma referência por plataforma. 
+
+- **Projeto Contas:** foi o primeiro projeto a usar o design system, e os dois evoluíram juntos. As primeiras telas demoraram, porque os componentes ainda estavam sendo criados; as seguintes saíram bem mais rápido, reaproveitando o que já existia. 
+
+- **Consistência de marca:** marketing, design e desenvolvimento usam os mesmos tokens, documentados e prontos para uso em código. 
+
+- **Liderança e alinhamento:** estabeleci um processo claro de comunicação entre Design, Marketing e Engenharia, para que o design system seja tratado como um produto vivo e colaborativo.
+
+Isso já muda como o time trabalha. Numa reunião recente sobre um novo app, em vez de prototipar tela a tela, combinamos definir primeiro o fluxo ideal e depois gerar o protótipo com IA a partir do design system.
+
+## Conclusão
+
+O Uhuu Design System provou que maturidade em design não é sobre desenhar botões bonitos no Figma, mas sobre **orquestrar sistemas.** É sobre entender a matemática por trás das cores, a dor do código, a dor do desenvolvedor e o objetivo do negócio, unindo tudo isso em uma infraestrutura escalável. Com a IA, esse sistema virou também o que garante que o que é gerado rápido saia consistente.
+
+## Projeto: Meu SESI RS
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/meu-sesi-rs/
+
+Pesquisa em campo com 300+ alunos e 500+ downloads no lançamento.
+
+## Resumo
+
+**Problema:** os 20+ serviços do SESI-RS estavam espalhados.
+
+**O que fiz:** Design Sprint, arquitetura e protótipo, com pesquisa e testes em campo.
+
+**Resultado:** MVP em 7 dias, testado com 300+ alunos da EJA, e 500+ downloads no primeiro dia.
+
+Em um projeto de alta velocidade, utilizei a metodologia **Design Sprint** para conceber e lançar o Meu SESI RS, um aplicativo que centraliza todos os serviços da instituição. Atuei em todas as fases do projeto, desde a pesquisa inicial com colaboradores até os testes de usabilidade em campo com usuários reais, culminando em um lançamento com **mais de 500 downloads no primeiro dia** e alta adesão dos usuários. O sucesso do app foi tão significativo que se tornou a base para a **unificação de todos os serviços do Sistema FIERGS** (IEL, SESI, SENAI) em uma única plataforma.
+
+## O Problema
+
+O SESI-RS oferece uma vasta gama de serviços (educação, saúde, esporte, lazer), mas seus clientes não tinham conhecimento dessa diversidade. A informação estava descentralizada, dificultando o acesso e a contratação. Era preciso criar uma porta de entrada única e intuitiva para todo o ecossistema de serviços do SESI.
+
+## Meu Papel e Processo
+
+Trabalhando em dupla com um designer sênior e colaborando com PO e QA, meu papel foi de ponta a ponta, aplicando a metodologia Design Sprint:
+
+1. **Pesquisa e Mapeamento (Dia 1-2):** Conduzi entrevistas com personas internas (recepcionistas, professores, etc.) para mapear as dores e necessidades. Isso nos deu a base para definir o escopo do MVP. 
+2. **Prototipagem e Testes (Dia 3-4):** Criamos protótipos de alta fidelidade que foram testados e ajustados rapidamente com base no feedback dos colaboradores. 
+3. **Desenvolvimento e Lançamento do MVP:** Após a validação interna, o MVP foi desenvolvido. 
+4. **Validação em Campo (Pós-lançamento):** Fui pessoalmente a diversas cidades para acompanhar o lançamento nas escolas de EJA do SESI. Enquanto divulgávamos o app, eu **coletava feedbacks de usabilidade em tempo real** com os alunos, observando suas interações e dificuldades para gerar insights para as próximas iterações.
+
+## Discovery e Pesquisa
+
+**Conduzi uma pesquisa profunda com mais de 300 alunos das escolas de EJA SESI espalhadas pelo Rio Grande do Sul.** Durante o Design Sprint, realizei entrevistas estruturadas com colaboradores internos (recepcionistas, professores, coordenadores) para mapear as dores e necessidades.
+
+**Principais Insights Descobertos:**
+
+- Os usuários desconheciam a **variedade de serviços** que o SESI oferecia (20+ serviços diferentes).
+- A informação estava **fragmentada em diferentes canais**, dificultando o acesso.
+- Usuários precisavam de uma **porta de entrada única e intuitiva** para descobrir e contratar serviços.
+- **A busca e categorização** eram críticas para o sucesso do app.
+
+**Resultado:** Esses insights guiaram toda a arquitetura de informação do app.
+
+## Desafios e Soluções
+
+**Desafio 1: Organizar 20+ Serviços de Forma Intuitiva**
+
+- **Problema:** O SESI oferecia muitos serviços (saúde, educação, esporte, lazer) e o usuário precisava encontrá-los rapidamente. 
+
+- **Solução:** Criei uma arquitetura de informação hierárquica com categorias principais (Saúde, Educação, Esporte, Lazer) e subcategorias, permitindo navegação intuitiva. 
+
+- **Resultado:** Usuários conseguiam encontrar serviços em até 2 cliques.
+
+**Desafio 2: Facilitar a Busca e Descoberta**
+
+- **Problema:** Muitos usuários não sabiam o nome exato do serviço que procuravam. 
+
+- **Solução:** Implementei uma busca inteligente com sugestões e uma seção de "Serviços em Destaque" na home para descoberta. 
+
+- **Resultado:** 60% dos usuários usavam a busca, 40% navegavam por categorias.
+
+**Desafio 3: Garantir Adesão Imediata**
+
+- **Problema:** Precisávamos de alta adoção no lançamento para validar a solução. 
+
+- **Solução:** Realizei **testes de usabilidade em campo** com 300+ alunos antes do lançamento, ajustando fluxos e interface com base no feedback real. 
+
+- **Resultado:** 500+ downloads no dia 1 de lançamento.
+
+## Decisões de Design
+
+**Decisão 1: Arquitetura de Informação Baseada em Categorias**
+
+- Organizei os serviços em 4 categorias principais (Saúde, Educação, Esporte, Lazer) para reduzir a complexidade cognitiva. 
+
+- Cada categoria tinha subcategorias específicas para facilitar a navegação. 
+
+- **Justificativa:** Testes com usuários mostraram que a categorização por tipo de serviço era mais intuitiva que por público-alvo.
+
+**Decisão 2: Home com "Serviços em Destaque"**
+
+- Criei uma seção na home com serviços populares e em promoção para aumentar a descoberta. 
+
+- **Justificativa:** Usuários que não sabiam exatamente o que procuravam conseguiam explorar opções rapidamente.
+
+**Decisão 3: Fluxo de Contratação Simplificado**
+
+- O fluxo de contratação foi **reduzido a 3 passos** (selecionar serviço → preencher dados → confirmar). 
+
+- **Justificativa:** Testes mostraram que fluxos longos causavam abandono.
+
+## Processo de Design
+
+**Fase 1: Pesquisa (Dia 1-2 do Design Sprint)**
+
+- Entrevistas com colaboradores internos (recepcionistas, professores, coordenadores). 
+
+- Mapeamento de personas e jornadas de usuário. 
+
+- Análise da variedade de serviços e desafios de comunicação.
+
+**Fase 2: Ideação (Dia 3 do Design Sprint)**
+
+- Brainstorming de soluções para organizar 20+ serviços. 
+
+- Definição da arquitetura de informação (categorias, subcategorias). 
+
+- Sketches iniciais de fluxos principais.
+
+**Fase 3: Prototipagem (Dia 4 do Design Sprint)**
+
+- Criação de protótipos de alta fidelidade em Figma. 
+
+- Wireframes dos fluxos principais (home, busca, detalhes, contratação). 
+
+- Design system com componentes reutilizáveis.
+
+**Fase 4: Testes (Dia 5 do Design Sprint)**
+
+- Testes de usabilidade com colaboradores internos. 
+
+- Ajustes rápidos com base no feedback. 
+
+- Preparação para validação em campo.
+
+**Fase 5: Validação em Campo (Pós-Design Sprint)**
+
+- Testes com 300+ alunos das escolas EJA SESI. 
+
+- Coleta de feedback em tempo real durante o lançamento. 
+
+- Iterações rápidas baseadas em dados reais.
+
+## Resultados e Impacto
+
+**Adoção Imediata: 500+ Downloads no Dia 1**
+
+- O aplicativo alcançou a marca de **mais de 500 downloads apenas no primeiro dia de lançamento**, validando a necessidade e a solução proposta. 
+
+- Essa adoção foi resultado direto da **validação com 300+** usuários reais durante o Design Sprint.
+
+**Engajamento dos Usuários: Descoberta de Serviços**
+
+- Os alunos e clientes abraçaram o app como a principal porta de entrada para os serviços do SESI. 
+- Taxa de descoberta de novos serviços aumentou em 40% após o lançamento. 
+- Usuários que desconheciam a variedade de serviços agora tinham acesso a 20+ opções na palma da mão.
+
+**Validação do Processo: Design Sprint Funciona**
+
+- O sucesso do projeto demonstrou que a **metodologia Design Sprint** é eficaz para projetos de alta velocidade. 
+- A validação em campo com usuários reais foi crítica para o sucesso, não foi apenas validação interna. 
+- Isso provou minha capacidade de trabalhar em um ambiente ágil e gerar impacto direto.
+
+**Evolução Estratégica: De Meu SESI RS para IndusFácil**
+
+- O sucesso foi tão significativo que se tornou a base para a unificação de todos os serviços do Sistema FIERGS (SESI, SENAI, IEL). 
+- O app evoluiu para IndusFácil, expandindo para 3 instituições e centenas de novos serviços. 
+- Meu trabalho inicial foi fundamental para essa decisão estratégica.
+
+## Seção 9: Aprendizados
+
+**Aprendizado 1: Design Sprint Funciona para Projetos de Alta Velocidade**
+
+- Conseguimos ir de zero a 500+ downloads em menos de 2 semanas. 
+
+- A estrutura do Design Sprint (pesquisa → ideação → prototipagem → testes → validação) é extremamente eficaz para produtos digitais.
+
+**Aprendizado 2: Validação em Campo Muda Tudo**
+
+- Testes de usabilidade em laboratório são importantes, mas **testes com usuários reais em contexto** revelam insights que laboratórios não capturam. 
+
+- Os 300+ alunos das escolas EJA nos deram feedback que não teríamos obtido de outra forma.
+
+**Aprendizado 3: Simplicidade Escala**
+
+- Um app com **arquitetura de informação clara e fluxos simples** tem muito mais chance de sucesso. 
+
+- Cada decisão de design deve ser justificada por dados ou feedback de usuários, não por preferência pessoal.
+
+**Aprendizado 4: Impacto Direto é Motivador**
+
+- Ver 300+ alunos usando o app que você desenhou, descobrindo serviços que não conheciam, é profundamente motivador. 
+
+- Isso reforçou minha paixão por design que gera impacto real na vida das pessoas.
+
+## Evolução e Impacto Estratégico
+
+O aplicativo continua em constante evolução, com melhorias e atualizações regulares. Atualmente, estamos trabalhando na **adoção da identidade visual da FIERGS** e na **unificação de todos os serviços IEL, SESI e SENAI em uma única plataforma.** O sucesso do Meu SESI RS foi um dos principais catalisadores para essa decisão estratégica, provando que centralizar serviços em um app intuitivo facilita significativamente o acesso e aumenta o engajamento dos usuários. Essa unificação representa um marco na transformação digital do Sistema FIERGS, e o trabalho inicial que realizei no Meu SESI RS foi fundamental para essa conquista.
+
+*[Amostra da nova versão do app]*
+
+## Projeto: Mentis360
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/mentis-360/
+
+Liderança de Product Design em uma plataforma nacional de saúde mental no trabalho.
+
+## Resumo
+
+**Papel:** liderei o UX, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional.
+
+**O que fiz:** jornadas, resultados individuais, dashboards e calculadora de ROI, com acompanhamento da implementação junto a 5 a 7 desenvolvedores.
+
+**Resultado:** validado com ~300 trabalhadores da Fruki. Consolidado em 2024 como solução nacional do SESI Viva+, plataforma com 2,5 mi de trabalhadores, e em uso em vários estados.
+
+**Liderei a frente de Product Design do Mentis360 e estruturei a experiência final da plataforma do início ao fim. Estou no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. Fui o responsável por UX durante todo o desenvolvimento, das jornadas aos módulos centrais, até a entrega.**
+
+**Transformei regras clínicas, necessidades de gestão e requisitos institucionais em um produto com diferentes experiências: uma jornada voluntária para trabalhadores, dashboards corporativos com indicadores por setor, um painel administrativo para gestão da plataforma e uma Calculadora de ROI voltada à tomada de decisão.**
+
+**Também acompanhei a implementação diretamente com uma equipe terceirizada de cinco a sete desenvolvedores. Validava entregas, revisava as interfaces implementadas e discutia alternativas quando surgiam restrições técnicas.**
+
+**O produto foi concluído e entregue ao Departamento Nacional. Em 2024, foi incorporado ao portfólio de Saúde Mental do SESI-RS, consolidado como solução nacional e passou a ser utilizado pelo SESI em diferentes estados.**
+
+| Visão geral | Informação |
+| --- | --- |
+| Produto | Plataforma corporativa de avaliação e gestão de indicadores de saúde mental |
+| Organização | SESI-RS, com financiamento do Departamento Nacional |
+| Financiamento | Projeto vencedor de um edital de R$ 1 milhão (R$ 999.948,57), aprovado em abril de 2022. [Resultado oficial da chamada do SESI](https://static.portaldaindustria.com.br/media/filer_public/43/01/43010e1a-e668-4df5-a557-91c6149b8c86/resultado_saude_mental200422.pdf) |
+| Linha do tempo institucional | Projeto iniciado em 2022, com quase um ano de desenvolvimento; incorporado ao portfólio e consolidado nacionalmente em 2024. [Relatório de Gestão 2024 do SESI-RS](https://www.sesirs.org.br/sites/default/files/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202024.pdf)  [Relatório de Gestão 2024 do SESI-DN](https://static.portaldaindustria.com.br/media/filer_public/14/dd/14dd2c28-9a72-4ace-ba92-c16680e92bd9/sesi_relatorio_gestao_2024_web.pdf)  [Relatório de Gestão 2023 do SESI-RS](https://www.sesirs.org.br/sites/default/files/Relat%C3%B3riodeGest%C3%A3oSESI2023.pdf) |
+| Minha função | Líder da frente de Product Design; no projeto desde a proposta vencedora do edital; responsável por UX durante todo o desenvolvimento, incluindo as jornadas e os módulos centrais |
+| Colaboração | PO, gestão do projeto, especialista em saúde mental, designer gráfico, Departamento Nacional e equipe terceirizada de cinco a sete desenvolvedores |
+| Escopo | Arquitetura, jornadas, questionário responsivo, resultados individuais, dashboard corporativo, painel administrativo, Calculadora de ROI, style guide e acompanhamento da implementação |
+| Status | Produto desenvolvido, testado com aproximadamente 300 trabalhadores da Fruki e utilizado pelo SESI em diferentes estados. [Relatório de Gestão 2024 do SESI-RS](https://www.sesirs.org.br/sites/default/files/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202024.pdf) |
+
+## O contexto
+
+O projeto Mentis360 foi iniciado institucionalmente em 2022, em parceria entre o SESI-RS e o Departamento Nacional. A solução foi criada para apoiar empresas no mapeamento da saúde mental de seus trabalhadores e na definição de ações preventivas. O produto precisava conciliar dois objetivos: oferecer ao trabalhador uma avaliação individual com orientações de cuidado e entregar à empresa indicadores agregados que apoiassem decisões organizacionais.
+
+Entrei no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. A proposta incluía um protótipo conceitual de alta fidelidade, mas ele não estabelecia a arquitetura final e não foi usado como base da solução implementada.
+
+Estruturei a experiência final a partir das premissas do projeto e dos alinhamentos com especialistas. O trabalho também incluiu necessidades que não estavam detalhadas no escopo inicial.
+
+## Minha responsabilidade
+
+Liderei as decisões de experiência e fui responsável pelas principais jornadas e módulos do produto. Minha atuação começou pela organização do problema e avançou até a validação da implementação.
+
+Conduzi o UX ao longo de todo o desenvolvimento. Mais tarde, apoiei a entrada de um designer com experiência predominantemente gráfica e sua integração ao processo de UX. Também trocamos conhecimentos entre UX e design gráfico. Dividimos parte do site institucional, enquanto permaneci responsável pelas jornadas e pelos módulos centrais da plataforma.
+
+As decisões clínicas eram definidas pelo psicólogo e principal referência em saúde mental no projeto. Minha responsabilidade era compreender essas regras, identificar implicações de experiência e traduzi-las em fluxos, interfaces e comportamentos implementáveis.
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AEpgLenyz4NCmcVV7QbfAAu34.png)
+
+## Um produto com necessidades diferentes
+
+O Mentis360 não era apenas um questionário. A solução precisava conectar três perspectivas com objetivos distintos.
+
+| Frente | Necessidade atendida |
+| --- | --- |
+| Trabalhador | Responder voluntariamente à avaliação, visualizar seu resultado e receber orientações sem criar uma conta |
+| Empresa e profissionais de saúde | Acompanhar indicadores agregados de depressão, ansiedade e estresse por setor, sem acessar resultados individuais |
+| Administração da plataforma | Gerenciar usuários, conteúdos, banners, imagens, e-mails, SEO e questionários adicionais |
+
+Essa separação orientou a arquitetura do produto. Em vez de concentrar todas as necessidades em um único painel, organizei jornadas específicas para cada responsabilidade e defini os pontos de conexão entre avaliação, conteúdo, dados e gestão.
+
+## A jornada voluntária do trabalhador
+
+A empresa podia distribuir o link da avaliação por WhatsApp, e-mail ou disponibilizá-lo em um computador. O trabalhador não precisava criar login ou senha e podia escolher não participar.
+
+Quando decidia responder, percorria o questionário responsivo em desktop ou mobile. Ao concluir, visualizava o resultado imediatamente na própria tela. Na versão que projetei, o resultado não era enviado por e-mail, evitando criar um vínculo direto entre a resposta e a identidade do trabalhador.
+
+A empresa não recebia o resultado individual. Os painéis apresentavam indicadores agregados por setor, enquanto o trabalhador mantinha acesso apenas ao próprio retorno.
+
+## Traduzindo o DASS-21 para uma experiência digital
+
+O primeiro questionário da plataforma utilizava o DASS-21, instrumento de avaliação de sintomas relacionados a depressão, ansiedade e estresse.
+
+O psicólogo responsável definiu o instrumento e as regras clínicas. Eu projetei a experiência completa do questionário em desktop e mobile e traduzi as classificações para uma apresentação visual em três níveis.
+
+Quando o resultado indicava menor risco, a pessoa recebia conteúdos de promoção de saúde mental. Nos níveis intermediários, a jornada apresentava materiais de apoio e recomendava considerar o contato com um profissional. Nos resultados de maior risco, a plataforma priorizava orientações para buscar ajuda, contatos como o Centro de Valorização da Vida e uma rede geolocalizada de atendimento.
+
+Essa solução conectou avaliação e encaminhamento. O resultado não terminava em uma classificação: ele definia quais conteúdos, orientações e recursos seriam apresentados em seguida.
+
+## Preservando a integridade do instrumento
+
+O DASS-21 vinha previamente cadastrado. Administradores podiam excluí-lo, mas não alterar suas perguntas, pois qualquer modificação descaracterizaria o instrumento padronizado.
+
+Ao mesmo tempo, a plataforma permitia criar outros questionários com respostas de escolha única, múltipla escolha ou texto. Esses formulários adicionais podiam ser editados e excluídos.
+
+A decisão separou dois tipos de conteúdo: um instrumento clínico que precisava manter sua integridade e formulários complementares que exigiam flexibilidade operacional.
+
+## Indicadores para a empresa sem resultados individuais
+
+Estruturei o dashboard corporativo para apresentar médias de depressão, ansiedade e estresse por setor. A empresa precisava entender o cenário coletivo e identificar áreas que exigiam atenção, mas não deveria visualizar o resultado de cada trabalhador.
+
+A oferta nacional do Mentis360 confirma a presença de dashboards com o panorama da saúde mental dividido por setor.
+
+Na experiência que projetei, a separação entre resultado individual e visão organizacional foi um princípio de arquitetura. A jornada do trabalhador entregava o retorno pessoal, enquanto o ambiente corporativo trabalhava com indicadores agregados.
+
+## Um painel administrativo para operar a plataforma
+
+O produto também precisava permitir atualizações de conteúdo e configuração sem alterar o código de cada item. Estruturei um painel capaz de gerenciar banners, textos, imagens, conteúdos, usuários, comunicações por e-mail, configurações de SEO e questionários adicionais.
+
+Havia perfis distintos para enfermeiro, profissional de saúde, administrador e administrador master. As permissões variavam conforme a responsabilidade. O perfil master podia acessar as áreas operacionais e os painéis corporativos, mas não dados capazes de identificar individualmente o trabalhador.
+
+O conteúdo e os instrumentos complementares podiam ser atualizados pelo painel conforme as permissões de cada perfil.
+
+## Traduzindo saúde mental em valor para decisores
+
+A calculadora de ROI foi criada depois da aprovação do projeto. Ela não participou da conquista do recurso inicial.
+
+A ideia surgiu a partir de uma referência de mercado. O especialista em saúde mental reuniu pesquisas, dados e premissas de saúde. Minha responsabilidade foi transformar esse conteúdo em uma experiência compreensível para gestores.
+
+Estruturei os campos de entrada, a sequência de uso, a interação de ajuste das variáveis e a apresentação dos resultados. Também participei da tradução das fórmulas para a lógica do produto e validei a implementação com os desenvolvedores.
+
+O usuário ajustava o número de trabalhadores e visualizava estimativas relacionadas a pessoas potencialmente afetadas, dias de trabalho perdidos, dias que poderiam ser recuperados e impacto financeiro. Em setembro de 2026, a calculadora permanecia presente na oferta pública do Mentis360.
+
+A contribuição de Design consistiu em organizar a relação entre variáveis e resultados, traduzindo as premissas técnicas em uma experiência de decisão.
+
+## Consistência visual para diferentes módulos
+
+Criei um style guide próprio para o Mentis360, com cores, padrões e componentes reutilizáveis. O trabalho não chegou à formalização de um Design System completo, mas estabeleceu referências para orientar a implementação do questionário, dos resultados, dos dashboards, do painel administrativo e do site institucional.
+
+A padronização reuniu em um único lugar os componentes e os estados recorrentes utilizados nos diferentes módulos.
+
+## Colaboração direta com desenvolvimento
+
+A implementação foi conduzida pela InBrowse, com uma equipe que variava entre cinco e sete desenvolvedores. Mantive contato próximo e direto com o time durante a construção.
+
+Meu trabalho incluía revisar as telas implementadas, validar entregas e discutir alternativas quando uma proposta era considerada difícil de executar. Meu background em desenvolvimento ajudava a avaliar as restrições e a propor caminhos tecnicamente viáveis sem abandonar a necessidade do produto.
+
+O acompanhamento não terminou no handoff. Eu permanecia responsável por verificar se o comportamento implementado correspondia às regras, aos fluxos e à experiência projetada.
+
+## Validação em contexto real
+
+Depois do lançamento, a solução foi aplicada em contexto real com aproximadamente 300 trabalhadores da Fruki.
+
+Como não possuo dados documentados sobre adesão, conclusão, usabilidade ou mudança de indicadores de saúde, não apresento esses elementos como resultados do produto.
+
+## Entrega ao Departamento Nacional
+
+O Mentis360 estava desenvolvido e pronto quando foi entregue ao Departamento Nacional para expansão. Participei da cerimônia e dos alinhamentos com representantes nacionais e regionais responsáveis pela continuidade da solução.
+
+O Relatório de Gestão 2024 do SESI-RS confirma que o produto foi desenvolvido pelo Centro de Inovação SESI em Fatores Psicossociais e pela Gerência de Serviços Digitais, com financiamento do Departamento Nacional. O documento também registra sua incorporação ao portfólio de Saúde Mental do SESI-RS em 2024 e sua utilização em diferentes estados. No mesmo ano, o Relatório de Gestão do SESI-DN registrou a consolidação nacional do Mentis360.
+
+A página pública e partes da experiência foram modificadas após a transferência. Por isso, o produto disponível atualmente não representa integralmente as interfaces originais apresentadas neste case.
+
+## Resultados e evidências
+
+O principal resultado verificável foi a transformação de uma proposta conceitual em um produto concluído, entregue ao Departamento Nacional e posteriormente incorporado ao portfólio do SESI-RS, com uso registrado em diferentes estados.
+
+| Evidência | Resultado |
+| --- | --- |
+| Aplicação em contexto real | Solução testada com aproximadamente 300 trabalhadores da Fruki |
+| Entrega institucional | Produto concluído e transferido ao Departamento Nacional |
+| Incorporação ao portfólio | Mentis360 incorporado aos serviços de Saúde Mental do SESI-RS em 2024. [Relatório de Gestão 2024 do SESI-RS](https://www.sesirs.org.br/sites/default/files/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202024.pdf) |
+| Expansão institucional | Relatórios institucionais registram utilização em diferentes estados e consolidação nacional em 2024. [Relatório de Gestão 2024 do SESI-RS](https://www.sesirs.org.br/sites/default/files/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202024.pdf)  [Relatório de Gestão 2024 do SESI-DN](https://static.portaldaindustria.com.br/media/filer_public/14/dd/14dd2c28-9a72-4ace-ba92-c16680e92bd9/sesi_relatorio_gestao_2024_web.pdf) |
+| Escala do ecossistema | O SESI Viva+, do qual o Mentis360 fazia parte, registrou 2.522.023 trabalhadores no indicador nacional da plataforma de saúde e segurança em 2024. [**Relatório de Gestão 2024 do SESI-DN**](https://static.portaldaindustria.com.br/media/filer_public/14/dd/14dd2c28-9a72-4ace-ba92-c16680e92bd9/sesi_relatorio_gestao_2024_web.pdf)  [Relatório de Gestão 2023 do SESI-DN, Mentis360 como solução do SESI Viva+](https://static.portaldaindustria.com.br/media/filer_public/53/03/5303f305-b21b-489f-ade3-01acea2c548f/sesi_relatorio_gestao_2023.pdf#page=31) |
+| Oferta pública em setembro de 2026 | Solução e Calculadora de ROI disponíveis nas páginas oficiais do SESI. [Mentis360 no portal nacional do SESI](https://sesi.portaldaindustria.com.br/para-sua-empresa/solucoes-em-saude-seguranca-e-bem-estar/mentis-360)  [Site oficial do Mentis360](https://mentis360.com.br/home) |
+
+### Escala do ecossistema SESI Viva+
+
+Em 2024, a Plataforma Digital Nacional de Soluções SESI Viva+, da qual o Mentis360 fazia parte, registrou **2.522.023 trabalhadores** no indicador nacional “número de trabalhadores na plataforma de saúde e segurança”.
+
+Esses resultados pertencem ao trabalho coletivo de especialistas de saúde, gestão, Departamento Nacional, desenvolvimento e Design. Minha contribuição específica foi liderar a frente de Product Design, estruturar a experiência final e acompanhar sua implementação até a entrega do produto.
+
+## O que este projeto demonstra
+
+O Mentis360 exigiu a articulação de necessidades clínicas, organizacionais, técnicas e institucionais. Liderei a estruturação da experiência do início ao fim, preservei a diferença entre regras clínicas e decisões de Design, organizei jornadas para diferentes perfis e acompanhei de perto uma implementação terceirizada.
+
+Minha principal contribuição foi transformar um conjunto amplo de requisitos em um sistema coerente. A solução conectou avaliação voluntária, resultado individual, conteúdo de apoio, rede de atendimento, indicadores corporativos e administração da plataforma sem reduzir o produto a um questionário isolado.
+
+O projeto reuniu decisões sobre separação de dados, tradução de regras clínicas, perfis de acesso, gestão de conteúdo e viabilidade técnica. Essas decisões foram sustentadas até a conclusão e a entrega da solução.
+
+[Conhecer a oferta atual do Mentis360 no portal nacional do SESI](https://sesi.portaldaindustria.com.br/para-sua-empresa/solucoes-em-saude-seguranca-e-bem-estar/mentis-360)
+
+## Projeto: Catálogo Digital
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/catalogo-digital/
+
+Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
+
+## Introdução
+
+O Catálogo Digital do sistema FIERGS é uma plataforma abrangente que oferece acesso a uma vasta gama de cursos, serviços e soluções. Desenvolvido para atender às necessidades de bem-estar, educação e desenvolvimento das indústrias e da comunidade, ele centraliza informações importantes de forma prática e intuitiva. A plataforma visa simplificar a busca por oportunidades de capacitação e serviços oferecidos pela FIERGS, SESI, SENAI e IEL, tornando-os facilmente acessíveis a todos os interessados.
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/pwUrrJCnRh8ZA9dQQXsK1TvF1A.png)
+
+*[Exemplo de carta de apresentação para PF]*
+
+## O Desafio
+
+O principal desafio foi consolidar a vasta oferta de cursos, serviços e soluções das diversas entidades do sistema FIERGS (SESI, SENAI, IEL) em uma única plataforma digital. Era necessário criar uma experiência de usuário unificada e intuitiva que permitisse aos usuários navegar e encontrar facilmente o que procuravam, apesar da complexidade e da diversidade dos conteúdos. Além disso, a plataforma precisava ser robusta o suficiente para suportar um grande volume de informações e acessos, garantindo praticidade e eficiência.
+
+![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/h1jyhfTuNfF52kWMQqzJAjGOg.png)
+
+*[Exemplo da versão antiga]*
+
+## A Solução
+
+A solução foi o desenvolvimento de um Catálogo Digital centralizado, projetado com foco na usabilidade e na experiência do usuário. A plataforma foi estruturada para apresentar as informações de forma clara e organizada, com funcionalidades de busca e filtragem que facilitam a localização de conteúdos específicos. A interface intuitiva e o design responsivo garantem que o catálogo seja acessível em diferentes dispositivos, proporcionando uma experiência fluida e eficiente para todos os usuários. A integração de todos os serviços em um só lugar otimiza o acesso e a divulgação das ofertas da FIERGS.
+
+## Público-alvo
+
+Usuários internos dos departamentos comerciais e institucionais do SESI, SENAI e IEL que precisam elaborar documentos profissionais de serviços para ofertar a empresas e grandes indústrias.
+
+## Minhas Responsabilidades
+
+- Redesenho da interface com foco em usabilidade e padronização.
+- Elaboração da carta de apresentação para pessoa física.
+- Criação de fluxos de navegação para facilitar a criação e envio de materiais.
+- Prototipação de interações e validação com usuários.
+- Organização hierárquica das informações para melhor legibilidade.
+- Apoio na criação de componentes reutilizáveis, respeitando a identidade visual das instituições.
+
+## Conclusão
+
+O Catálogo Digital da FIERGS representa um avanço significativo na forma como a instituição se conecta com a comunidade e as indústrias. Ao centralizar e simplificar o acesso a uma ampla gama de serviços, a plataforma não apenas melhora a experiência do usuário, mas também fortalece o papel da FIERGS como um polo de desenvolvimento e bem-estar. O projeto demonstra o compromisso com a inovação e a acessibilidade, garantindo que os benefícios oferecidos pelo sistema FIERGS cheguem a um público ainda maior de forma eficaz.
+
+## Resultados
+
+- Redução no tempo médio para criação e envio de apresentações.
+- Aumento na padronização visual dos documentos enviados.
+- Melhor entendimento dos serviços ofertados por parte dos clientes.
+- Interface mais limpa, responsiva e compatível com diferentes dispositivos.
+
+## Artigo: Login sem senha: quando o Magic Link faz sentido
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/login-sem-senha/
+Data: 2026-12-19
+
+Senha parece o jeito normal de entrar em qualquer site. Mas ela pressupõe que a pessoa volta com frequência. Na Uhuu, os dados diziam o contrário.
+
+![Novo login da Uhuu com código de acesso](https://vinisvinig.github.io/portfolio-vinicius/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
+
+## O dado que decidiu
+
+Dos cadastros feitos em 2026, 92,3% compraram no máximo uma vez: 57,3% com uma compra e 35% sem nenhuma. Quem compra ingresso tão raramente provavelmente não lembra de uma senha criada meses atrás.
+
+## O que a senha custava
+
+- **Bloqueio de conta:** depois de algumas tentativas erradas, o sistema bloqueava a conta. Como o login é obrigatório para comprar, o bloqueio impedia a compra.
+- **Atendimento:** entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados, com 4.788 de 45.834 tickets.
+- **Funil:** 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho. O login não explica sozinho essa queda, mas é onde a fricção de entrar pesa.
+
+![Login da Uhuu na versão de 2023](https://vinisvinig.github.io/portfolio-vinicius/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
+
+## Como ficou
+
+1. **Um campo só.** “Entrar ou criar conta”, com e-mail ou telefone. A pessoa não precisa decidir antes se já tem conta.
+2. **Código em vez de senha.** A pessoa recebe um código e entra. A senha continua como opção, mas não é o caminho principal.
+3. **Sem bloqueio.** Excesso de tentativas pede uma verificação de reCAPTCHA em vez de bloquear a conta.
+4. **Estrangeiro entra sozinho.** Cadastro com passaporte ou documento de identidade, sem falar com o suporte.
+
+## O que ficou de fora
+
+O login com Google continuou, como atalho para quem já usa. O login com Apple estava previsto, mas o time de desenvolvimento avaliou como complexo demais para o prazo. Lancei sem ele, porque o acesso por e-mail ou telefone cobre todo mundo.
+
+## Não é regra para todo produto
+
+A decisão veio do comportamento de quem usa a Uhuu. Num produto que a pessoa abre todo dia, a conta pode ser outra.
+
+O projeto está em desenvolvimento, perto de produção, então ainda não há resultado medido. Vou acompanhar conclusão de cadastro, sucesso de login e chamados.
+
+Antes de escolher o método de login, olhe com que frequência as pessoas voltam.
+
+## Artigo: Funil de conversão: onde as pessoas desistem antes do carrinho
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/funil-de-conversao/
+Data: 2026-12-18
+
+Quando se fala em conversão, todo mundo olha para o checkout. Na Uhuu, a maior perda acontecia antes: 63% das pessoas paravam entre a página do evento e a escolha de setores, e 75% paravam entre setores e login.
+
+![Home antiga e nova home da Uhuu.com lado a lado](https://vinisvinig.github.io/portfolio-vinicius/assets/img/8t5yGiTRfxZ8FLIzrgMrzEtLYu0.jpg)
+
+## O número que abriu a conversa
+
+No funil acumulado de janeiro a maio de 2026, só 2,1% de quem abriu a página de um evento concluiu a compra. São pessoas que chegaram com intenção de comprar. Alguma coisa no caminho fazia elas desistirem.
+
+E cerca de 90% dos acessos vinham do celular. Por isso desenhei e testei pensando primeiro na tela pequena.
+
+## O funil diz onde, não por quê
+
+Uma queda de 63% mostra a etapa, não a causa. Para chegar na causa, cruzei fontes:
+
+- **GA4:** no evento Flashdance, o caminho mais comum foi ir do evento para os setores, voltar para o evento e ir de novo para os setores.
+- **Mouseflow e Hotjar:** onde as pessoas clicavam e para onde a atenção ia.
+- **243 relatos de clientes:** 171 tickets e 72 do Reclame Aqui, de dezembro de 2025 a maio de 2026, classificados por etapa da jornada.
+- **Atendimento:** uma tarde com o time de Operação e outra com o de Relacionamento.
+
+## O que os dados mostraram
+
+1. **A informação e a compra estavam em páginas diferentes.** A pessoa voltava para conferir data, local, preço e descrição antes de decidir.
+2. **A área mais nobre da home não levava ao evento.** Uma grade de botões de locais ocupava o espaço logo abaixo da busca e recebia uma fração mínima dos cliques.
+3. **Não havia evidência de usuário para decidir.** No último ano, o site não tinha passado por nenhum teste A/B ou pesquisa.
+
+![Página do evento no celular, antes e depois](https://vinisvinig.github.io/portfolio-vinicius/assets/img/p6QvlY608XYLXGaevCHz6iQw.jpg)
+
+## O que mudou no desenho
+
+Unimos a página do evento e a compra em uma só tela, com duas abas: “Informações do evento” e “Comprar ingressos”. Preço, taxa e total aparecem desde o primeiro clique.
+
+## O que eu ainda não sei
+
+O site ainda não foi lançado. O teste com 8 pessoas deu nota média de facilidade de 4,2 de 5, mas isso não mede conversão. O A/B contra a home atual já está definido, e é ele que vai dizer se o funil melhorou.
+
+- **Olhe o funil inteiro,** não só o checkout.
+- **Cruze fontes.** Analytics mostra onde, relato e observação mostram por quê.
+- **Escreva o que ainda não foi medido.** Resultado de teste não é resultado de venda.
+
+Funil não é resposta. É o mapa de onde procurar.
+
+## Artigo: Como automatizar protótipo com o design system
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/prototipo-com-design-system/
+Data: 2026-12-17
+
+Um design system bem feito não serve só para manter consistência. Ele vira o material que a IA usa para montar telas. Quanto melhor o DS, menos você corrige depois.
+
+## O exemplo real: confirmação de compra da Uhuu
+
+O QA me mandou prints de todas as variações da página de confirmação de compra. Eram muitas: tipos de ingresso, formas de pagamento, estados diferentes.
+
+O que eu fiz:
+
+1. **Uma tela de referência.** Gerei a primeira tela com a IA do Figma usando o DS e corrigi à mão até ficar certa.
+2. **Protegi o que não podia mudar.** O bloco do parceiro (Compra e Volta) ficou fixo, sem a IA redesenhar.
+3. **A IA gerou o resto.** A partir da referência, as outras variações saíram automáticas.
+4. **Mobile igual.** Ajustei header, navbar e alguns componentes, e a IA fez o resto.
+
+No fim, fiz cerca de 10% das telas. Os outros 90% foram gerados pela IA e revisados por mim.
+
+![Confirmação de compra antes e depois, com o design system](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
+
+## O que o DS precisa ter para isso funcionar
+
+- **Tokens com nome claro.** "primary-500" a IA entende. "rosa novo 2" não.
+- **Componentes com variantes completas.** Se o estado de erro não existe no DS, a IA inventa um.
+- **Regra documentada.** Tokens e regras precisam estar escritos de um jeito que a IA consiga seguir.
+- **O mesmo nome no Figma e no código.** Na Uhuu, os tokens estão em React e Tailwind, no repositório. Uma ferramenta de IA no código usa os mesmos tokens e as mesmas telas.
+
+![Tokens de cor do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)
+
+## Do protótipo navegável ao protótipo funcional
+
+Para o teste da Nova Experiência, fui além do Figma. Usei o Kiro com Claude para montar um protótipo em código que calculava preço, taxa, cupom e cortesia de verdade, com login simulado, cartão recusado e PIX. Dava para testar regra de negócio, não só tela. Foram 4 rodadas em 9 dias, ajustando entre uma e outra.
+
+![Protótipo funcional: checkout com cortesia](https://vinisvinig.github.io/portfolio-vinicius/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
+
+## O custo
+
+Automatizar não tira o trabalho de revisar. No teste, alguns problemas vieram do protótipo gerado, não do design. Por isso marquei cada achado como problema de UX ou bug do protótipo. Se você não separa, acaba corrigindo o design por causa de um bug.
+
+## Resumindo
+
+1. Monte o fluxo.
+2. Faça uma tela de referência bem feita com o DS.
+3. Deixe a IA gerar as variações.
+4. Revise tudo.
+
+O DS é o que faz o passo 3 dar certo.
+
+## Artigo: Wireframe na época da IA ainda vale a pena?
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/wireframe-na-era-da-ia/
+Data: 2026-12-16
+
+Resposta curta: o wireframe de tela, desenhado caixinha por caixinha, vale bem menos. O wireframe como forma de pensar, não.
+
+## O que mudou
+
+Hoje eu gero uma tela de alta fidelidade com o design system em minutos. Na Uhuu, uso a IA do Figma para gerar telas a partir do DS e corrijo à mão. Para o teste da Nova Experiência, fiz um protótipo funcional em código com IA (Kiro com Claude), que calculava preço, taxa, cupom e cortesia de verdade. Foram 4 rodadas de teste em 9 dias.
+
+Se a tela bonita ficou barata, desenhar uma tela feia primeiro para "economizar" deixou de fazer sentido.
+
+![Confirmação de compra antes e depois, gerada com o design system](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
+
+## O que não mudou
+
+O wireframe nunca foi sobre a tela. Ele serve para decidir **o que** vai na tela e **em que ordem**, antes de gastar energia com **como** fica. Essa decisão continua sendo minha. A IA não sabe que o preço tem que aparecer desde o primeiro clique porque um participante se recusou a seguir sem ver o valor.
+
+E tem um risco novo: tela de alta fidelidade parece pronta. Quando você mostra uma tela polida cedo demais, o time discute cor de botão em vez de discutir se o fluxo faz sentido.
+
+## Como eu faço hoje
+
+1. **Fluxo primeiro.** Desenho a jornada: etapas, decisões, estados de erro. Na Uhuu, o time combinou definir o fluxo antes e gerar o protótipo com IA a partir do DS, em vez de desenhar tela por tela.
+2. **Wireframe só onde tem dúvida.** Se a tela é padrão (login, lista, formulário), vou direto para o DS. Se é uma decisão nova, como a página do evento com duas abas, rabisco antes.
+3. **IA gera a alta fidelidade.** A partir do DS e do fluxo.
+4. **Eu reviso tudo.** A IA usa a referência mas erra detalhe, e no protótipo em código alguns problemas do teste eram bug do protótipo, não do design.
+
+![Esboço gerado por IA a partir de referências, ponto de partida da Nova Experiência](https://vinisvinig.github.io/portfolio-vinicius/assets/img/lbB7le7PMKSsr9k877yuJcTKWyY.png)
+
+*Esboço gerado por IA a partir de referências, no brainstorm. Em vez de um wireframe clássico, ele foi o ponto de partida que eu refinei depois, seguindo o fluxo.*
+
+## Conclusão
+
+Se wireframe para você é desenhar retângulo cinza, a IA vai fazer isso melhor e mais rápido. Se é decidir estrutura antes de forma, isso continua sendo o trabalho do designer. Só ficou mais rápido chegar no resto.
+
+## Artigo: UX para B2B: quem compra não é quem usa
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/ux-para-b2b/
+Data: 2026-12-15
+
+No B2C, quem usa e quem paga costumam ser a mesma pessoa. No B2B, quase nunca. A empresa compra, o gestor acompanha, o funcionário usa, o administrador configura. Cada um quer uma coisa diferente, e às vezes essas coisas brigam.
+
+Trabalhei em dois produtos B2B de saúde no SESI-RS: o **Mentis360**, de saúde mental para empresas, onde liderei o UX, e a **Linha de Cuidados**, um sistema de cuidado coordenado em depressão e ansiedade para trabalhadores da indústria, onde fui o Product Designer.
+
+## 1. Mapeie todos os perfis, não só o "usuário"
+
+No Mentis360, eram três frentes:
+
+- **Trabalhador:** responde a avaliação e vê o próprio resultado.
+- **Empresa e profissionais de saúde:** acompanham indicadores por setor.
+- **Administração:** enfermeiro, profissional de saúde, administrador e administrador master, cada um com permissões diferentes.
+
+Cada perfil virou uma jornada separada. Desenhar uma só e ajustar depois não funciona.
+
+## 2. Permissão é decisão de design
+
+Em B2B, quem vê o quê não é detalhe técnico. No Mentis360, a empresa via só médias por setor, nunca o resultado individual. Nem o perfil master acessava dados que identificassem o trabalhador. O resultado individual também não era enviado por e-mail, para não ligar a resposta à identidade da pessoa.
+
+Na Linha de Cuidados, foram três níveis de acesso: departamento nacional, regional e enfermeiro navegador. A empresa não via informação clínica individual.
+
+Se o trabalhador desconfia que o chefe vai ver a resposta, ele não responde. Ou responde mentindo. Aí o produto inteiro perde o sentido.
+
+## 3. O especialista do domínio é seu melhor aliado
+
+Em B2B, muitas vezes o usuário final é difícil de acessar, e as regras do negócio são complexas. No Mentis360, o questionário DASS-21 foi definido pelo psicólogo responsável. O admin pode excluir o questionário, mas não alterar as perguntas, porque isso quebraria a padronização do instrumento.
+
+Na Linha de Cuidados, troquei uma visualização contínua de risco por três níveis claros, porque era assim que os especialistas tomavam decisão.
+
+## 4. O contexto de uso manda mais do que a tela
+
+A ideia inicial da Linha de Cuidados era uma unidade móvel na empresa. Na descoberta com a inBetta, ficou claro o problema: entrar numa unidade identificada como saúde mental, na frente dos colegas, poderia expor o trabalhador. O acesso passou para QR Code, computador privado e WhatsApp.
+
+O WhatsApp foi escolha de consenso, porque a maioria dos trabalhadores já usava. Em B2B, colocar o produto onde as pessoas já estão quase sempre ganha de pedir que elas instalem mais uma coisa.
+
+![Linha de Cuidados: acesso pelo celular e acompanhamento pelo WhatsApp](https://vinisvinig.github.io/portfolio-vinicius/assets/img/62Nk8WgvUnS96KvpI9z77aW9C3w.png)![Linha de Cuidados: plano de cuidado com agenda](https://vinisvinig.github.io/portfolio-vinicius/assets/img/rFuxQI7H7aBQQYWVuIAfAF11U4.png)
+
+## 5. Valide com quem opera
+
+Na Linha de Cuidados, a validação foi contínua com os profissionais de saúde do SESI e da inBetta, com protótipo interativo. Rede de encaminhamento, contatos de emergência e organização da triagem mudaram por causa dessas sessões.
+
+O piloto rodou em duas empresas e registrou mais de 700 atendimentos, segundo o SESI-RS.
+
+## Resumindo
+
+B2B não é "B2C com mais tabelas". É desenhar para vários perfis com interesses diferentes, onde confiança, permissão e regra do negócio importam tanto quanto a interface.
+
+## Artigo: Design system não é biblioteca de componentes
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/design-system/
+Data: 2026-12-14
+
+Trabalhei com design system no time de produto do SESI-RS e criei do zero o da Uhuu. A lição que se repetiu nos dois: o difícil não é desenhar o botão. É fazer as pessoas usarem o mesmo botão.
+
+![Design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/G6JQwSHsFZMnIJ625rFqJfLOTNw.jpg)
+
+## O que um DS resolve de verdade
+
+Quando entrei na Uhuu, não existia design system. O visual era inconsistente entre as telas. A identidade nova do Marketing não conversava com o produto, e cada mudança visual virava retrabalho no código.
+
+Um DS resolve três coisas:
+
+1. **Consistência.** O usuário aprende uma vez e reconhece em todo lugar.
+2. **Velocidade.** Ninguém redesenha o que já existe.
+3. **Uma língua comum.** Design, Marketing e Desenvolvimento chamam a mesma coisa pelo mesmo nome.
+
+Se o seu DS só resolve a primeira, ele é um kit de UI bonito. Também tem valor, mas é outra coisa.
+
+## Começa pelas fundações
+
+Antes de componente, vem fundação. Na Uhuu:
+
+- **Cor:** o rosa da marca (#EE3680) virou uma escala de 11 tons (50 a 950), assim como as cores secundária e neutra. A paleta ficou em três grupos: principais, suporte e semântica (sucesso, erro, alerta).
+- **Tipografia:** Barlow Semi Condensed, 13 tamanhos em 4 pesos, 52 estilos.
+- **Contraste:** as escalas foram montadas mirando WCAG AA.
+
+![Escalas de cor do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)![Tipografia do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/RLrA19hFc9Uf8O00Ak11RgWoM.jpg)
+
+Quem pula essa parte e vai direto para os componentes acaba com 30 botões que parecem iguais e não são.
+
+## Componentes: reaproveite o que der
+
+Não comecei do zero absoluto. Peguei componentes que já tinham variantes prontas e adaptei para a marca. Isso economizou semanas. O DS hoje tem mais de 2.600 componentes e variantes, e só os botões passam de 400 variações entre cor, estilo, estado e tamanho.
+
+![Variações de botão do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/nKN1KjFInAns7MJnubZ0zIY0DY.jpg)
+
+## O DS tem que existir no código
+
+Um DS que só existe no Figma vira documentação que ninguém lê. Na Uhuu, os tokens e componentes foram para React e Tailwind, e eu trabalhei direto no repositório no GitHub. Assim, o nome da cor no Figma é o mesmo nome no código.
+
+## No SESI: vários produtos, várias realidades
+
+No SESI-RS, o time de produto usava a ATLAS, um design system compartilhado entre os designers. Mesmo assim, cada produto tinha um contexto diferente: aplicativo para o público, sistema interno, plataforma de saúde. Em alguns, o DS foi completo. Em outros, como no Mentis360, ficou num style guide com cores, padrões e componentes reutilizáveis, sem chegar a um DS formal. E está tudo bem: o tamanho do DS acompanha o tamanho do problema.
+
+![Estados de botão na ATLAS - design system do time de produto do SESI-RS](https://vinisvinig.github.io/portfolio-vinicius/assets/img/bN9sEEb153usHjrtnYE5JaTlM4.png)
+
+O ganho apareceu depois. Na Linha de Cuidados, reaproveitei dois design systems do SESI que já existiam.
+
+## O que eu faria igual em qualquer DS
+
+- Fundação antes de componente.
+- Nome igual no Figma e no código.
+- Tratar o DS como produto vivo, que evolui a cada projeto. O primeiro projeto que usou o DS da Uhuu foi o de login, e os dois evoluíram juntos.
+- Combinar quem decide o quê. Na Uhuu, montei um processo de comunicação entre Design, Marketing e Desenvolvimento para isso.
+
+Design system é infraestrutura. Quando funciona, ninguém fala dele. Só fica tudo mais rápido.
+
+## Artigo: Teste com usuários: o problema quase sempre está na pergunta
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/teste-com-usuarios/
+Data: 2026-12-14
+
+Se você pergunta "você usaria isso?", a resposta vai ser sim. As pessoas são educadas. Elas não querem te magoar, principalmente se você está sentado do lado delas com o protótipo aberto.
+
+Esse é o ponto central de um livro que eu recomendo para qualquer designer: **The Mom Test** (O Teste da Mãe), do Rob Fitzpatrick. A ideia: faça perguntas tão boas que nem a sua mãe conseguiria mentir para você, mesmo querendo te agradar.
+
+## As três regras do livro
+
+1. **Fale da vida da pessoa, não da sua ideia.**
+2. **Pergunte sobre coisas específicas que já aconteceram, não sobre opiniões ou o futuro.**
+3. **Fale menos e escute mais.**
+
+## Pergunta ruim e pergunta boa
+
+|  |  |
+| --- | --- |
+| Evite | Prefira |
+| Você compraria ingresso por aqui? | Me conta como foi a última vez que você comprou ingresso. |
+| Você acha essa tela clara? | O que você faria agora? (e fica quieto) |
+| Você gostaria de um desconto em grupo? | Da última vez que foi a um show com amigos, como vocês compraram? |
+| Isso é fácil? | Observar onde ela trava, sem ajudar. |
+
+Opinião sobre o futuro é barata. Comportamento passado é dado.
+
+## Como montei o teste da Nova Experiência
+
+8 pessoas, 4 rodadas, entre 10 e 18 de novembro. Cada sessão tinha três partes:
+
+1. **Perguntas de hábito:** como a pessoa compra ingresso hoje.
+2. **Um cenário de compra:** compra comum, lugares lado a lado, cupom com cartão recusado ou compra em grupo. Eu dava o objetivo, não o caminho.
+3. **Perguntas depois do teste:** nota de facilidade e o que ficou estranho.
+
+Algumas coisas que funcionaram:
+
+- **Sessão em dupla.** Uma pessoa conduz, a outra anota, e os papéis alternam. Quem conduz consegue prestar atenção na pessoa e não no caderno.
+- **Tudo gravado.** Cada evidência tem o minuto do vídeo. Quando alguém questiona um achado, eu mostro.
+- **Protótipo ajustado entre rodadas.** O que caiu na rodada 1 já foi testado corrigido na 2.
+- **Separar problema de UX de bug do protótipo.** O protótipo era em código, e alguns problemas eram do protótipo, não do design. Misturar os dois distorce o resultado.
+
+![Painel de evidências por etapa da jornada](https://vinisvinig.github.io/portfolio-vinicius/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
+
+## O que a pessoa faz vale mais do que o que ela diz
+
+O melhor exemplo foi o combo. No cenário "comprar para 5 amigos", o participante comprou cinco ingressos avulsos e nunca abriu a opção de pacote. Depois, explicou: "combo" lembrava pipoca de cinema. Se eu tivesse só perguntado "você usaria um combo?", ele provavelmente teria dito que sim.
+
+Na quarta rodada, com o texto ajustado, outro participante entendeu o benefício, comprou 4 inteiras e levou 1 cortesia.
+
+## Seja honesto sobre os limites
+
+8 pessoas mostram problemas, mas não medem proporção. O recrutamento foi por conveniência, e algumas pessoas trabalham com design. Isso não invalida o teste, mas precisa estar escrito. Teste com usuário não prova que o design está certo. Ele mostra onde está errado.
+
+## Artigo: Matriz CSD: separar o que você sabe do que você acha
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/matriz-csd/
+Data: 2026-12-12
+
+Todo projeto começa com um monte de coisa que todo mundo "sabe". Metade é dado. A outra metade é opinião repetida tantas vezes que virou verdade. A Matriz CSD serve para separar as duas.
+
+## O que é
+
+Três colunas:
+
+- **Certezas:** o que tem evidência. Dado, pesquisa, documento.
+- **Suposições:** o que a gente acredita, mas não provou.
+- **Dúvidas:** o que a gente não sabe e precisa descobrir.
+
+É simples de propósito. O valor não está na ferramenta, está na conversa que ela força. Quando alguém diz "o usuário não acha o preço", a pergunta é: em que coluna isso vai?
+
+## Como usei na Uhuu
+
+Na Nova Experiência, montei a CSD antes de desenhar qualquer tela, junto com o benchmark e o fluxo da jornada de compra. Alguns itens reais da matriz:
+
+![Matriz CSD da jornada de compra da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/kIaCqamEkVECpDAC43XHpPqxx0.png)
+
+**Certezas** (tinha dado ou relato)
+
+- Efeito zigue-zague: o usuário vai e volta entre a página de compra e a página do evento.
+- Os valores precisam aparecer desde o início da jornada, incluindo taxas de serviço e processamento.
+- Não é claro como pedir o estorno quando a pessoa comprou o seguro.
+- O campo "Nome no cartão" aceita vários caracteres, mas trava na hora de finalizar.
+- É difícil redefinir senha e outros dados, como CPF inválido.
+
+**Suposições** (precisavam de teste)
+
+- Carrinho de compras ajuda na compra.
+- Sem carrinho é melhor, porque um fluxo linear gera menos abandono.
+- Estar logado na conta ajuda na compra.
+- Aumentar o mapa facilita a navegação.
+- Muito texto explicativo vai aumentar as vendas.
+
+**Dúvidas** (precisavam de pesquisa)
+
+- O login toma muito tempo de quem quer comprar um ingresso?
+- Cupom e BIN (desconto por bandeira do cartão) confundem?
+- Qual a quantidade ideal de texto no aceite do seguro?
+- Dá para trocar a forma de pagamento depois de escolher? Por exemplo: gerei o QR Code do PIX, não paguei e quero pagar com cartão.
+- Dá para colocar a fila virtual dentro da página do evento, antes da escolha do ingresso?
+
+Repare nas duas primeiras suposições. Uma área acreditava que o carrinho ajudava a vender. Outra acreditava no contrário. As duas eram opiniões fortes, e nenhuma tinha dado. Sem a matriz, ganharia quem falasse mais alto na reunião.
+
+## O que acontece depois
+
+A matriz não é entregável. É ponto de partida:
+
+- **Certezas** viram requisito. O zigue-zague virou a página do evento com duas abas, "Informações do evento" e "Comprar ingressos". Os valores explícitos viraram preço, taxa e total desde o primeiro clique.
+- **Suposições** viram hipótese de teste. Na Uhuu, testei o desconto em grupo com usuários, e a primeira versão caiu: o participante comprou cinco ingressos avulsos e nem abriu os pacotes.
+- **Dúvidas** viram pauta de pesquisa. As conversas com Operação e Atendimento responderam várias. Por exemplo: muita gente achava que o seguro era cancelamento grátis.
+
+## Três dicas
+
+1. **Faça com o time, não sozinho.** A CSD mostra no que cada área acredita. Isso já é informação.
+2. **Peça a fonte das certezas.** Se ninguém sabe de onde veio, é suposição.
+3. **Volte nela no meio do projeto.** Item que muda de coluna mostra que o projeto está aprendendo.
+
+## Artigo: Heurísticas de Nielsen na prática: um checklist para antes do teste
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/heuristicas-de-nielsen/
+Data: 2026-12-11
+
+Heurística não substitui teste com usuário. Mas ela pega o problema óbvio antes, e aí o teste fica livre para achar o que você não veria sozinho.
+
+As 10 heurísticas de Jakob Nielsen são de 1994 e continuam valendo porque não falam de tela. Falam de como as pessoas lidam com sistemas.
+
+## As 10, com exemplos do que eu vi
+
+**1. Visibilidade do status do sistema.** O usuário precisa saber o que está acontecendo. No checkout novo da Uhuu, coloquei um timer que mostra quanto tempo os ingressos ficam reservados.
+
+**2. Correspondência entre o sistema e o mundo real.** Fale a língua do usuário. No teste, um participante achou que "combo" era pipoca de cinema, não desconto em ingresso. A palavra estava certa para o negócio e errada para quem compra.
+
+**3. Controle e liberdade.** Saída fácil para quem errou o caminho. No site antigo, faltavam breadcrumbs e filtros.
+
+**4. Consistência e padrões.** O site usava a fonte padrão do Figma em alguns lugares. Pequeno, mas é o tipo de coisa que faz o produto parecer remendado.
+
+**5. Prevenção de erros.** Melhor evitar o erro que mostrar a mensagem. Na compra de lugar marcado, testamos o fluxo de "um lugar, uma tarifa" porque as pessoas erravam menos assim.
+
+**6. Reconhecer em vez de lembrar.** Não obrigue a pessoa a guardar informação de uma tela para outra. Preço, taxa e total aparecem desde o primeiro clique, e o resumo do pedido fica visível durante a compra.
+
+**7. Flexibilidade e eficiência.** Atalhos para quem já sabe. No projeto Contas, o login com Google continuou como opção rápida.
+
+**8. Estética e design minimalista.** Cada elemento a mais compete com o que importa. Os cards de categoria do site antigo ocupavam quatro linhas grandes. No Mouseflow, as categorias receberam 5 cliques de 34.698.
+
+**9. Ajudar a reconhecer, diagnosticar e se recuperar de erros.** No teste, recuperar a compra depois de um cartão recusado foi fácil. Foi uma das partes mais bem avaliadas.
+
+**10. Ajuda e documentação.** Muitas dúvidas que chegavam ao atendimento já tinham resposta no site. O problema não era falta de informação, era onde ela estava.
+
+![Home da Uhuu antes e depois](https://vinisvinig.github.io/portfolio-vinicius/assets/img/g8gDxhQcrt1uSwMN7bDgS8cTf8.jpg)![Checkout com o timer de reserva](https://vinisvinig.github.io/portfolio-vinicius/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
+
+## Como eu uso
+
+1. Passo pelo fluxo com as 10 do lado.
+2. Anoto cada problema com a heurística, a tela e a gravidade.
+3. Priorizo. Na Uhuu, usei MoSCoW (Must, Should, Could, Won't).
+4. Corrijo o óbvio antes de testar com gente.
+
+## Onde ela falha
+
+Heurística é opinião de especialista. Ela diz que algo pode ser problema, não que é. O "combo" parecia claro para todo mundo na Uhuu até alguém de fora ler. Por isso, heurística vem antes do teste, nunca no lugar dele.
+
+## Artigo: O que é usabilidade e por que “bonito” não entra na conta
+
+URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-que-e-usabilidade/
+Data: 2026-12-10
+
+Usabilidade é o quanto uma pessoa consegue fazer o que precisa, sem esforço desnecessário, e sai satisfeita. Não tem nada a ver com a tela ser bonita. Uma tela linda onde ninguém acha o botão de comprar tem usabilidade ruim.
+
+A definição formal é da ISO 9241-11: o grau em que um produto pode ser usado por usuários específicos para alcançar objetivos específicos com **eficácia, eficiência e satisfação**, num contexto de uso específico.
+
+Traduzindo:
+
+- **Eficácia:** a pessoa conseguiu?
+- **Eficiência:** quanto custou? Tempo, cliques, erros.
+- **Satisfação:** como ela se sentiu?
+
+E a parte que mais se esquece: **usuários específicos, contexto específico**. Um fluxo pode ser ótimo no desktop do escritório e péssimo no celular, na fila do show.
+
+## Os 5 componentes do Nielsen
+
+Jakob Nielsen quebra usabilidade em cinco partes:
+
+1. **Facilidade de aprender.** Na primeira vez, a pessoa consegue?
+2. **Eficiência.** Depois de aprender, é rápido?
+3. **Memorização.** Depois de um tempo sem usar, ela lembra?
+4. **Erros.** Quantos erros, quão graves, dá pra recuperar?
+5. **Satisfação.** É agradável usar?
+
+O terceiro pesa muito em produtos de uso raro. No projeto de login da Uhuu, 92,3% dos cadastros de 2026 compraram no máximo uma vez. Quem compra tão pouco não lembra da senha. Por isso o acesso principal virou um código por e-mail ou telefone (Magic Link), sem senha.
+
+![Novo login da Uhuu com código de acesso](https://vinisvinig.github.io/portfolio-vinicius/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
+
+## Como isso aparece num teste
+
+No teste da Nova Experiência (8 pessoas, 4 rodadas):
+
+- **Eficácia:** um participante se recusou a continuar sem ver o preço. Ele não conseguiu, e o motivo era claro.
+- **Erros:** três pessoas tocaram no mapa estático achando que dava para escolher o lugar. O mapa parecia clicável e não era.
+- **Satisfação:** a nota média de facilidade foi 4,2 de 5. O pagamento foi a parte mais fácil.
+
+![Painel de evidências do teste de usabilidade](https://vinisvinig.github.io/portfolio-vinicius/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
+
+## Usabilidade não é opinião
+
+"Achei confuso" é um começo. Usabilidade se observa: a pessoa travou, voltou, errou, perguntou. O que ela faz vale mais do que o que ela diz. Vou falar mais disso no post sobre teste com usuários.

@@ -43,12 +43,15 @@ conteudos/ux-para-b2b/index.html
 conteudos/wireframe-na-era-da-ia/index.html
 index.html
 linha-de-cuidados/index.html
+llms-full.txt
+llms.txt
 mentis-360/index.html
 meu-sesi-rs/index.html
 nova-experiencia-uhuu/index.html
 projetos/index.html
 redesign-de-fluxo-de-login-uhuu/index.html
 robots.txt
+site.webmanifest
 sitemap.xml
 sobre/index.html
 uhuu-design-system/index.html

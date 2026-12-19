@@ -92,7 +92,7 @@ Abra http://localhost:8000
 ## Domínio próprio (.com.br)
 
 1. Registre o domínio (Registro.br).
-2. No `site.json`: `"url": "https://seudominio.com.br"`, `"base": ""` e `"dominio": "seudominio.com.br"`.
+2. No `site.json`, preencha só `"dominio": "seudominio.com.br"`. O build troca sozinho o endereço de todas as páginas, canonical, Open Graph, sitemap, robots.txt, llms.txt e gera o arquivo CNAME.
 3. No Registro.br, aponte o DNS para o GitHub Pages (4 registros A: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, e CNAME `www` para `vinisvinig.github.io`).
 4. Em Settings > Pages do repositório, preencha o domínio e marque "Enforce HTTPS".
 
@@ -100,3 +100,10 @@ Abra http://localhost:8000
 
 Usa o FormSubmit (grátis, sem cadastro). Na primeira mensagem enviada pelo site, chega um e-mail
 de confirmação para vini.girardi14@gmail.com: é só clicar em "Activate" uma vez.
+
+## SEO, IAs e ícones (gerados sozinhos pelo build)
+
+- Cada página: title, description, canonical, Open Graph e Twitter (imagem de compartilhamento), dados estruturados (schema.org: Person, WebSite, BlogPosting, CreativeWork, BreadcrumbList).
+- `sitemap.xml` (com data dos artigos), `robots.txt`, `llms.txt` (resumo do site para IAs) e `llms-full.txt` (texto completo de projetos e artigos).
+- Ícones: favicon claro/escuro, `apple-touch-icon` (iPhone) e `site.webmanifest` com ícones 192/512 (Android).
+- robots.txt e llms.txt só valem na raiz de um domínio: funcionam de verdade depois do domínio próprio.
