@@ -340,6 +340,14 @@
   }
 
   /* ---------- Formulário de contato ---------- */
+  if (/[?&]enviado=1/.test(location.search)) {
+    document.querySelectorAll(".form").forEach(function (form) {
+      var m = form.querySelector(".form-msg"), b = form.querySelector("button");
+      if (m) m.textContent = "Obrigado! Recebi tua mensagem e respondo em breve.";
+      if (b) b.textContent = "Enviado ✓";
+    });
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   document.querySelectorAll(".form").forEach(function (form) {
     var msg = form.querySelector(".form-msg");
     var btn = form.querySelector("button");
@@ -351,16 +359,13 @@
         msg.textContent = "Preencha nome, e-mail válido e mensagem.";
         return;
       }
+      /* Envio normal (sem ajax): o FormSubmit volta para esta página com ?enviado=1.
+         O envio por ajax ficava preso em "Enviando..." quando o FormSubmit não respondia. */
       btn.disabled = true; btn.textContent = "Enviando...";
-      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
-      }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function () {
-        form.reset(); btn.textContent = "Enviado ✓"; msg.textContent = "Obrigado! Respondo em breve.";
-        setTimeout(function () { btn.disabled = false; btn.textContent = "Enviar"; }, 4000);
-      }).catch(function () {
-        btn.disabled = false; btn.textContent = "Enviar";
-        msg.innerHTML = 'Não consegui enviar agora. Escreva direto para <a href="mailto:' + form.action.split("/").pop() + '">' + form.action.split("/").pop() + "</a>.";
-      });
+      var next = form.querySelector('[name="_next"]');
+      if (next) next.value = location.href.split("#")[0].split("?")[0] + "?enviado=1#contato";
+      HTMLFormElement.prototype.submit.call(form);
     });
+    window.addEventListener("pageshow", function () { btn.disabled = false; if (btn.textContent === "Enviando...") btn.textContent = "Enviar"; });
   });
 })();
