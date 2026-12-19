@@ -106,6 +106,9 @@ def lottie(name, cls="", attrs=""):
 # Traços desenhados à mão (copiados do site no Framer)
 LINE_A = '<svg viewBox="-2 -2 87 5" aria-hidden="true"><path d="M0 1C28.3716 0.0219165 55.3311 -0.240563 83 0.220849" stroke="#474747" stroke-linecap="round" stroke-width="3" fill="none"/></svg>'
 LINE_B = '<svg viewBox="-2 -2 87 5" aria-hidden="true"><path d="M0 0.900695C27.6667 1.17653 55.3401 0.878178 83 0" stroke="#474747" stroke-linecap="round" stroke-width="3" fill="none"/></svg>'
+FRAME_M = ('<span class="frame-m" aria-hidden="true">'
+  '<svg class="fa" viewBox="-2 -2 291 344" fill="none"><path d="M285.51 0.680054C285.88 84.1501 285.73 246.05 286.11 329.52C286.11 331.17 285.79 333.28 284.19 333.67C202.9 329.67 98.3798 331.98 17.3498 339.6C11.7498 340.13 6.09977 339.68 0.509766 339.01" stroke="#474747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  '<svg class="fb" viewBox="-2 -2 270 352" fill="none"><path d="M3.40982 347.45C-4.10018 258.92 6.05982 90.19 3.47982 0.840024C81.2098 -1.15998 187.89 6.26002 265.64 6.46002" stroke="#474747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>')
 FRAME = '<svg viewBox="-2 -2 691 294" preserveAspectRatio="none" aria-hidden="true"><path d="M4.40977 289.45C-3.10023 200.92 12.0598 90.19 9.47976 0.840024C87.2098 -1.15998 588.89 6.26002 666.64 6.46002C672.98 6.48002 679.42 6.43002 685.51 4.68002C685.88 88.15 685.73 192.05 686.11 275.52C686.11 277.17 685.79 279.28 684.19 279.67C602.9 275.67 98.3798 278.98 17.3498 286.6C11.7498 287.13 6.09977 287.68 0.509766 287.01" stroke="#474747" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>'
 PIN = '<svg class="pin" viewBox="-2 -2 25 38" width="25" height="38" aria-hidden="true"><path d="M11.2499 33.5C11.2499 33.5 -12.0101 0.5 9.89994 0.5C31.8099 0.5 11.2499 33.5 11.2499 33.5Z" stroke="#474747" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.3" cy="10.6" r="3.6" stroke="#474747" stroke-width="2.5" fill="none"/></svg>'
 
@@ -150,7 +153,7 @@ figma.sort(key=lambda f: f["slug"])
 figma.sort(key=lambda f: f["_d"] or dt.date.min, reverse=True)
 
 # ------------------------------------------------------------------ layout
-NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/conteudos/artigos"),
+NAV = [("Início", "house", "/"), ("Projetos", "sparkle", "/projetos"), ("Conteúdos", "article", "/conteudos"),
        ("Sobre", "user", "/sobre"), ("Contato", "envelope-simple-open", "/#contato")]
 LINKEDIN = "https://www.linkedin.com/in/vinicius-souza-girardi"
 SOCIAL = [("LinkedIn", "s-linkedin-logo", LINKEDIN),
@@ -273,7 +276,7 @@ def crumbs(*parts):
 # ------------------------------------------------------------------ componentes
 def project_card(p):
     return f"""<a class="pcard rv" href="/{p['slug']}">
-<span class="frame static">{FRAME}</span>
+<span class="frame static">{FRAME}</span>{FRAME_M}
 {lottie("card", "frame-l", "data-play=hover-once")}
 {lottie("lines", "spk a", "data-play=hover")}{lottie("lines", "spk b", "data-play=hover")}
 <span class="pimg"><img src="{img(p.get('imagem1'))}" alt="{esc(p.get('imagem1_alt',''))}" loading="lazy"><span class="label">{esc(p.get('rotulo',''))}</span></span>
@@ -286,7 +289,7 @@ def article_card(a, hidden=False):
     return f"""<a class="post rv" href="/conteudos/{a['slug']}" data-cats="{esc('|'.join(c))}"{' hidden' if hidden else ''}>
 <span class="frame">{FRAME}</span>
 <img class="cover" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}" loading="lazy">
-<span class="meta"><span class="tag">{esc(a.get('tag') or (c[0] if c else ''))}</span><span class="read">{icon("clock")}{esc(a.get('leitura',''))}</span><span>•</span><time datetime="{a.get('data','')}">{data_curta(a['_d'])}</time></span>
+<span class="meta"><span class="tag">{esc(a.get('tag') or (c[0] if c else ''))}</span><span class="read">{icon("clock")}{esc(a.get('leitura',''))}<span class="dot">•</span></span><time datetime="{a.get('data','')}">{data_curta(a['_d'])}</time></span>
 <h3>{esc(a['titulo'])}</h3>
 <p class="sum">{esc(a.get('resumo',''))}</p>
 <span class="go">Ler post →</span>
@@ -390,7 +393,7 @@ def build_home():
   {sec_title("Conteúdos")}
   <p class="wrap rv" style="text-align:center;font-size:24px;line-height:1.2;color:var(--muted);margin-top:40px">{esc(CFG['sub_conteudos'])}</p>
   <div class="posts">{''.join(article_card(a) for a in artigos[:3])}</div>
-  <div class="center-cta rv">{txt_link("Ver mais", "/conteudos/artigos")}</div>
+  <div class="center-cta rv">{txt_link("Ver mais", "/conteudos")}</div>
 </section>
 """
     page("/", CFG["titulo"], body, current="/")
@@ -435,6 +438,12 @@ def pills(items, fixed):
     return f'<div class="pills" role="group" aria-label="Filtrar por categoria">{"".join(out)}</div>'
 
 
+OPCAO_TXT = {
+    "artigos": "O que eu aprendi na prática sobre UX, com exemplos dos projetos em que trabalhei.",
+    "arquivos-figma": "Arquivos que eu fiz no Figma e deixo de graça na Figma Community.",
+    "livros": "Livros que me ajudaram a pensar melhor como designer, e por que eu recomendo cada um.",
+}
+
 SECOES = [  # as 3 páginas de Conteúdos, cada uma com só o seu tipo
     ("artigos", "Artigos", None),
     ("arquivos-figma", "Arquivos Figma", "Arquivos que eu fiz no Figma e deixo de graça na Figma Community. É só abrir e duplicar."),
@@ -446,30 +455,34 @@ def build_conteudos():
     cards = {"artigos": "".join(article_card(a) for a in artigos),
              "arquivos-figma": "".join(figma_card(f) for f in figma),
              "livros": "".join(book_card(b) for b in livros)}
-    filtros = {"artigos": pills(artigos, ART_CATS), "livros": pills(livros, BOOK_CATS), "arquivos-figma": ""}
     for slug, nome, sub in SECOES:
-        tabs = "".join(
-            f'<a class="tab{" on" if s2 == slug else ""}" href="/conteudos/{s2}"{" aria-current=\"page\"" if s2 == slug else ""}>{n2}</a>'
-            for s2, n2, _ in SECOES)
-        pills_html = f'<div class="panel-pills">{filtros[slug]}</div>' if filtros[slug] else ""
-        body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), (nome, None))}
-<h1 class="rv">Conteúdos</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p>
-<div class="tabs-box rv">
-<nav class="tabs" aria-label="Tipos de conteúdo">{tabs}</nav>
-{pills_html}
-</div></div>
+        body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), (nome, None))}
+<h1 class="rv">{esc(nome)}</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p></div>
 <div class="panel"><div class="posts">{cards[slug]}</div></div>"""
         page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos")
 
-    # /conteudos sozinho leva para Artigos (e links antigos ?aba=livros/figma para a página certa)
-    destino = {"livros": "livros", "figma": "arquivos-figma"}
-    body = f"""<div class="wrap page-head"><h1>Conteúdos</h1><p class="sub"><a href="/conteudos/artigos">Artigos</a> • <a href="/conteudos/arquivos-figma">Arquivos Figma</a> • <a href="/conteudos/livros">Livros que recomendo</a></p></div>
-<script>(function(){{var q=new URLSearchParams(location.search),m={json.dumps(destino)},d=m[q.get("aba")]||"artigos",c=q.get("categoria");
-location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/"+(c?"?categoria="+encodeURIComponent(c):""));}})();</script>"""
+    # /conteudos = escolha entre os 3 tipos (links antigos ?aba=livros/figma vão direto para a página certa)
+    destino = {"livros": "livros", "figma": "arquivos-figma", "artigos": "artigos"}
+    qtd = {"artigos": (len(artigos), "artigo", "artigos"), "arquivos-figma": (len(figma), "arquivo", "arquivos"),
+           "livros": (len(livros), "livro", "livros")}
+    ico = {"artigos": "article", "arquivos-figma": "s-figma-logo", "livros": "book-open"}
+    ver = {"artigos": "Ver artigos", "arquivos-figma": "Ver arquivos", "livros": "Ver livros"}
+    opcoes = "".join(f"""<a class="post opt rv" data-d="{0.1 * i:.1f}" href="/conteudos/{slug}">
+<span class="frame">{FRAME}</span>
+<span class="opt-ic">{icon(ico[slug])}</span>
+<span class="opt-tx"><h2>{esc(nome)}</h2>
+<p class="sum">{esc(OPCAO_TXT[slug])}</p>
+<span class="opt-ft"><span class="n">{qtd[slug][0]} {qtd[slug][1] if qtd[slug][0] == 1 else qtd[slug][2]}</span><span class="go">{ver[slug]} →</span></span></span>
+</a>""" for i, (slug, nome, _) in enumerate(SECOES))
+    body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", None))}
+<h1 class="rv">Conteúdos</h1><p class="sub rv">Escolha o tipo de conteúdo que você quer ver.</p></div>
+<div class="panel"><div class="posts opts">{opcoes}</div></div>
+<script>(function(){{var q=new URLSearchParams(location.search),m={json.dumps(destino)},d=m[q.get("aba")];
+if(d)location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/");}})();</script>"""
     page("/conteudos", "Conteúdos", body, desc=CFG["sub_conteudos"], current="/conteudos")
 
     for a in artigos:
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), ("Artigos", "/conteudos/artigos"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Artigos", "/conteudos/artigos"))}
 <h1 class="rv">{esc(a['titulo'])}</h1>
 <img class="art-cover rv" src="{img(a.get('capa'))}" alt="{esc(a.get('capa_alt',''))}">
 <div class="art-info rv"><p class="cats-line">{esc(a.get('categorias',''))}</p>
@@ -490,7 +503,7 @@ location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/"+(c?"?categoria="+enc
 {f'<a class="acc-link" href="{esc(b["video_linkedin"])}" target="_blank" rel="noopener">Abrir no LinkedIn →</a>' if b.get('video_linkedin') else ''}</section>"""
         about = f"""<section class="bsec rv"><h2>Quem escreveu</h2><p class="who">{esc(b.get('autor',''))}</p><p>{esc(b.get('sobre_o_autor',''))}</p></section>""" if b.get("sobre_o_autor") else ""
         cta = f'<section class="cta-box rv"><h2>Ficou com vontade de ler?</h2>{btn}</section>' if amz else ""
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), ("Livros", "/conteudos/livros"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Livros", "/conteudos/livros"))}
 <h1 class="rv">{esc(b['titulo'])}</h1><p class="lead rv">{esc(b.get('autor',''))}</p>
 <div class="book-top rv"><img class="bcover" src="{img(b.get('capa'))}" alt="Capa do livro {esc(b['titulo'])}">
 <div><p class="cats-line">{esc(b.get('categorias',''))}</p><h2>Por que eu recomendo</h2><div class="rich" style="margin-top:0">{md(b['body'])}</div>{btn}</div></div>
@@ -501,7 +514,7 @@ location.replace((window.SITE_BASE||"")+"/conteudos/"+d+"/"+(c?"?categoria="+enc
 
     for f in figma:
         link = f.get("link_figma", "")
-        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), ("Arquivos Figma", "/conteudos/arquivos-figma"))}
+        body = f"""<article class="wrap detail">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos"), ("Arquivos Figma", "/conteudos/arquivos-figma"))}
 <h1 class="rv">{esc(f['titulo'])}</h1>
 {f'<img class="fig-cover rv" src="{img(f.get("capa"))}" alt="{esc(f["titulo"])}">' if f.get('capa') else ''}
 <div class="rich rv">{md(f['body'])}</div>
@@ -521,15 +534,19 @@ def build_sobre():
     edu = "".join(f"""<div class="edu rv"><img src="{img(e['logo'])}" alt="" loading="lazy"><div><h3>{esc(e['escola'])}</h3>
 <p class="meta"><b>{esc(e['curso'])}</b><span>{esc(e['periodo'])}</span></p></div></div>""" for e in S["formacao"])
     cv = txt_link("Baixar Currículo", CFG["curriculo"], True)
+    hab = S["habilidades"]  # mesmas 3 linhas do Framer (4, 3 e o resto)
+    grupos = [hab[:4], hab[4:7], hab[7:]]
+    chip_rows = "".join(f'<div class="chips">{chips(g, SOBRE_CHIP_D[i * 4:] or SOBRE_CHIP_D)}</div>' for i, g in enumerate(grupos) if g)
+    fim = f'<div class="cv-end">{cv}</div>'
     body = f"""<div class="wrap sobre-wrap">{crumbs(("Início", "/"), ("Sobre", None))}
 <h1 class="rv sobre-h1">{esc(S['nome'])}</h1>
 <div class="sobre-img rv"><img src="{img(S['foto'])}" alt="{esc(S.get('foto_alt',''))}">{lottie("lines", "fx", "data-play=view")}</div>
 <div class="sobre-st">{st}</div>
 <section class="sobre-sec"><h2 class="rv">Sobre mim</h2><div class="rich rv">{S['sobre_html']}</div>
-<div class="chips" style="margin-top:32px;row-gap:24px">{chips(S['habilidades'], SOBRE_CHIP_D)}</div></section>
-<section class="sobre-sec" style="margin-top:200px"><div class="head rv"><h2>Experiência</h2>{cv}</div>{xp}</section>
-<section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Competências</h2>{cv}</div>{comp}</section>
-<section class="sobre-sec" style="margin-top:140px"><div class="head rv"><h2>Formação selecionada</h2>{cv}</div>{edu}</section>
+<div class="chip-rows">{chip_rows}</div></section>
+<section class="sobre-sec" style="margin-top:200px"><div class="head rv"><h2>Experiência</h2>{cv}</div>{xp}{fim}</section>
+<section class="sobre-sec after-cv" style="margin-top:140px"><div class="head rv"><h2>Competências</h2>{cv}</div>{comp}{fim}</section>
+<section class="sobre-sec after-cv" style="margin-top:140px"><div class="head rv"><h2>Formação selecionada</h2>{cv}</div>{edu}{fim}</section>
 <section class="sobre-sec" style="margin-top:140px" id="contato"><h2 class="rv">Faça Contato</h2>
 <div class="contact" style="text-align:left;margin-top:48px"><a class="mail rv" href="mailto:{CFG['email']}">{CFG['email']}</a>
 <div style="margin-top:24px">{socials()}</div>{contact_form()}</div></section>
@@ -550,6 +567,7 @@ def build_search_and_sitemap():
         return re.sub(r"\s+", " ", s).strip()[:1500]
     idx = [{"t": "Início", "u": "/", "x": "Product Designer UX UI Vinícius"},
            {"t": "Projetos", "u": "/projetos", "x": ""},
+           {"t": "Conteúdos", "u": "/conteudos", "x": "artigos arquivos figma livros"},
            {"t": "Artigos", "u": "/conteudos/artigos", "x": "conteúdos artigos posts blog"},
            {"t": "Arquivos Figma", "u": "/conteudos/arquivos-figma", "x": "conteúdos figma community"},
            {"t": "Livros que recomendo", "u": "/conteudos/livros", "x": "conteúdos livros leitura"},
