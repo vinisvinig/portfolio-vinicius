@@ -452,7 +452,7 @@ def build_conteudos():
             f'<a class="tab{" on" if s2 == slug else ""}" href="/conteudos/{s2}"{" aria-current=\"page\"" if s2 == slug else ""}>{n2}</a>'
             for s2, n2, _ in SECOES)
         pills_html = f'<div class="panel-pills">{filtros[slug]}</div>' if filtros[slug] else ""
-        body = f"""<div class="wrap page-head">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), (nome, None))}
+        body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/conteudos/artigos"), (nome, None))}
 <h1 class="rv">Conteúdos</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p>
 <div class="tabs-box rv">
 <nav class="tabs" aria-label="Tipos de conteúdo">{tabs}</nav>

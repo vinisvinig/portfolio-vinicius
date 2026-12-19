@@ -91,6 +91,11 @@
   function onView(entries, obs) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
+      var vh = window.innerHeight;
+      // como no Framer: aparece com metade na tela. Blocos grandes (cards no
+      // celular, textos longos) aparecem assim que o topo entra bem na tela.
+      var big = e.boundingClientRect.height > vh * 0.3 && e.boundingClientRect.top < vh * 0.85;
+      if (e.intersectionRatio < 0.5 && !big) return;
       obs.unobserve(e.target);
       var m = mover(e.target);
       setTimeout(function () {
@@ -99,17 +104,15 @@
       }, num(e.target, "data-d", 0) * 1000);
     });
   }
-  // como no Framer: aparece quando metade do elemento está na tela.
-  // Blocos mais altos que a tela aparecem quando o topo passa da metade dela.
-  var hasIO = "IntersectionObserver" in window;
-  var io = hasIO ? new IntersectionObserver(onView, { threshold: 0.5 }) : null;
-  var ioTall = hasIO ? new IntersectionObserver(onView, { rootMargin: "0px 0px -50% 0px", threshold: 0 }) : null;
+  var steps = [];
+  for (var si = 0; si <= 20; si++) steps.push(si / 20);
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(onView, { threshold: steps }) : null;
 
   function reveal(root) {
     (root || document).querySelectorAll(".rv:not(.in)").forEach(function (el) {
       var m = mover(el);
       if (!io || reduce) { m.set(m.base); el.classList.add("in"); }
-      else (el.offsetHeight > window.innerHeight * 0.9 ? ioTall : io).observe(el);
+      else io.observe(el);
     });
   }
   reveal();
