@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 import shutil
 import sys
 from pathlib import Path
@@ -460,6 +461,23 @@ def build_home():
         {**PESSOA, "description": CFG["descricao"]}])
 
 
+def slug_id(t):
+    t = unicodedata.normalize("NFKD", re.sub(r"<[^>]+>", "", t)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "secao"
+
+
+def proj_html(html, toc):
+    """Tabelas com rolagem lateral e ids nos h2 (para o índice)."""
+    html = html.replace("<table", '<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table').replace("</table>", "</table></div>")
+    def h2(m):
+        base = slug_id(m.group(1)); hid = base; n = 2
+        while hid in [x[0] for x in toc]:
+            hid = f"{base}-{n}"; n += 1
+        toc.append((hid, re.sub(r"<[^>]+>", "", m.group(1))))
+        return f'<h2 id="{hid}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", h2, html)
+
+
 def build_projetos():
     body = f"""<div class="wrap page-head proj-head">{crumbs(("Início", "/"), ("Projetos", None))}
 <h1 class="rv">Projetos</h1><p class="sub rv">Os melhores projetos selecionados</p></div>
@@ -482,15 +500,24 @@ def build_projetos():
                 f'<img class="rv" src="{img(p.get(f"imagem{k}"))}" alt="{esc(p.get(f"imagem{k}_alt",""))}"{pos(k)} loading="lazy">'
                 for k in (3, 4) if p.get(f"imagem{k}")) + "</div>"
         hero = f'<img class="proj-hero rv" src="{img(p.get("imagem1"))}" alt="{esc(p.get("imagem1_alt",""))}">' if p.get("imagem1") else ""
-        body = f"""<article class="wrap detail proj">{crumbs(("Projetos", "/projetos"), (p['slug'], None))}
+        toc = []
+        r0, r1, r2 = (proj_html(md(x), toc) for x in secs)
+        indice = ""
+        if len(toc) >= 3:
+            indice = ('<details class="toc rv"><summary><span>Índice</span><span class="toc-n">' + str(len(toc)) + ' seções</span>' + icon("caret-down") + '</summary><ol>'
+                      + "".join(f'<li><a href="#{h}">{esc(t)}</a></li>' for h, t in toc) + "</ol></details>")
+        nxt = projetos[(projetos.index(p) + 1) % len(projetos)]
+        body = f"""<article class="wrap detail proj">{crumbs(("Projetos", "/projetos"), (p['titulo'], None))}
 <h1 class="rv">{esc(p['titulo'])}</h1><p class="lead rv">{esc(p.get('descricao',''))}</p>
 {hero}
-<div class="rich rv">{md(secs[0])}</div>
+{indice}
+<div class="rich rv">{r0}</div>
 {i(2)}{pair}
-<div class="rich rv">{md(secs[1])}</div>
+<div class="rich rv">{r1}</div>
 {i(5)}
-<div class="rich rv">{md(secs[2])}</div>
-</article>"""
+<div class="rich rv">{r2}</div>
+</article>
+<section class="next-proj"><h2 class="rv">Próximo projeto</h2><div class="pcards">{project_card(nxt)}</div></section>"""
         pimg = img(p.get("imagem1")) if p.get("imagem1", "").endswith((".jpg", ".png", ".webp")) else None
         page(f"/{p['slug']}", f"{p['titulo']} - Projeto", body, desc=p.get("descricao"), current="/projetos",
              image=pimg, img_alt=p.get("imagem1_alt"),

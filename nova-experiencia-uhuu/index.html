@@ -35,10 +35,11 @@
 </head>
 <body>
 <main>
-<article class="wrap detail proj"><nav class="crumbs rv" aria-label="Você está em"><a href="/portfolio-vinicius/projetos">Projetos</a><span>/</span><span class="now">nova-experiencia-uhuu</span></nav>
+<article class="wrap detail proj"><nav class="crumbs rv" aria-label="Você está em"><a href="/portfolio-vinicius/projetos">Projetos</a><span>/</span><span class="now">Nova Experiência Uhuu</span></nav>
 <h1 class="rv">Nova Experiência Uhuu</h1><p class="lead rv">Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuários.</p>
 <img class="proj-hero rv" src="/portfolio-vinicius/assets/img/8t5yGiTRfxZ8FLIzrgMrzEtLYu0.jpg" alt="Home antiga e nova home da Uhuu.com lado a lado, com o logo ao centro.">
-<div class="rich rv"><h2>Resumo</h2>
+<details class="toc rv"><summary><span>Índice</span><span class="toc-n">10 seções</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></summary><ol><li><a href="#resumo">Resumo</a></li><li><a href="#o-problema">O problema</a></li><li><a href="#meu-papel">Meu papel</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#decisoes-de-design">Decisões de design</a></li><li><a href="#o-experimento-do-combo">O experimento do combo</a></li><li><a href="#validacao-com-usuarios">Validação com usuários</a></li><li><a href="#ia-no-processo">IA no processo</a></li><li><a href="#resultados-e-limites">Resultados e limites</a></li><li><a href="#o-que-este-projeto-demonstra">O que este projeto demonstra</a></li></ol></details>
+<div class="rich rv"><h2 id="resumo">Resumo</h2>
 <p><strong>Problema:</strong> 63% das pessoas param entre a página do evento e a escolha de setores, 75% entre setores e login, e a página do evento converte 2,1%, num funil de 8 mi de visitantes.</p>
 <p><strong>O que fiz:</strong> fui o único designer, da análise de dados (GA4, Hotjar, Mouseflow e 243 relatos) até um protótipo funcional em código, testado com 8 pessoas em 4 rodadas.</p>
 <p><strong>Resultado até agora:</strong> 4,2/5 de facilidade, 27 de 33 problemas corrigidos antes do lançamento e uma regra de mapa que evita custo de Seats.io. O combo automático, que propus, foi aprovado e está em desenvolvimento. O site ainda não foi lançado; o A/B contra a home atual já está definido.</p>
@@ -46,7 +47,7 @@
 <p>Fui o único designer do projeto. Revisei o design anterior, de cerca de três anos, à luz de dados atuais: Mouseflow, Hotjar, GA4, 243 relatos de clientes e acompanhamentos com os times de Operação e Relacionamento. Como ele não resolvia os problemas de hoje, refiz a experiência do zero, apoiada no <a href="/portfolio-vinicius/uhuu-design-system">Uhuu Design System</a>, que também criei: redesenhei a home e uni a página do evento e a compra em uma só tela. Construí um protótipo funcional no Kiro e testamos com 8 pessoas em 4 rodadas.</p>
 <p>Também comparei duas formas de oferecer desconto para grupos: pacotes separados e cortesia automática. A cortesia automática foi a preferida, foi aprovada pelas áreas e está em desenvolvimento.</p>
 <p>Dá para testar a compra no <a href="https://vinisvinig.github.io/kiro-testes/#/">protótipo funcional</a>, que construí no Kiro e publiquei no meu GitHub (acesso com senha, enviada sob pedido). Os eventos Guns N’Roses e Kim Walker-Smith mostram a cortesia automática.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Visão geral</th>
@@ -87,10 +88,10 @@
 <td>Funcional, feito por mim no Kiro, com acesso por senha: <a href="https://vinisvinig.github.io/kiro-testes/#/">abrir o protótipo</a></td>
 </tr>
 </tbody>
-</table>
-<h2>O problema</h2>
+</table></div>
+<h2 id="o-problema">O problema</h2>
 <p>As pessoas chegam com intenção de compra, mas a jornada as faz voltar atrás. No funil acumulado de janeiro a maio de 2026, só 2,1% de quem abriu a página de um evento concluiu a compra. E cerca de 90% dos usuários acessam pelo celular, então desenhei e testei pensando primeiro na tela pequena.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Etapa</th>
@@ -140,14 +141,14 @@
 <td>−39%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Três sinais apontavam para a mesma causa.</p>
 <p><strong>A informação e a compra estavam em páginas diferentes.</strong> No GA4, o caminho mais comum no evento Flashdance foi Evento → Setores → Evento → Setores. A pessoa voltava para conferir data, local, preço e descrição antes de decidir.</p>
 <p><strong>A área mais nobre da home não levava ao evento.</strong> Uma grade de botões de locais ocupava o espaço logo abaixo da busca e recebia uma fração mínima dos cliques.</p>
 <p><strong>Não havia evidência de usuário para decidir.</strong> No último ano, o site não tinha passado por nenhum teste A/B ou pesquisa, e a busca interna nem era medida corretamente.</p>
 <p>O custo disso aparece no atendimento: 45.834 tickets em seis meses, de outubro de 2025 a março de 2026. E 34,98% dos novos cadastros de 2026 nunca fizeram uma compra.</p>
 <p>Para entender o que as pessoas relatam, classifiquei 243 relatos de clientes sobre a jornada de compra (171 tickets e 72 do Reclame Aqui, de dezembro de 2025 a maio de 2026):</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Etapa da jornada</th>
@@ -176,16 +177,16 @@
 <td>8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A validação por código e o login ficam com outros projetos, como o Contas. A Nova Experiência ataca o que acontece antes e durante a escolha: navegação, clareza de preço, seguro e descontos.</p></div>
 <img class="proj-img rv" src="/portfolio-vinicius/assets/img/g8gDxhQcrt1uSwMN7bDgS8cTf8.jpg" alt="Home da Uhuu antes e depois, no desktop e no celular." loading="lazy"><div class="proj-pair"><img class="rv" src="/portfolio-vinicius/assets/img/p6QvlY608XYLXGaevCHz6iQw.jpg" alt="Página do evento no celular, antes e depois." loading="lazy"><img class="rv" src="/portfolio-vinicius/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg" alt="Cortesia automática no pedido e checkout no celular." loading="lazy"></div>
-<div class="rich rv"><h2>Meu papel</h2>
+<div class="rich rv"><h2 id="meu-papel">Meu papel</h2>
 <p>Fui o único designer da Nova Experiência e desenhei a experiência de ponta a ponta, usando o design system que eu mesmo criei. Analisei os dados de uso e escrevi o relatório que embasou a nova home. Desenhei a home, a página do evento e o fluxo de compra no Figma, e construí o protótipo funcional no Kiro com três variantes de desconto para grupos.</p>
 <p>Planejei os testes com usuários e escrevi o roteiro, com perguntas extras da PO. Conduzimos as sessões em dupla e revezávamos: em uma eu entrevistava e ela anotava, na seguinte invertíamos. Organizei as evidências por etapa da jornada e transformei cada achado em ajuste no protótipo. Também especifiquei uma solução paliativa para o site atual, que reduz o custo do mapa de assentos.</p>
 <p>Antes de desenhar, revisei o design anterior, feito por outro designer cerca de três anos antes (análise de UX/UI em abril e análise crítica em junho) e acompanhei presencialmente os times de Operação, por 3h30, e de Relacionamento, por 2h.</p>
 <p>A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o Lorenzo, PO do Contas com experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.</p>
 <p>As decisões de negócio, como aprovar o combo automático, ficam com as áreas da Uhuu. Meu papel foi gerar as evidências para essa decisão.</p>
-<h2>Discovery</h2>
+<h2 id="discovery">Discovery</h2>
 <p>Comecei revisando o que já existia e ouvindo quem atende o cliente. Depois, os dados mostraram que a home gastava sua área mais visível com o que as pessoas menos usavam.</p>
 <h3>Ponto de partida: um design de três anos</h3>
 <p>Existia um design anterior, feito por outro designer cerca de três anos antes, com home, busca e página do evento. Em abril, fiz uma análise de UX/UI dessas telas em modo claro e escuro e priorizei os ajustes com MoSCoW:</p>
@@ -206,7 +207,7 @@
 </ul>
 <h3>A home: quem recebe os cliques</h3>
 <p>No Mouseflow, entre 30/07 e 10/08/2026, as páginas ligadas aos 17 botões de locais, que chamamos de vitrines, somaram 983 dos 34.698 cliques do site. As categorias somaram 5.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Elemento da home</th>
@@ -231,7 +232,7 @@
 <td>29,82%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>O uso das vitrines era concentrado: duas delas, Teatro Riachuelo Natal e Teatro Bradesco SP, tinham 55,44% dos cliques do grupo. Outras chegavam a zero. No mapa de calor, a atenção ia para a busca, o banner e os cards de evento.</p>
 <p>O pop-up de cidade era obrigatório e distorcia a leitura: quase 3 em cada 10 cliques da home eram só para fechá-lo ou preenchê-lo. Excluí esses cliques da comparação.</p>
 <p>Recomendei tirar as vitrines da primeira dobra e priorizar busca, eventos em alta e agenda local. As páginas dos locais continuam existindo para SEO e campanhas. Deixei explícito no relatório um limite do método: o export do Mouseflow é agregado por página de destino, e não por botão. Por isso, recomendei medir o clique por elemento ou rodar um teste A/B antes do lançamento.</p>
@@ -248,7 +249,7 @@
 <p>Nas perguntas de hábito, no início de cada teste, os participantes repetiram o que precisam antes de comprar: preço, tipos de ingresso como meia-entrada, data e localização do setor. A maioria compra pelo celular e para mais de uma pessoa.</p>
 <h3>Referências</h3>
 <p>Mapeei o fluxo antigo numa matriz CSD (certezas, suposições e dúvidas) e estudei concorrentes no celular. Cada referência respondeu a uma pergunta específica.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Referência</th>
@@ -277,11 +278,11 @@
 <td>Desconto de cupom e benefícios destacados no resumo</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Imersão: da referência à jornada votada</h3>
 <p>A jornada não saiu de uma opinião só. Num dia de imersão, em 22/09/2026, partimos do benchmark de nove plataformas de ingressos e de seis fluxos de compra percorridos no desktop e no celular. Cada participante gerou uma jornada para a Uhuu com uma ferramenta de IA diferente: Manus, Lovable, Stitch, Kiro e Figma.</p>
 <p>Colocamos os prints lado a lado no FigJam e cada pessoa votou nas melhores soluções de cada etapa. As mais votadas viraram uma jornada única, a base da Nova Experiência. Desenhei essa jornada no Figma, primeiro no desktop, e levei para o Kiro, que já entregava as telas responsivas. Com o protótipo estável, passei o mobile para o Figma.</p>
-<h2>Decisões de design</h2>
+<h2 id="decisoes-de-design">Decisões de design</h2>
 <p>Cada decisão responde a um dos sinais do discovery. O princípio foi um só: a pessoa precisa decidir sem sair da tela em que está.</p>
 <h3>1. Uma home que leva ao evento</h3>
 <p>A busca foi para o topo, com campo de data. Logo abaixo vêm o destaque principal, as categorias como atalhos e a seção Em alta agora, com selos como Mais vendidos, Acabando e Últimos ingressos. Depois vêm a agenda da cidade, as coleções e, no fim, as casas de show. Cada card de evento já mostra a faixa de preço, como “De R$ 89 a R$ 450”, para a pessoa comparar antes de clicar.</p>
@@ -299,7 +300,7 @@
 <p>O seguro começa desmarcado. Marcar por padrão colocaria no total um custo que a pessoa não escolheu, um dark pattern. O protótipo e o Figma seguem essa regra.</p>
 <h3>7. Todos os estados, e não só o caminho feliz</h3>
 <p>Só o fluxo de compra no celular tem 32 telas no Figma, da página do evento ao pedido confirmado. Além delas, desenhei os estados que costumam ficar para depois: carregamento, busca sem resultado, páginas de erro, reserva acabando, tempo esgotado, evento encerrado com a opção Avise-me, fila virtual para eventos concorridos, validação de cartão parceiro, dois cupons no mesmo pedido, endereço de entrega e pagamento recusado. Também entraram modo escuro, atalhos de acessibilidade e o aviso da Lei Brasileira de Inclusão.</p>
-<h2>O experimento do combo</h2>
+<h2 id="o-experimento-do-combo">O experimento do combo</h2>
 <p>O desconto para grupos só funciona se a pessoa não precisar procurá-lo. Na primeira rodada, ninguém comprou o combo quando ele era uma opção separada. Na comparação direta, o modelo em que o desconto entra sozinho foi o preferido.</p>
 <h3>O combo que ninguém comprava</h3>
 <p>O desenho partiu das regras que Operação e Produto fecharam para o MVP do combo, em agosto: um combo por pedido, ingressos de um mesmo setor e composição de inteiras com uma cortesia de valor zerado. A pergunta para o design era como mostrar isso sem que a pessoa precisasse procurar.</p>
@@ -307,7 +308,7 @@
 <p>Um participante explicou o motivo: para ele, “combo” lembrava pipoca e refrigerante de cinema, e não desconto em ingresso. O nome e a posição da oferta escondiam a vantagem.</p>
 <h3>Três variantes no protótipo</h3>
 <p>Para comparar, montei três eventos no protótipo, cada um com uma regra.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Evento</th>
@@ -332,14 +333,14 @@
 <td>Testado com usuários. A regra dupla segue em validação com as áreas de negócio</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Na variante automática, o desconto aparece no resumo como uma linha própria. Por exemplo, 5 inteiras de R$ 195,50 viram 4 pagas e 1 cortesia, com R$ 195,50 a menos no total.</p>
 <p>O que ainda precisa de ajuste: o participante que preferiu o automático entendeu que, ao comprar cinco, ganharia um sexto. A regra real é outra: cinco no total, um deles grátis. A próxima versão precisa dizer quantos ingressos são pagos e quantos são cortesia antes do clique, e não só no resumo.</p>
 <p>Na quarta rodada, depois dos ajustes no texto, o resultado foi outro. O participante entendeu o benefício progressivo logo de cara e decidiu levar mais um ingresso para ganhar a cortesia: fechou com 4 inteiras e 1 ingresso grátis de Pista Premium e deu nota 5 para a facilidade da compra.</p>
-<h2>Validação com usuários</h2>
+<h2 id="validacao-com-usuarios">Validação com usuários</h2>
 <p>Testamos o protótipo com 8 pessoas em 4 rodadas, entre 10 e 18 de novembro de 2026. A nota média de facilidade foi 4,2 de 5, considerando as 7 notas registradas, e o pagamento foi apontado como a parte mais fácil.</p>
 <p>Cada sessão tinha perguntas de hábito, um cenário de compra e perguntas pós-teste, e o participante gravava a tela. As notas eram feitas ao vivo, então cada evidência do painel aponta para o trecho da gravação. Os cenários cobriram compra padrão, escolha de assentos lado a lado, cupom com cartão recusado e compra em grupo. Entre uma rodada e outra, eu corrigia o protótipo e testávamos de novo.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Rodada</th>
@@ -416,11 +417,11 @@
 <td>5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>O que aprendi e o que mudou</h3>
 <p>Organizei 33 evidências em seis etapas da jornada, cada uma com o print e o trecho da gravação. Ao fim da quarta rodada, 27 estavam resolvidas no protótipo, 5 foram descartadas com justificativa registrada e 1 seguia em revisão.</p>
 <p>A quarta rodada, em 18/11, trouxe pontos novos de descoberta no celular: o campo de busca começava fora da vista, a busca não sugeria o evento quando o nome era digitado de outro jeito (“Guns and ro”) e o banner do evento ocupava boa parte da tela. O participante também pediu para ver o mapa antes dos tipos de ingresso e disse que sairia para procurar um cupom antes de pagar. Foi uma intenção declarada, não um abandono observado.</p>
-<table>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela (role para o lado)"><table>
 <thead>
 <tr>
 <th>Achado</th>
@@ -460,30 +461,37 @@
 <td>Em revisão: mostrar quantos ingressos recebem o desconto e o valor em reais</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Algumas falhas eram do protótipo, e não do design: a tela parava no rodapé depois do login, não subia ao escolher PIX e mostrava parcelamento na tela do QR Code. Separei essas falhas dos achados de experiência para que não contaminassem a análise. As duas falhas do PIX já foram corrigidas.</p>
 <p>O que funcionou e deve ser mantido: participantes descreveram a compra como “simples, clara, limpa” e “simples, rápido, seguro”. Outro achou a jornada mais rápida e com menos passos que a atual. A recuperação do cartão recusado foi fácil e intuitiva.</p></div>
 <img class="proj-img rv" src="/portfolio-vinicius/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg" alt="Painel com os achados dos testes com usuários, organizados por etapa." loading="lazy">
-<div class="rich rv"><h2>IA no processo</h2>
+<div class="rich rv"><h2 id="ia-no-processo">IA no processo</h2>
 <p>Usei IA para chegar mais rápido ao teste com usuário, e não para pular etapas de decisão.</p>
 <p><strong>Protótipo funcional no Kiro, com Claude Opus.</strong> Construí e publiquei o protótipo no meu GitHub. Em vez de um protótipo de cliques no Figma, os participantes usaram um site que calcula preço, taxa, cupom e cortesia de verdade, com login, cartão recusado e PIX simulados. Isso permitiu testar regras de negócio, como o combo automático, que um protótipo estático não mostraria. As quatro rodadas couberam em nove dias, com o protótipo corrigido entre elas.</p>
 <p><strong>Síntese das evidências.</strong> Usei o ChatGPT para organizar os feedbacks em um painel por etapa da jornada, com o print e o minuto da gravação. Revisei cada registro contra o vídeo e o roteiro, e separei o que era opinião de um participante do que se repetia entre vários.</p>
 <p><strong>Exploração.</strong> No Brainstorm do Figma há telas e cards gerados com IA como ponto de partida, lado a lado com os concorrentes. Elas serviram para abrir alternativas, e as decisões vieram dos dados e dos testes.</p>
 <p>O custo também apareceu: algumas falhas da segunda rodada vinham do protótipo gerado, e não do design. Por isso, cada achado no painel indica se é problema de experiência ou do protótipo.</p>
-<h2>Resultados e limites</h2>
+<h2 id="resultados-e-limites">Resultados e limites</h2>
 <p>A Nova Experiência ainda não foi lançada, então ainda não há impacto em conversão para mostrar. O que existe hoje é uma recomendação para a home baseada em dados, com método e limites documentados, e uma regra de carregamento do mapa que evita o custo do Seats.io em setores sem assento marcado.</p>
 <p>Também existe um protótipo funcional validado com 8 pessoas, com nota média de 4,2 de 5, e 33 evidências com print e gravação, num site que até junho não tinha passado por nenhum teste ou pesquisa no último ano. A cortesia automática, que propus para o desconto de grupo, foi aprovada pelas áreas e está em desenvolvimento.</p>
 <h3>Limites</h3>
 <p>Oito participantes mostram problemas, mas não medem proporções. A comparação direta entre os modelos de combo foi feita por uma pessoa, e a cortesia automática foi testada por duas, com leituras diferentes da regra. O recrutamento foi por conveniência, e parte dos participantes trabalha com design ou em empresas próximas da Uhuu. Os dados do Mouseflow são agregados por página, e não por botão da home.</p>
 <h3>Como vamos medir depois do lançamento</h3>
 <p>As métricas principais são a passagem da página do evento para a escolha de setores, hoje com perda de 63%, e de setores para login, hoje com perda de 75%. Também vamos acompanhar a conversão a partir da página do evento, hoje em 2,1%, o uso da busca e os cliques em eventos na home, num teste A/B contra a home atual. Para o combo, a medida é a quantidade de pedidos com cortesia aplicada e o tamanho médio do pedido.</p>
-<h2>O que este projeto demonstra</h2>
+<h2 id="o-que-este-projeto-demonstra">O que este projeto demonstra</h2>
 <p><strong>Decidir com dado e dizer até onde ele vai.</strong> A recomendação da home veio com os números e com o limite do método.</p>
 <p><strong>Design que considera custo.</strong> A regra do mapa de assentos reduz um custo por uso sem piorar a escolha do lugar.</p>
 <p><strong>Testar regra de negócio, e não só tela.</strong> O protótipo funcional permitiu comparar modelos de desconto com preços calculados de verdade.</p>
 <p><strong>Iterar rápido entre rodadas.</strong> Cada achado virou ajuste no protótipo antes da rodada seguinte.</p>
 <p><strong>Separar sinal de opinião.</strong> Alguns participantes disseram preferir escolher todos os assentos antes das tarifas, mas se perdiam menos escolhendo um assento e uma tarifa por vez. Fiquei com o que observei, e não com o que foi dito.</p></div>
 </article>
+<section class="next-proj"><h2 class="rv">Próximo projeto</h2><div class="pcards"><a class="pcard rv" href="/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu">
+<span class="frame static"><svg viewBox="-2 -2 691 294" preserveAspectRatio="none" aria-hidden="true"><path d="M4.40977 289.45C-3.10023 200.92 12.0598 90.19 9.47976 0.840024C87.2098 -1.15998 588.89 6.26002 666.64 6.46002C672.98 6.48002 679.42 6.43002 685.51 4.68002C685.88 88.15 685.73 192.05 686.11 275.52C686.11 277.17 685.79 279.28 684.19 279.67C602.9 275.67 98.3798 278.98 17.3498 286.6C11.7498 287.13 6.09977 287.68 0.509766 287.01" stroke="#474747" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg></span><span class="frame-m" aria-hidden="true"><svg class="fa" viewBox="-2 -2 291 344" fill="none"><path d="M285.51 0.680054C285.88 84.1501 285.73 246.05 286.11 329.52C286.11 331.17 285.79 333.28 284.19 333.67C202.9 329.67 98.3798 331.98 17.3498 339.6C11.7498 340.13 6.09977 339.68 0.509766 339.01" stroke="#474747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fb" viewBox="-2 -2 270 352" fill="none"><path d="M3.40982 347.45C-4.10018 258.92 6.05982 90.19 3.47982 0.840024C81.2098 -1.15998 187.89 6.26002 265.64 6.46002" stroke="#474747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="lt frame-l" data-lottie="card" data-play=hover-loop></span>
+
+<span class="pimg"><img src="/portfolio-vinicius/assets/img/1vSinkxZkJRq69yadby8JbA8Zcg.jpg" alt="" loading="lazy"><span class="label">Site</span></span>
+<span class="pinfo"><h3>Redesign Autenticação</h3><p>Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.</p></span>
+</a></div></section>
 </main>
 <nav class="dock" aria-label="Navegação"><a class="nb" href="/portfolio-vinicius/" aria-label="Início"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg><span class="lbl">Início</span><span class="dot"></span></a><a class="nb cur" href="/portfolio-vinicius/projetos" aria-label="Projetos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M252,92.68a19.86,19.86,0,0,0-5.86-14.14L177.46,9.85a20,20,0,0,0-28.29,0L121.35,37.67,64.11,59.14A20,20,0,0,0,51.4,74.58L28.16,214A12,12,0,0,0,40,228a11.9,11.9,0,0,0,2-.16l139.45-23.25a20.07,20.07,0,0,0,15.44-12.7l21.46-57.25,27.82-27.82A19.85,19.85,0,0,0,252,92.68ZM175.2,181.3,75,198l33-33a34,34,0,1,0-17-17L58,181,74.7,80.8,125,61.94,194.05,131ZM112,134a10,10,0,1,1,10,10A10,10,0,0,1,112,134Zm96-23L145,48l18.34-18.34,63,63Z"/></svg><span class="lbl">Projetos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/#conteudos" aria-label="Conteúdos"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg><span class="lbl">Conteúdos</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/sobre" aria-label="Sobre"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg><span class="lbl">Sobre</span><span class="dot"></span></a><a class="nb" href="/portfolio-vinicius/#contato" aria-label="Contato"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg><span class="lbl">Contato</span><span class="dot"></span></a><button class="nb js-search" type="button" aria-label="Busca"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span class="lbl">Busca</span><span class="dot"></span></button><span class="sep"></span><a class="nb" href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg><span class="lbl">LinkedIn</span><span class="dot"></span></a></nav><div class="mnav"><button class="mnav-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><span class="i-open"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></span><span class="i-close" hidden><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></span></button><div class="mnav-menu"><a href="/portfolio-vinicius/">Início<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.14,105.85l-80-80a20,20,0,0,0-28.28,0l-80,80A19.86,19.86,0,0,0,28,120v96a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V164h24v52a12,12,0,0,0,12,12h64a12,12,0,0,0,12-12V120A19.86,19.86,0,0,0,222.14,105.85ZM204,204H164V152a12,12,0,0,0-12-12H104a12,12,0,0,0-12,12v52H52V121.65l76-76,76,76Z"/></svg></span></a><a href="/portfolio-vinicius/projetos">Projetos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M252,92.68a19.86,19.86,0,0,0-5.86-14.14L177.46,9.85a20,20,0,0,0-28.29,0L121.35,37.67,64.11,59.14A20,20,0,0,0,51.4,74.58L28.16,214A12,12,0,0,0,40,228a11.9,11.9,0,0,0,2-.16l139.45-23.25a20.07,20.07,0,0,0,15.44-12.7l21.46-57.25,27.82-27.82A19.85,19.85,0,0,0,252,92.68ZM175.2,181.3,75,198l33-33a34,34,0,1,0-17-17L58,181,74.7,80.8,125,61.94,194.05,131ZM112,134a10,10,0,1,1,10,10A10,10,0,0,1,112,134Zm96-23L145,48l18.34-18.34,63,63Z"/></svg></span></a><a href="/portfolio-vinicius/#conteudos">Conteúdos<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM68,92A12,12,0,0,1,80,80h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,92Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,128Zm0,36a12,12,0,0,1,12-12h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,164Z"/></svg></span></a><a href="/portfolio-vinicius/sobre">Sobre<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/></svg></span></a><a href="/portfolio-vinicius/#contato">Contato<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.66,86l-96-64a12,12,0,0,0-13.32,0l-96,64A12,12,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A12,12,0,0,0,230.66,86ZM128,46.42l74.86,49.91L141.61,140H114.39L53.14,96.33ZM44,196V119.29l59.58,42.48a12,12,0,0,0,7,2.23h34.9a12,12,0,0,0,7-2.23L212,119.29V196Z"/></svg></span></a><a href="https://www.linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener">LinkedIn<span class="nb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,20H40A20,20,0,0,0,20,40V216a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V40A20,20,0,0,0,216,20Zm-4,192H44V44H212ZM112,176V120a12,12,0,0,1,21.43-7.41A40,40,0,0,1,192,148v28a12,12,0,0,1-24,0V148a16,16,0,0,0-32,0v28a12,12,0,0,1-24,0ZM96,120v56a12,12,0,0,1-24,0V120a12,12,0,0,1,24,0ZM68,80A16,16,0,1,1,84,96,16,16,0,0,1,68,80Z"/></svg></span></a></div></div>
 <div class="srch" role="dialog" aria-modal="true" aria-label="Busca"><div class="srch-box"><label class="srch-in"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><input type="search" placeholder="Buscar no site..." autocomplete="off"><button class="srch-clear" type="button" aria-label="Limpar" hidden>×</button></label><div class="srch-res"></div></div></div>
