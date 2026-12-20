@@ -507,6 +507,8 @@ html.dark .sticky{color:#2a2a2a;filter:brightness(.9)}
 /* rabiscos (SVG inline e Lottie) ficam claros */
 html.dark svg [stroke="#474747"]{stroke:var(--text)}
 html.dark svg [fill="#474747"]{fill:var(--text)}
+html.dark .sticky svg [stroke="#474747"]{stroke:#2a2a2a}
+html.dark .sticky svg [fill="#474747"]{fill:#2a2a2a}
 html.dark .lt{filter:invert(1) brightness(1.3)}
 /* prints e imagens dos cases não "acendem" no escuro */
 html.dark .pcard img,html.dark .rich img,html.dark .proj-hero img,html.dark .art-cover,html.dark .post .cover,html.dark .fig-cover{filter:brightness(.86) contrast(1.04)}
