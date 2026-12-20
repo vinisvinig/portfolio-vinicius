@@ -426,7 +426,8 @@ def book_card(b):
 
 
 def figma_card(f):
-    return f"""<a class="post fig rv" href="{esc(f.get('link_figma') or '/conteudos/' + f['slug'])}" target="_blank" rel="noopener">
+    c = cats(f.get("categorias"))
+    return f"""<a class="post fig rv" href="{esc(f.get('link_figma') or '/conteudos/' + f['slug'])}" target="_blank" rel="noopener" data-cats="{esc('|'.join(c))}">
 <span class="frame">{FRAME}</span>
 <img class="cover" src="{img(f.get('capa'))}" alt="{esc(f['titulo'])}" loading="lazy">
 <h3>{esc(f['titulo'])}</h3>
@@ -585,6 +586,14 @@ def build_projetos():
                  PESSOA, bc_ld(("Início", "/"), ("Projetos", "/projetos"), (p["titulo"], None))])
 
 
+PILLS_FIXAS = {
+    "artigos": ["Pesquisa", "Usabilidade", "Processo", "Produto", "Dados", "Design System", "IA"],
+    "livros": ["UX e Design", "Negócios e estratégia", "Comportamento e comunicação", "Criatividade e carreira",
+               "Dinheiro e finanças", "Reflexão e vida", "Ficção"],
+    "arquivos-figma": ["Fontes", "Apps", "Sites", "Motion"],
+}
+
+
 def pills(items, fixed):
     counts = {}
     for it in items:
@@ -629,10 +638,10 @@ def build_conteudos():
              "arquivos-figma": "".join(figma_card(f) for f in figma),
              "livros": "".join(book_card(b) for b in livros)}
     for slug, nome, sub in SECOES:
+        itens = {"artigos": artigos, "arquivos-figma": figma, "livros": livros}[slug]
         body = f"""<div class="wrap page-head cont-head">{crumbs(("Início", "/"), ("Conteúdos", "/#conteudos"), (nome, None))}
 <h1 class="rv">{esc(nome)}</h1><p class="sub rv">{esc(sub or CFG['sub_conteudos'])}</p></div>
-<div class="panel"><div class="posts">{cards[slug]}</div></div>"""
-        itens = {"artigos": artigos, "arquivos-figma": figma, "livros": livros}[slug]
+<div class="panel"><div class="panel-pills rv">{pills(itens, PILLS_FIXAS[slug])}</div><div class="posts">{cards[slug]}</div></div>"""
         page(f"/conteudos/{slug}", f"{nome} | Conteúdos", body, desc=sub or CFG["sub_conteudos"], current="/conteudos",
              ld=[{"@type": "CollectionPage", "name": nome, "url": f"{SITE_URL}/conteudos/{slug}/", "inLanguage": "pt-BR",
                   "mainEntity": {"@type": "ItemList", "itemListElement": [

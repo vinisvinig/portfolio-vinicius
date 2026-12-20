@@ -1,5 +1,6 @@
 ---
 titulo: Patinhas de Amor
+categorias: Sites
 data: 2024-08-21
 capa: M9MZfkwNh9b6yM4ngqM9MihYT0g.jpg
 link_figma: https://www.figma.com/community/file/1408078129693727065/patinhas-de-amor

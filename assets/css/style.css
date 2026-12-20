@@ -209,6 +209,9 @@ main{min-height:100vh;padding-bottom:180px}
 .pill.on .n{background:var(--accent-soft)}
 .panel[hidden]{display:none}
 .panel .posts{margin-top:100px}
+.panel-pills{width:min(720px,100% - 48px);margin:64px auto 0}
+.panel-pills .pills{justify-content:center}
+.panel-pills + .posts{margin-top:56px}
 .post[hidden]{display:none}
 .posts.opts{gap:48px}
 .post.opt{display:flex;flex-direction:row;align-items:center;gap:32px;padding:36px 40px}

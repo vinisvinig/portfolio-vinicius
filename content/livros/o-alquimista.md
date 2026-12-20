@@ -1,7 +1,7 @@
 ---
 titulo: O alquimista
 autor: Paulo Coelho
-categorias: Reflexão e vida
+categorias: Ficção, Reflexão e vida
 ordem: 16
 capa: 3uZfustc8QHS4Ue7tS1hB6YlSz0.jpg
 link_amazon: https://link.amazon/B09XexnB1
