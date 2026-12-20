@@ -452,16 +452,17 @@ def contact_form():
 # ------------------------------------------------------------------ páginas
 def build_home():
     feat = [p for p in projetos if yes(p.get("destaque"))][:4]
-    st = [("8 mi de acessos por mês", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
+    st = [("8 mi de visitantes em 5 meses", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
           ("R$ 1M em edital", "orange", 24, 446, -7, 468), (PIN + "Brasil, RS Remoto", "blue", 138, 504, 115, 528),
-          ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778)]
+          ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778),
+          ("2,5 mi de trabalha&shy;dores no SESI Viva+", "yellow", 30, 820, 10, 870)]
     stickies = "".join(f'<div class="sticky rv" data-enter="-70,70,34,1" style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;background:var(--{c})">{t}</div>' for t, c, x, y, mx, my in st)
     body = f"""
 <section class="hero">
   <div class="hero-in">
     {lottie("hero", "doodle", "data-play=load")}
     <h1>Olá, sou o Vinícius</h1>
-    <p class="role">Product Designer (UX/UI) Pleno na Uhuu.com<br>Plataforma com 8 milhões de acessos por mês</p>
+    <p class="role">Product Designer (UX/UI) Pleno na Uhuu.com<br>Redesign do uhuu.com: 8 mi de visitantes em 5 meses</p>
     <div class="sts">
       <div class="sticky st2 rv" data-now data-r="-6" data-enter="70,70,-34,0" data-d="1.4">👋</div>
       <div class="sticky st1 rv" data-now data-r="16" data-enter="-70,70,50,0" data-d="1.4">Disponível para contratação</div>
