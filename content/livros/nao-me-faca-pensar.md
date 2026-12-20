@@ -1,7 +1,7 @@
 ---
 titulo: Não me faça pensar
 autor: Steve Krug
-categorias: UX e Design
+categorias: UX e UI
 ordem: 10
 capa: capa-br-nao-me-faca-pensar.jpg
 link_amazon: https://link.amazon/B00jKJ5Ct

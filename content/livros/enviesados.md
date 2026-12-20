@@ -1,7 +1,7 @@
 ---
 titulo: Enviesados
 autor: Rian Dutra
-categorias: UX e Design, Comportamento e comunicação
+categorias: UX e UI, Comportamento e comunicação
 ordem: 5
 capa: jH3lLAaeD5qALfPxuGbYc7E5E.jpg
 link_amazon: https://link.amazon/B0gMwHxXD

@@ -1,7 +1,7 @@
 ---
 titulo: Leis da psicologia aplicadas a UX
 autor: Jon Yablonski
-categorias: UX e Design, Comportamento e comunicação
+categorias: UX e UI, Comportamento e comunicação
 ordem: 8
 capa: capa-br-leis-da-psicologia-aplicadas-a-ux.jpg
 link_amazon: https://link.amazon/B03OxUIPT

@@ -1,7 +1,7 @@
 ---
 titulo: O design do dia a dia
 autor: Don Norman
-categorias: UX e Design
+categorias: UX e UI
 ordem: 7
 capa: capa-br-o-design-do-dia-a-dia.jpg
 link_amazon: https://link.amazon/B0a8kgCG7

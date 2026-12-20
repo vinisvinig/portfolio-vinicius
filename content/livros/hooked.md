@@ -1,7 +1,7 @@
 ---
 titulo: Hooked (Engajado)
 autor: Nir Eyal
-categorias: UX e Design, Negócios e estratégia, Comportamento e comunicação
+categorias: UX e UI, Negócios e estratégia, Comportamento e comunicação
 ordem: 9
 capa: capa-br-hooked.jpg
 link_amazon: https://link.amazon/B03ZlhKXa

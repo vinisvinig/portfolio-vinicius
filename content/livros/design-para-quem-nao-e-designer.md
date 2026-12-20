@@ -1,7 +1,7 @@
 ---
 titulo: Design para quem não é designer
 autor: Robin Williams
-categorias: UX e Design
+categorias: UX e UI
 ordem: 11
 capa: capa-br-design-para-quem-nao-e-designer.jpg
 link_amazon: https://link.amazon/B03jSly5P

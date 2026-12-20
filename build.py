@@ -44,7 +44,7 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 MESES_C = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
 
 ART_CATS = ["Pesquisa", "Usabilidade", "Processo", "Produto", "Dados", "Design System", "IA"]
-BOOK_CATS = ["UX e Design", "Negócios e estratégia", "Comportamento e comunicação",
+BOOK_CATS = ["UX e UI", "Negócios e estratégia", "Comportamento e comunicação",
              "Criatividade e carreira", "Reflexão e vida"]
 
 # ------------------------------------------------------------------ utilidades
@@ -588,7 +588,7 @@ def build_projetos():
 
 PILLS_FIXAS = {
     "artigos": ["Pesquisa", "Usabilidade", "Processo", "Produto", "Dados", "Design System", "IA"],
-    "livros": ["UX e Design", "Negócios e estratégia", "Comportamento e comunicação", "Criatividade e carreira",
+    "livros": ["UX e UI", "Negócios e estratégia", "Comportamento e comunicação", "Criatividade e carreira",
                "Dinheiro e finanças", "Reflexão e vida", "Ficção"],
     "arquivos-figma": ["Fontes", "Apps", "Sites", "Motion"],
 }
