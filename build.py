@@ -462,7 +462,7 @@ def build_home():
   <div class="hero-in">
     {lottie("hero", "doodle", "data-play=load")}
     <h1>Olá, sou o Vinícius</h1>
-    <p class="role">Product Designer (UX/UI) na Uhuu<br>Redesign da Uhuu: mais de 1,5 mi de visitantes por mês</p>
+    <p class="role">Product Designer (UX/UI)<br>Redesign da Uhuu: mais de 1,5 mi de visitantes por mês</p>
     <div class="sts">
       <div class="sticky st2 rv" data-now data-r="-6" data-enter="70,70,-34,0" data-d="1.4">👋</div>
       <div class="sticky st1 rv" data-now data-r="16" data-enter="-70,70,50,0" data-d="1.4">Disponível para contratação</div>
