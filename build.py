@@ -9,6 +9,7 @@ Uso:
 Configuração: veja site.json (endereço do site e caminho base).
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -102,6 +103,11 @@ def img(name):
 def icon(name):
     svg = (ROOT / "assets" / "icons" / f"{name}.svg").read_text()
     return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
+
+
+def asset_ver(rel):
+    """Versão curta do arquivo (muda quando o conteúdo muda), pra o navegador não usar CSS/JS velho."""
+    return hashlib.md5((Path(__file__).parent / rel).read_bytes()).hexdigest()[:8]
 
 
 def lottie(name, cls="", attrs=""):
@@ -285,7 +291,7 @@ def page(path, title, body, desc=None, current=None, image=None, og_type="websit
 <link rel="preload" href="/assets/fonts/gaegu-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/gaegu-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
 <script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";</script>
 {ga_tag}
 </head>
@@ -296,7 +302,7 @@ def page(path, title, body, desc=None, current=None, image=None, og_type="websit
 {nav(current)}
 {SEARCH.replace("{ICON}", icon("magnifying-glass"))}
 <script src="/assets/js/lottie.min.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v={asset_ver('assets/js/main.js')}" defer></script>
 </body>
 </html>
 """
