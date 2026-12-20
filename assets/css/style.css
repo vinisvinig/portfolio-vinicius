@@ -391,7 +391,9 @@ main{min-height:100vh;padding-bottom:180px}
   .opt-ic{width:64px;height:64px}.opt-ic svg{width:32px;height:32px}
   .post.opt h2{font-size:24px}
   .posts{padding:0 24px}
-  .post .meta{row-gap:8px;margin-top:22px}
+  .post .meta{flex-direction:column;align-items:flex-start;row-gap:8px;margin-top:22px}
+  .post .tag{margin-right:0}
+  .post .read .dot{display:none}
   .post .meta time{font-size:20px;line-height:28px}
   .post h3{margin-top:22px}
   .post .cover{height:180px}
