@@ -112,6 +112,10 @@
     (root || document).querySelectorAll(".rv:not(.in)").forEach(function (el) {
       var m = mover(el);
       if (!io || reduce) { m.set(m.base); el.classList.add("in"); }
+      else if (el.hasAttribute("data-now")) {
+        // post-its do topo: entram logo ao abrir a página, como no Framer (mesmo fora da tela no celular)
+        setTimeout(function () { m.go({ x: m.base.x, y: m.base.y, r: m.base.r, s: 1, o: 1 }, SPRING.appear); el.classList.add("in"); }, num(el, "data-d", 0) * 1000);
+      }
       else io.observe(el);
     });
   }
