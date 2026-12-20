@@ -342,6 +342,10 @@ main{min-height:100vh;padding-bottom:180px}
   .about-grid{display:flex;flex-direction:column;align-items:center;margin-top:100px;gap:0;width:100%;padding:0 24px}
   .me{width:288px;height:1010px;order:-1}
   .me .sticky{left:var(--mx);top:var(--my)}
+  .me .photo{left:85px}
+  .me .rays{left:76px}
+  .me .me-lbl{left:66px;top:200px;width:156px;text-align:center}
+  .me .arrow{left:-3px;top:147px;transform:rotate(40deg);transform-origin:64px 75px}
   .about-col{text-align:center;width:100%}
   .about-col h3{font-size:20px}
   .about-col .socials,.about-col .chips{justify-content:center}
