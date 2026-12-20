@@ -593,8 +593,8 @@ OPCAO_TXT = {
 
 SECOES = [  # as 3 páginas de Conteúdos, cada uma com só o seu tipo
     ("artigos", "Artigos", None),
-    ("arquivos-figma", "Arquivos Figma", "Arquivos que eu fiz no Figma e deixo de graça na Figma Community. É só abrir e duplicar."),
     ("livros", "Livros que recomendo", "Livros que me ajudaram a pensar melhor como designer, e por que eu recomendo cada um."),
+    ("arquivos-figma", "Arquivos Figma", "Arquivos que eu fiz no Figma e deixo de graça na Figma Community. É só abrir e duplicar."),
 ]
 
 
@@ -751,8 +751,8 @@ def build_search_and_sitemap():
            {"t": "Projetos", "u": "/projetos", "x": ""},
            {"t": "Conteúdos", "u": "/#conteudos", "x": "artigos arquivos figma livros"},
            {"t": "Artigos", "u": "/conteudos/artigos", "x": "conteúdos artigos posts blog"},
-           {"t": "Arquivos Figma", "u": "/conteudos/arquivos-figma", "x": "conteúdos figma community"},
            {"t": "Livros que recomendo", "u": "/conteudos/livros", "x": "conteúdos livros leitura"},
+           {"t": "Arquivos Figma", "u": "/conteudos/arquivos-figma", "x": "conteúdos figma community"},
            {"t": "Sobre", "u": "/sobre", "x": "experiência formação currículo"}]
     idx += [{"t": p["titulo"], "u": f"/{p['slug']}", "x": plain(p.get("descricao", "") + " " + p["body"])} for p in projetos]
     idx += [{"t": a["titulo"], "u": f"/conteudos/{a['slug']}", "x": plain(a.get("resumo", "") + " " + a.get("categorias", "") + " " + a["body"])} for a in artigos]
@@ -798,10 +798,10 @@ def build_llms():
     L += [f"- [{p['titulo']}]({u('/' + p['slug'])}): {resumo_txt(p.get('descricao', ''), 300)}" for p in projetos]
     L += ["", "## Artigos", ""]
     L += [f"- [{a['titulo']}]({u('/conteudos/' + a['slug'])}): {resumo_txt(a.get('resumo', ''), 300)}" for a in artigos]
-    L += ["", "## Arquivos Figma (gratuitos)", ""]
-    L += [f"- [{f['titulo']}]({f.get('link_figma') or u('/conteudos/' + f['slug'])}): {resumo_txt(f['body'], 200)}" for f in figma]
     L += ["", "## Livros que recomenda", ""]
     L += [f"- [{b['titulo']}]({u('/conteudos/' + b['slug'])})" + (f", de {b['autor']}" if b.get("autor") else "") + f": {resumo_txt(b['body'], 200)}" for b in livros]
+    L += ["", "## Arquivos Figma (gratuitos)", ""]
+    L += [f"- [{f['titulo']}]({f.get('link_figma') or u('/conteudos/' + f['slug'])}): {resumo_txt(f['body'], 200)}" for f in figma]
     L += ["", "## Opcional", "",
           f"- [Texto completo de projetos e artigos]({SITE_URL}/llms-full.txt)",
           f"- [Currículo em PDF]({CFG['curriculo']})",
