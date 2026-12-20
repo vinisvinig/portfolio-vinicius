@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vinisvinig.github.io/portfolio-vinicius/sitemap.xml
+Sitemap: https://viniciusgirardi.com.br/sitemap.xml

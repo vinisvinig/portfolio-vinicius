@@ -2,36 +2,36 @@
 
 > Vinícius Souza Girardi é Product Designer com experiência em produtos digitais de saúde, educação, serviços e entretenimento, atuando do discovery ao handoff. Portfólio com estudos de caso, artigos sobre UX, arquivos gratuitos no Figma Community e livros que ele recomenda.
 
-Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo formulário em https://vinisvinig.github.io/portfolio-vinicius/sobre/.
+Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo formulário em https://viniciusgirardi.com.br/sobre/.
 
 ## Páginas
 
-- [Início](https://vinisvinig.github.io/portfolio-vinicius/): apresentação, projetos em destaque e os 3 tipos de conteúdo
-- [Sobre](https://vinisvinig.github.io/portfolio-vinicius/sobre/): experiência, competências e formação
-- [Projetos](https://vinisvinig.github.io/portfolio-vinicius/projetos/): todos os estudos de caso
+- [Início](https://viniciusgirardi.com.br/): apresentação, projetos em destaque e os 3 tipos de conteúdo
+- [Sobre](https://viniciusgirardi.com.br/sobre/): experiência, competências e formação
+- [Projetos](https://viniciusgirardi.com.br/projetos/): todos os estudos de caso
 
 ## Projetos (estudos de caso)
 
-- [Nova Experiência Uhuu](https://vinisvinig.github.io/portfolio-vinicius/nova-experiencia-uhuu/): Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuários.
-- [Redesign Autenticação](https://vinisvinig.github.io/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu/): Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.
-- [Linha de Cuidados](https://vinisvinig.github.io/portfolio-vinicius/linha-de-cuidados/): O produto digital do programa Cuidado Coordenado em Depressão e Ansiedade.
-- [Uhuu Design System](https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system/): Design system da Uhuu: base do produto e de telas geradas com IA.
-- [Meu SESI RS](https://vinisvinig.github.io/portfolio-vinicius/meu-sesi-rs/): Pesquisa em campo com 300+ alunos e 500+ downloads no lançamento.
-- [Mentis360](https://vinisvinig.github.io/portfolio-vinicius/mentis-360/): Liderança de Product Design em uma plataforma nacional de saúde mental no trabalho.
-- [Catálogo Digital](https://vinisvinig.github.io/portfolio-vinicius/catalogo-digital/): Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
+- [Nova Experiência Uhuu](https://viniciusgirardi.com.br/nova-experiencia-uhuu/): Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuários.
+- [Redesign Autenticação](https://viniciusgirardi.com.br/redesign-de-fluxo-de-login-uhuu/): Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.
+- [Linha de Cuidados](https://viniciusgirardi.com.br/linha-de-cuidados/): O produto digital do programa Cuidado Coordenado em Depressão e Ansiedade.
+- [Uhuu Design System](https://viniciusgirardi.com.br/uhuu-design-system/): Design system da Uhuu: base do produto e de telas geradas com IA.
+- [Meu SESI RS](https://viniciusgirardi.com.br/meu-sesi-rs/): Pesquisa em campo com 300+ alunos e 500+ downloads no lançamento.
+- [Mentis360](https://viniciusgirardi.com.br/mentis-360/): Liderança de Product Design em uma plataforma nacional de saúde mental no trabalho.
+- [Catálogo Digital](https://viniciusgirardi.com.br/catalogo-digital/): Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
 
 ## Artigos
 
-- [Login sem senha: quando o Magic Link faz sentido](https://vinisvinig.github.io/portfolio-vinicius/conteudos/login-sem-senha/): 92,3% dos cadastros de 2026 na Uhuu compraram no máximo uma vez. Por isso o acesso principal virou um código, sem senha.
-- [Funil de conversão: onde as pessoas desistem antes do carrinho](https://vinisvinig.github.io/portfolio-vinicius/conteudos/funil-de-conversao/): Na Uhuu, a maior perda do funil acontecia antes do carrinho. Como li os números e o que eles mudaram no desenho.
-- [Como automatizar protótipo com o design system](https://vinisvinig.github.io/portfolio-vinicius/conteudos/prototipo-com-design-system/): Como uma tela de referência e um bom design system fizeram a IA gerar 90% das variações da confirmação de compra da Uhuu.
-- [Wireframe na época da IA ainda vale a pena?](https://vinisvinig.github.io/portfolio-vinicius/conteudos/wireframe-na-era-da-ia/): O wireframe de tela vale bem menos hoje. Pensar o fluxo antes de desenhar, não. Como eu trabalho com IA e design system.
-- [UX para B2B: quem compra não é quem usa](https://vinisvinig.github.io/portfolio-vinicius/conteudos/ux-para-b2b/): No B2B, a empresa compra, o gestor acompanha e o funcionário usa. O que aprendi desenhando produtos de saúde mental para empresas no SESI-RS.
-- [Design system não é biblioteca de componentes](https://vinisvinig.github.io/portfolio-vinicius/conteudos/design-system/): O difícil não é desenhar o botão. É fazer as pessoas usarem o mesmo botão. O que aprendi criando o DS da Uhuu do zero e trabalhando com o do SESI-RS.
-- [Teste com usuários: o problema quase sempre está na pergunta](https://vinisvinig.github.io/portfolio-vinicius/conteudos/teste-com-usuarios/): Por que “você usaria isso?” não serve para nada, o que aprendi com o livro The Mom Test e como montei 4 rodadas de teste com 8 pessoas.
-- [Matriz CSD: separar o que você sabe do que você acha](https://vinisvinig.github.io/portfolio-vinicius/conteudos/matriz-csd/): Uma área achava que o carrinho ajudava a vender. Outra achava o contrário. Nenhuma tinha dado. Como a matriz resolveu isso na jornada de compra.
-- [Heurísticas de Nielsen na prática: um checklist para antes do teste](https://vinisvinig.github.io/portfolio-vinicius/conteudos/heuristicas-de-nielsen/): As 10 heurísticas de Nielsen com exemplos reais do site da Uhuu, e por que elas vêm antes do teste, nunca no lugar dele.
-- [O que é usabilidade e por que “bonito” não entra na conta](https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-que-e-usabilidade/): Usabilidade não tem nada a ver com a tela ser bonita. O que é, como medir e como isso apareceu no teste da Nova Experiência da Uhuu.
+- [Login sem senha: quando o Magic Link faz sentido](https://viniciusgirardi.com.br/conteudos/login-sem-senha/): 92,3% dos cadastros de 2026 na Uhuu compraram no máximo uma vez. Por isso o acesso principal virou um código, sem senha.
+- [Funil de conversão: onde as pessoas desistem antes do carrinho](https://viniciusgirardi.com.br/conteudos/funil-de-conversao/): Na Uhuu, a maior perda do funil acontecia antes do carrinho. Como li os números e o que eles mudaram no desenho.
+- [Como automatizar protótipo com o design system](https://viniciusgirardi.com.br/conteudos/prototipo-com-design-system/): Como uma tela de referência e um bom design system fizeram a IA gerar 90% das variações da confirmação de compra da Uhuu.
+- [Wireframe na época da IA ainda vale a pena?](https://viniciusgirardi.com.br/conteudos/wireframe-na-era-da-ia/): O wireframe de tela vale bem menos hoje. Pensar o fluxo antes de desenhar, não. Como eu trabalho com IA e design system.
+- [UX para B2B: quem compra não é quem usa](https://viniciusgirardi.com.br/conteudos/ux-para-b2b/): No B2B, a empresa compra, o gestor acompanha e o funcionário usa. O que aprendi desenhando produtos de saúde mental para empresas no SESI-RS.
+- [Design system não é biblioteca de componentes](https://viniciusgirardi.com.br/conteudos/design-system/): O difícil não é desenhar o botão. É fazer as pessoas usarem o mesmo botão. O que aprendi criando o DS da Uhuu do zero e trabalhando com o do SESI-RS.
+- [Teste com usuários: o problema quase sempre está na pergunta](https://viniciusgirardi.com.br/conteudos/teste-com-usuarios/): Por que “você usaria isso?” não serve para nada, o que aprendi com o livro The Mom Test e como montei 4 rodadas de teste com 8 pessoas.
+- [Matriz CSD: separar o que você sabe do que você acha](https://viniciusgirardi.com.br/conteudos/matriz-csd/): Uma área achava que o carrinho ajudava a vender. Outra achava o contrário. Nenhuma tinha dado. Como a matriz resolveu isso na jornada de compra.
+- [Heurísticas de Nielsen na prática: um checklist para antes do teste](https://viniciusgirardi.com.br/conteudos/heuristicas-de-nielsen/): As 10 heurísticas de Nielsen com exemplos reais do site da Uhuu, e por que elas vêm antes do teste, nunca no lugar dele.
+- [O que é usabilidade e por que “bonito” não entra na conta](https://viniciusgirardi.com.br/conteudos/o-que-e-usabilidade/): Usabilidade não tem nada a ver com a tela ser bonita. O que é, como medir e como isso apareceu no teste da Nova Experiência da Uhuu.
 
 ## Arquivos Figma (gratuitos)
 
@@ -45,28 +45,28 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Livros que recomenda
 
-- [Pense de novo](https://vinisvinig.github.io/portfolio-vinicius/conteudos/pense-de-novo/), de Adam Grant: Pesquisa de UX começa quando eu aceito que posso estar errado. O Adam Grant mostra como pensar como cientista: tratar opinião como hipótese e mudar de ideia sem drama. Uso isso toda vez que um teste…
-- [Sprint](https://vinisvinig.github.io/portfolio-vinicius/conteudos/sprint/), de Jake Knapp, com John Zeratsky e Braden Kowitz: Cinco dias para sair de um problema grande para um protótipo testado com gente de verdade. Foi o livro que me fez parar de discutir ideia em reunião e começar a testar. Escrevi sobre como apliquei o…
-- [O homem mais rico da Babilônia](https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-homem-mais-rico-da-babilonia/), de George S. Clason: Parábolas curtas sobre guardar uma parte do que se ganha e fazer o dinheiro trabalhar. Não é livro de design, mas me ajudou a pensar na carreira com mais calma e menos pressa.
-- [A arte da guerra](https://vinisvinig.github.io/portfolio-vinicius/conteudos/a-arte-da-guerra/), de Sun Tzu: Conhecer o terreno antes de agir é o que eu chamo de pesquisa. Leio Sun Tzu como um livro de estratégia de design: entender o contexto, escolher onde lutar e não gastar energia em batalha que não…
-- [Enviesados](https://vinisvinig.github.io/portfolio-vinicius/conteudos/enviesados/), de Rian Dutra: Um designer brasileiro explicando vieses cognitivos com exemplos de produto. Me ajuda a desenhar telas que respeitam como as pessoas decidem de verdade, e a perceber quando eu mesmo estou enviesado…
-- [O teste da mãe (The Mom Test)](https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-teste-da-mae/), de Rob Fitzpatrick: Se você pergunta "você usaria isso?", todo mundo mente pra ser gentil, até sua mãe. O livro ensina a perguntar sobre o que a pessoa já fez, não sobre o que ela acha que faria. Mudou meu roteiro de…
-- [O design do dia a dia](https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-design-do-dia-a-dia/), de Don Norman: A porta que você empurra quando era pra puxar não é culpa sua, é do design. O clássico que explica affordance, feedback e erro humano. É a base de quase tudo que eu faço em usabilidade.
-- [Leis da psicologia aplicadas a UX](https://vinisvinig.github.io/portfolio-vinicius/conteudos/leis-da-psicologia-aplicadas-a-ux/), de Jon Yablonski: Lei de Hick, Lei de Fitts, efeito Von Restorff e outras, cada uma com exemplo de interface. Uso como consulta rápida quando preciso justificar uma decisão de design com mais do que "eu acho".
-- [Hooked (Engajado)](https://vinisvinig.github.io/portfolio-vinicius/conteudos/hooked/), de Nir Eyal: Gatilho, ação, recompensa e investimento: o ciclo que faz um produto virar hábito. Leio com senso crítico, pra criar produtos que as pessoas queiram voltar a usar sem cair na manipulação.
-- [Não me faça pensar](https://vinisvinig.github.io/portfolio-vinicius/conteudos/nao-me-faca-pensar/), de Steve Krug: Curto, direto e engraçado. Se a pessoa precisa parar pra entender a tela, algo está errado. É o livro que eu indico pra quem está começando em UX, e também pra dev e PM.
-- [Design para quem não é designer](https://vinisvinig.github.io/portfolio-vinicius/conteudos/design-para-quem-nao-e-designer/), de Robin Williams: Proximidade, alinhamento, repetição e contraste. Quatro princípios que deixam qualquer layout mais claro. Indico pra quem trabalha comigo e quer entender por que uma tela "parece bagunçada".
-- [A vaca roxa](https://vinisvinig.github.io/portfolio-vinicius/conteudos/a-vaca-roxa/), de Seth Godin: Ser bom não basta, tem que ser notável. O Seth Godin fala de produto e marketing, mas eu levo pra carreira e pro portfólio: fazer algo que as pessoas queiram comentar.
-- [Sem medo da rejeição](https://vinisvinig.github.io/portfolio-vinicius/conteudos/sem-medo-da-rejeicao/), de Jia Jiang: O autor passou 100 dias buscando ouvir "não" de propósito. Designer não pode ter medo de ouvir não: em teste com usuário, em apresentação, em proposta. Buscar os nãos faz parte do trabalho, porque é…
-- [Como fazer amigos e influenciar pessoas](https://vinisvinig.github.io/portfolio-vinicius/conteudos/como-fazer-amigos-e-influenciar-pessoas/), de Dale Carnegie: Ouvir mais do que falar e se interessar de verdade pelo outro. Parece básico, mas é o que faz uma entrevista com usuário render e uma apresentação para stakeholders dar certo.
-- [Sociedade do cansaço](https://vinisvinig.github.io/portfolio-vinicius/conteudos/sociedade-do-cansaco/), de Byung-Chul Han: Um ensaio curto sobre como a cobrança por desempenho virou cansaço. Me fez repensar produtividade e também os produtos que a gente desenha para manter as pessoas sempre ocupadas.
-- [O alquimista](https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-alquimista/), de Paulo Coelho: Uma fábula sobre seguir o próprio caminho e prestar atenção nos sinais. Li em um momento de dúvida sobre a carreira e até hoje volto nele quando preciso lembrar por que escolhi design.
-- [Roube como um artista](https://vinisvinig.github.io/portfolio-vinicius/conteudos/roube-como-um-artista/), de Austin Kleon: Nada é totalmente original, e tudo bem. O livro mostra como juntar referências e transformar em algo seu. É o que eu faço quando monto um moodboard ou estudo um benchmark.
-- [Mostre seu trabalho!](https://vinisvinig.github.io/portfolio-vinicius/conteudos/mostre-seu-trabalho/), de Austin Kleon: Compartilhar o processo, não só o resultado. Foi um dos motivos de eu escrever este blog e postar no LinkedIn: mostrar como eu penso, não só a tela final.
-- [Siga em frente](https://vinisvinig.github.io/portfolio-vinicius/conteudos/siga-em-frente/), de Austin Kleon: Dez dicas para continuar criando em fases boas e ruins. Gosto da ideia de ter uma rotina e tratar cada dia como um novo começo, principalmente quando o projeto empaca.
+- [Pense de novo](https://viniciusgirardi.com.br/conteudos/pense-de-novo/), de Adam Grant: Pesquisa de UX começa quando eu aceito que posso estar errado. O Adam Grant mostra como pensar como cientista: tratar opinião como hipótese e mudar de ideia sem drama. Uso isso toda vez que um teste…
+- [Sprint](https://viniciusgirardi.com.br/conteudos/sprint/), de Jake Knapp, com John Zeratsky e Braden Kowitz: Cinco dias para sair de um problema grande para um protótipo testado com gente de verdade. Foi o livro que me fez parar de discutir ideia em reunião e começar a testar. Escrevi sobre como apliquei o…
+- [O homem mais rico da Babilônia](https://viniciusgirardi.com.br/conteudos/o-homem-mais-rico-da-babilonia/), de George S. Clason: Parábolas curtas sobre guardar uma parte do que se ganha e fazer o dinheiro trabalhar. Não é livro de design, mas me ajudou a pensar na carreira com mais calma e menos pressa.
+- [A arte da guerra](https://viniciusgirardi.com.br/conteudos/a-arte-da-guerra/), de Sun Tzu: Conhecer o terreno antes de agir é o que eu chamo de pesquisa. Leio Sun Tzu como um livro de estratégia de design: entender o contexto, escolher onde lutar e não gastar energia em batalha que não…
+- [Enviesados](https://viniciusgirardi.com.br/conteudos/enviesados/), de Rian Dutra: Um designer brasileiro explicando vieses cognitivos com exemplos de produto. Me ajuda a desenhar telas que respeitam como as pessoas decidem de verdade, e a perceber quando eu mesmo estou enviesado…
+- [O teste da mãe (The Mom Test)](https://viniciusgirardi.com.br/conteudos/o-teste-da-mae/), de Rob Fitzpatrick: Se você pergunta "você usaria isso?", todo mundo mente pra ser gentil, até sua mãe. O livro ensina a perguntar sobre o que a pessoa já fez, não sobre o que ela acha que faria. Mudou meu roteiro de…
+- [O design do dia a dia](https://viniciusgirardi.com.br/conteudos/o-design-do-dia-a-dia/), de Don Norman: A porta que você empurra quando era pra puxar não é culpa sua, é do design. O clássico que explica affordance, feedback e erro humano. É a base de quase tudo que eu faço em usabilidade.
+- [Leis da psicologia aplicadas a UX](https://viniciusgirardi.com.br/conteudos/leis-da-psicologia-aplicadas-a-ux/), de Jon Yablonski: Lei de Hick, Lei de Fitts, efeito Von Restorff e outras, cada uma com exemplo de interface. Uso como consulta rápida quando preciso justificar uma decisão de design com mais do que "eu acho".
+- [Hooked (Engajado)](https://viniciusgirardi.com.br/conteudos/hooked/), de Nir Eyal: Gatilho, ação, recompensa e investimento: o ciclo que faz um produto virar hábito. Leio com senso crítico, pra criar produtos que as pessoas queiram voltar a usar sem cair na manipulação.
+- [Não me faça pensar](https://viniciusgirardi.com.br/conteudos/nao-me-faca-pensar/), de Steve Krug: Curto, direto e engraçado. Se a pessoa precisa parar pra entender a tela, algo está errado. É o livro que eu indico pra quem está começando em UX, e também pra dev e PM.
+- [Design para quem não é designer](https://viniciusgirardi.com.br/conteudos/design-para-quem-nao-e-designer/), de Robin Williams: Proximidade, alinhamento, repetição e contraste. Quatro princípios que deixam qualquer layout mais claro. Indico pra quem trabalha comigo e quer entender por que uma tela "parece bagunçada".
+- [A vaca roxa](https://viniciusgirardi.com.br/conteudos/a-vaca-roxa/), de Seth Godin: Ser bom não basta, tem que ser notável. O Seth Godin fala de produto e marketing, mas eu levo pra carreira e pro portfólio: fazer algo que as pessoas queiram comentar.
+- [Sem medo da rejeição](https://viniciusgirardi.com.br/conteudos/sem-medo-da-rejeicao/), de Jia Jiang: O autor passou 100 dias buscando ouvir "não" de propósito. Designer não pode ter medo de ouvir não: em teste com usuário, em apresentação, em proposta. Buscar os nãos faz parte do trabalho, porque é…
+- [Como fazer amigos e influenciar pessoas](https://viniciusgirardi.com.br/conteudos/como-fazer-amigos-e-influenciar-pessoas/), de Dale Carnegie: Ouvir mais do que falar e se interessar de verdade pelo outro. Parece básico, mas é o que faz uma entrevista com usuário render e uma apresentação para stakeholders dar certo.
+- [Sociedade do cansaço](https://viniciusgirardi.com.br/conteudos/sociedade-do-cansaco/), de Byung-Chul Han: Um ensaio curto sobre como a cobrança por desempenho virou cansaço. Me fez repensar produtividade e também os produtos que a gente desenha para manter as pessoas sempre ocupadas.
+- [O alquimista](https://viniciusgirardi.com.br/conteudos/o-alquimista/), de Paulo Coelho: Uma fábula sobre seguir o próprio caminho e prestar atenção nos sinais. Li em um momento de dúvida sobre a carreira e até hoje volto nele quando preciso lembrar por que escolhi design.
+- [Roube como um artista](https://viniciusgirardi.com.br/conteudos/roube-como-um-artista/), de Austin Kleon: Nada é totalmente original, e tudo bem. O livro mostra como juntar referências e transformar em algo seu. É o que eu faço quando monto um moodboard ou estudo um benchmark.
+- [Mostre seu trabalho!](https://viniciusgirardi.com.br/conteudos/mostre-seu-trabalho/), de Austin Kleon: Compartilhar o processo, não só o resultado. Foi um dos motivos de eu escrever este blog e postar no LinkedIn: mostrar como eu penso, não só a tela final.
+- [Siga em frente](https://viniciusgirardi.com.br/conteudos/siga-em-frente/), de Austin Kleon: Dez dicas para continuar criando em fases boas e ruins. Gosto da ideia de ter uma rotina e tratar cada dia como um novo começo, principalmente quando o projeto empaca.
 
 ## Opcional
 
-- [Texto completo de projetos e artigos](https://vinisvinig.github.io/portfolio-vinicius/llms-full.txt)
+- [Texto completo de projetos e artigos](https://viniciusgirardi.com.br/llms-full.txt)
 - [Currículo em PDF](https://raw.githubusercontent.com/vinisvinig/curriculo_vinicius/main/Vin%C3%ADcius%20Souza%20Girardi%20-%20Product%20Designer.pdf)
 - [LinkedIn](https://www.linkedin.com/in/vinicius-souza-girardi)

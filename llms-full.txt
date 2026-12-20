@@ -4,7 +4,7 @@
 
 ## Projeto: Nova Experiência Uhuu
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/nova-experiencia-uhuu/
+URL: https://viniciusgirardi.com.br/nova-experiencia-uhuu/
 
 Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuários.
 
@@ -18,7 +18,7 @@ Redesenho da compra de ingressos da Uhuu, guiado por dados e testado com usuári
 
 Na Uhuu, a maior perda do funil acontece antes do carrinho: 63% das pessoas param entre a página do evento e a escolha de setores, e 75% param entre setores e login. Liderei a frente de UX da Nova Experiência, o novo site da Uhuu.com, da análise de dados à validação com usuários.
 
-Fui o único designer do projeto. Revisei o design anterior, de cerca de três anos, à luz de dados atuais: Mouseflow, Hotjar, GA4, 243 relatos de clientes e acompanhamentos com os times de Operação e Relacionamento. Como ele não resolvia os problemas de hoje, refiz a experiência do zero, apoiada no [Uhuu Design System](https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system), que também criei: redesenhei a home e uni a página do evento e a compra em uma só tela. Construí um protótipo funcional no Kiro e testamos com 8 pessoas em 4 rodadas.
+Fui o único designer do projeto. Revisei o design anterior, de cerca de três anos, à luz de dados atuais: Mouseflow, Hotjar, GA4, 243 relatos de clientes e acompanhamentos com os times de Operação e Relacionamento. Como ele não resolvia os problemas de hoje, refiz a experiência do zero, apoiada no [Uhuu Design System](https://viniciusgirardi.com.br/uhuu-design-system), que também criei: redesenhei a home e uni a página do evento e a compra em uma só tela. Construí um protótipo funcional no Kiro e testamos com 8 pessoas em 4 rodadas.
 
 Também comparei duas formas de oferecer desconto para grupos: pacotes separados e cortesia automática. A cortesia automática foi a preferida, foi aprovada pelas áreas e está em desenvolvimento.
 
@@ -300,7 +300,7 @@ As métricas principais são a passagem da página do evento para a escolha de s
 
 ## Projeto: Redesign Autenticação
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/redesign-de-fluxo-de-login-uhuu/
+URL: https://viniciusgirardi.com.br/redesign-de-fluxo-de-login-uhuu/
 
 Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.
 
@@ -312,7 +312,7 @@ Login, cadastro e perfil da Uhuu, redesenhados a partir de dados de uso.
 
 **Status:** em desenvolvimento, perto de produção. Vou medir conclusão de cadastro, sucesso de login e chamados.
 
-Liderei o redesign completo do fluxo de autenticação (Login, Cadastro, Recuperação de Senha e Perfil) da Uhuu, uma das principais plataformas de entretenimento do Brasil. Em 7 semanas, como único designer do projeto, transformei um fluxo fragmentado, dependente de um sistema legado externo e com alta fricção, em uma experiência unificada, mobile-first e acessível. O projeto incluiu a migração de toda a arquitetura de contas para dentro de casa, telas construídas sobre o [Uhuu Design System](https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system) e a abertura da plataforma para o mercado internacional. O projeto está em desenvolvimento, perto de ir para produção.
+Liderei o redesign completo do fluxo de autenticação (Login, Cadastro, Recuperação de Senha e Perfil) da Uhuu, uma das principais plataformas de entretenimento do Brasil. Em 7 semanas, como único designer do projeto, transformei um fluxo fragmentado, dependente de um sistema legado externo e com alta fricção, em uma experiência unificada, mobile-first e acessível. O projeto incluiu a migração de toda a arquitetura de contas para dentro de casa, telas construídas sobre o [Uhuu Design System](https://viniciusgirardi.com.br/uhuu-design-system) e a abertura da plataforma para o mercado internacional. O projeto está em desenvolvimento, perto de ir para produção.
 
 ## O Problema
 
@@ -394,15 +394,15 @@ Integrei requisitos da LGPD, especialmente no fluxo de exclusão de conta, garan
 
 A transformação visual e de usabilidade é evidente ao compararmos as versões:
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
+![](https://viniciusgirardi.com.br/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
 
 **Versão 2023:** Design datado, com excesso de elementos visuais, reCAPTCHA intrusivo e hierarquia confusa.
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/zhRlDVOf7r2viC6UnRUUYxuzw50.png)
+![](https://viniciusgirardi.com.br/assets/img/zhRlDVOf7r2viC6UnRUUYxuzw50.png)
 
 **Interface em produção:** Melhoria sutil sobre versão de 2023, mas ainda mantém separação entre Login e Cadastro, gerando atrito cognitivo. Estrangeiros são direcionados ao suporte.
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/8k76oCWB48ql4bnhpWxRvRnlU.png)
+![](https://viniciusgirardi.com.br/assets/img/8k76oCWB48ql4bnhpWxRvRnlU.png)
 
 **Minha Solução (2026):** Design minimalista, focado na conversão. Entrada unificada ("Entrar ou criar conta"), campo inteligente, tipografia moderna e hierarquia clara das opções de login social.
 
@@ -444,7 +444,7 @@ O novo fluxo de autenticação foi **projetado para ser reutilizável em múltip
 
 ## Projeto: Linha de Cuidados
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/linha-de-cuidados/
+URL: https://viniciusgirardi.com.br/linha-de-cuidados/
 
 O produto digital do programa Cuidado Coordenado em Depressão e Ansiedade.
 
@@ -584,49 +584,49 @@ O projeto contou com profissionais de diferentes contextos, incluindo participan
 
 #### Plano Terapêutico
 
-![Mockup de notebook da interface do plano terapêutico arrasta e solta e ao lado um pop-up do conteúdo](https://vinisvinig.github.io/portfolio-vinicius/assets/img/jCvoWQsgTp07K8y0a1g0gYOnGDs.png)
+![Mockup de notebook da interface do plano terapêutico arrasta e solta e ao lado um pop-up do conteúdo](https://viniciusgirardi.com.br/assets/img/jCvoWQsgTp07K8y0a1g0gYOnGDs.png)
 
 **Construtor da Linha de Cuidado:** o profissional organiza atividades, consultas e recorrências em uma agenda visual, transformando o plano terapêutico em uma rotina prática de acompanhamento.
 
 #### Acompanhamento
 
-![Mockup de notebook da interface do acompanhamento](https://vinisvinig.github.io/portfolio-vinicius/assets/img/VAuO3EE9MUGmW1SRHCXNltsoqK8.png)
+![Mockup de notebook da interface do acompanhamento](https://viniciusgirardi.com.br/assets/img/VAuO3EE9MUGmW1SRHCXNltsoqK8.png)
 
 **Acompanhamento do trabalhador:** histórico, registros de atendimento e atividades planejadas ficam reunidos no mesmo ambiente, apoiando a continuidade do cuidado entre as consultas.
 
 #### Triagem
 
-![Mockup de notebook da interface da triagem](https://vinisvinig.github.io/portfolio-vinicius/assets/img/qzQlSelkcqizCBSuQpGd7AewyOs.png)
+![Mockup de notebook da interface da triagem](https://viniciusgirardi.com.br/assets/img/qzQlSelkcqizCBSuQpGd7AewyOs.png)
 
 **Triagem e anamnese digital:** os critérios definidos pelos especialistas de saúde foram traduzidos em um fluxo estruturado de coleta, permitindo avançar da avaliação inicial para o acompanhamento adequado.
 
 #### Plano terapêutico que o trabalhador recebe
 
-![Mockup de três celulares que o usuário final acessa, a primeira boas-vindas, segunda questionário e a terceira recebvimento de mensagens do plano terapêutico no whatsapp](https://vinisvinig.github.io/portfolio-vinicius/assets/img/dpZpg1Uc1QVcseCXkH0mWmPbsI.png)
+![Mockup de três celulares que o usuário final acessa, a primeira boas-vindas, segunda questionário e a terceira recebvimento de mensagens do plano terapêutico no whatsapp](https://viniciusgirardi.com.br/assets/img/dpZpg1Uc1QVcseCXkH0mWmPbsI.png)
 
 **Continuidade do cuidado pelo WhatsApp:** atividades e orientações programadas pelo profissional chegam ao trabalhador no canal utilizado em sua rotina, mantendo o acompanhamento também fora da consulta.
 
 #### Redes de Atendimento
 
-![Mockup de notebook da interface de redes de atendimento](https://vinisvinig.github.io/portfolio-vinicius/assets/img/HdSmP1PEYmt0BpD2KPkv2kfpM.png)
+![Mockup de notebook da interface de redes de atendimento](https://viniciusgirardi.com.br/assets/img/HdSmP1PEYmt0BpD2KPkv2kfpM.png)
 
 **Rede de atendimento configurável:** o profissional acessa contatos de emergência, hospitais e serviços de referência definidos para a estrutura de cada empresa.
 
 #### Lista de Empresas
 
-![Mockup de notebook da interface da lista de empresas](https://vinisvinig.github.io/portfolio-vinicius/assets/img/fZJ4JIIIIvOlLt3MJ2nJW6K8dk.png)
+![Mockup de notebook da interface da lista de empresas](https://viniciusgirardi.com.br/assets/img/fZJ4JIIIIvOlLt3MJ2nJW6K8dk.png)
 
 **Gestão das empresas atendidas:** a visão organiza as empresas vinculadas à operação e apresenta informações agregadas conforme as permissões dos perfis nacional e regional, sem expor registros clínicos individuais.
 
 #### Lista de Trabalhadores
 
-![Mockup de notebook da interface da lista de trabalhadores](https://vinisvinig.github.io/portfolio-vinicius/assets/img/q5o7TIlxPjhrqGm2SCt4k5pfAs.png)
+![Mockup de notebook da interface da lista de trabalhadores](https://viniciusgirardi.com.br/assets/img/q5o7TIlxPjhrqGm2SCt4k5pfAs.png)
 
 **Priorização do acompanhamento:** o profissional de saúde visualiza os trabalhadores sob seus cuidados e os níveis definidos na triagem, facilitando a identificação dos casos que exigem atenção.
 
 #### Agenda Pessoal
 
-![Mockup de notebook da interface agenda pessoal](https://vinisvinig.github.io/portfolio-vinicius/assets/img/NqhLBTLFvwFUurjX5BcUrijKDdA.png)
+![Mockup de notebook da interface agenda pessoal](https://viniciusgirardi.com.br/assets/img/NqhLBTLFvwFUurjX5BcUrijKDdA.png)
 
 **Agenda do profissional:** consultas, retornos e atividades relacionadas às Linhas de Cuidado são organizados em um único calendário, apoiando a rotina de acompanhamento.
 
@@ -682,7 +682,7 @@ Em setembro de 2026, o projeto foi apresentado na segunda edição do Conecta Sa
 
 ## Projeto: Uhuu Design System
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/uhuu-design-system/
+URL: https://viniciusgirardi.com.br/uhuu-design-system/
 
 Design system da Uhuu: base do produto e de telas geradas com IA.
 
@@ -752,7 +752,7 @@ O Uhuu Design System provou que maturidade em design não é sobre desenhar bot�
 
 ## Projeto: Meu SESI RS
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/meu-sesi-rs/
+URL: https://viniciusgirardi.com.br/meu-sesi-rs/
 
 Pesquisa em campo com 300+ alunos e 500+ downloads no lançamento.
 
@@ -942,7 +942,7 @@ O aplicativo continua em constante evolução, com melhorias e atualizações re
 
 ## Projeto: Mentis360
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/mentis-360/
+URL: https://viniciusgirardi.com.br/mentis-360/
 
 Liderança de Product Design em uma plataforma nacional de saúde mental no trabalho.
 
@@ -989,7 +989,7 @@ Conduzi o UX ao longo de todo o desenvolvimento. Mais tarde, apoiei a entrada de
 
 As decisões clínicas eram definidas pelo psicólogo e principal referência em saúde mental no projeto. Minha responsabilidade era compreender essas regras, identificar implicações de experiência e traduzi-las em fluxos, interfaces e comportamentos implementáveis.
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AEpgLenyz4NCmcVV7QbfAAu34.png)
+![](https://viniciusgirardi.com.br/assets/img/AEpgLenyz4NCmcVV7QbfAAu34.png)
 
 ## Um produto com necessidades diferentes
 
@@ -1116,7 +1116,7 @@ O projeto reuniu decisões sobre separação de dados, tradução de regras clí
 
 ## Projeto: Catálogo Digital
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/catalogo-digital/
+URL: https://viniciusgirardi.com.br/catalogo-digital/
 
 Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
 
@@ -1124,7 +1124,7 @@ Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
 
 O Catálogo Digital do sistema FIERGS é uma plataforma abrangente que oferece acesso a uma vasta gama de cursos, serviços e soluções. Desenvolvido para atender às necessidades de bem-estar, educação e desenvolvimento das indústrias e da comunidade, ele centraliza informações importantes de forma prática e intuitiva. A plataforma visa simplificar a busca por oportunidades de capacitação e serviços oferecidos pela FIERGS, SESI, SENAI e IEL, tornando-os facilmente acessíveis a todos os interessados.
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/pwUrrJCnRh8ZA9dQQXsK1TvF1A.png)
+![](https://viniciusgirardi.com.br/assets/img/pwUrrJCnRh8ZA9dQQXsK1TvF1A.png)
 
 *[Exemplo de carta de apresentação para PF]*
 
@@ -1132,7 +1132,7 @@ O Catálogo Digital do sistema FIERGS é uma plataforma abrangente que oferece a
 
 O principal desafio foi consolidar a vasta oferta de cursos, serviços e soluções das diversas entidades do sistema FIERGS (SESI, SENAI, IEL) em uma única plataforma digital. Era necessário criar uma experiência de usuário unificada e intuitiva que permitisse aos usuários navegar e encontrar facilmente o que procuravam, apesar da complexidade e da diversidade dos conteúdos. Além disso, a plataforma precisava ser robusta o suficiente para suportar um grande volume de informações e acessos, garantindo praticidade e eficiência.
 
-![](https://vinisvinig.github.io/portfolio-vinicius/assets/img/h1jyhfTuNfF52kWMQqzJAjGOg.png)
+![](https://viniciusgirardi.com.br/assets/img/h1jyhfTuNfF52kWMQqzJAjGOg.png)
 
 *[Exemplo da versão antiga]*
 
@@ -1166,12 +1166,12 @@ O Catálogo Digital da FIERGS representa um avanço significativo na forma como 
 
 ## Artigo: Login sem senha: quando o Magic Link faz sentido
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/login-sem-senha/
+URL: https://viniciusgirardi.com.br/conteudos/login-sem-senha/
 Data: 2026-12-19
 
 Senha parece o jeito normal de entrar em qualquer site. Mas ela pressupõe que a pessoa volta com frequência. Na Uhuu, os dados diziam o contrário.
 
-![Novo login da Uhuu com código de acesso](https://vinisvinig.github.io/portfolio-vinicius/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
+![Novo login da Uhuu com código de acesso](https://viniciusgirardi.com.br/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
 
 ## O dado que decidiu
 
@@ -1183,7 +1183,7 @@ Dos cadastros feitos em 2026, 92,3% compraram no máximo uma vez: 57,3% com uma 
 - **Atendimento:** entre outubro de 2025 e março de 2026, atualização de cadastro foi o terceiro maior motivo de chamados, com 4.788 de 45.834 tickets.
 - **Funil:** 650 mil usuários chegaram ao login e só 327 mil seguiram para o carrinho. O login não explica sozinho essa queda, mas é onde a fricção de entrar pesa.
 
-![Login da Uhuu na versão de 2023](https://vinisvinig.github.io/portfolio-vinicius/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
+![Login da Uhuu na versão de 2023](https://viniciusgirardi.com.br/assets/img/YiSLNxNhDkEJ8w0KXEhHvXAaw.png)
 
 ## Como ficou
 
@@ -1206,12 +1206,12 @@ Antes de escolher o método de login, olhe com que frequência as pessoas voltam
 
 ## Artigo: Funil de conversão: onde as pessoas desistem antes do carrinho
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/funil-de-conversao/
+URL: https://viniciusgirardi.com.br/conteudos/funil-de-conversao/
 Data: 2026-12-18
 
 Quando se fala em conversão, todo mundo olha para o checkout. Na Uhuu, a maior perda acontecia antes: 63% das pessoas paravam entre a página do evento e a escolha de setores, e 75% paravam entre setores e login.
 
-![Home antiga e nova home da Uhuu.com lado a lado](https://vinisvinig.github.io/portfolio-vinicius/assets/img/8t5yGiTRfxZ8FLIzrgMrzEtLYu0.jpg)
+![Home antiga e nova home da Uhuu.com lado a lado](https://viniciusgirardi.com.br/assets/img/8t5yGiTRfxZ8FLIzrgMrzEtLYu0.jpg)
 
 ## O número que abriu a conversa
 
@@ -1234,7 +1234,7 @@ Uma queda de 63% mostra a etapa, não a causa. Para chegar na causa, cruzei font
 2. **A área mais nobre da home não levava ao evento.** Uma grade de botões de locais ocupava o espaço logo abaixo da busca e recebia uma fração mínima dos cliques.
 3. **Não havia evidência de usuário para decidir.** No último ano, o site não tinha passado por nenhum teste A/B ou pesquisa.
 
-![Página do evento no celular, antes e depois](https://vinisvinig.github.io/portfolio-vinicius/assets/img/p6QvlY608XYLXGaevCHz6iQw.jpg)
+![Página do evento no celular, antes e depois](https://viniciusgirardi.com.br/assets/img/p6QvlY608XYLXGaevCHz6iQw.jpg)
 
 ## O que mudou no desenho
 
@@ -1252,7 +1252,7 @@ Funil não é resposta. É o mapa de onde procurar.
 
 ## Artigo: Como automatizar protótipo com o design system
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/prototipo-com-design-system/
+URL: https://viniciusgirardi.com.br/conteudos/prototipo-com-design-system/
 Data: 2026-12-17
 
 Um design system bem feito não serve só para manter consistência. Ele vira o material que a IA usa para montar telas. Quanto melhor o DS, menos você corrige depois.
@@ -1270,7 +1270,7 @@ O que eu fiz:
 
 No fim, fiz cerca de 10% das telas. Os outros 90% foram gerados pela IA e revisados por mim.
 
-![Confirmação de compra antes e depois, com o design system](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
+![Confirmação de compra antes e depois, com o design system](https://viniciusgirardi.com.br/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
 
 ## O que o DS precisa ter para isso funcionar
 
@@ -1279,13 +1279,13 @@ No fim, fiz cerca de 10% das telas. Os outros 90% foram gerados pela IA e revisa
 - **Regra documentada.** Tokens e regras precisam estar escritos de um jeito que a IA consiga seguir.
 - **O mesmo nome no Figma e no código.** Na Uhuu, os tokens estão em React e Tailwind, no repositório. Uma ferramenta de IA no código usa os mesmos tokens e as mesmas telas.
 
-![Tokens de cor do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)
+![Tokens de cor do design system da Uhuu](https://viniciusgirardi.com.br/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)
 
 ## Do protótipo navegável ao protótipo funcional
 
 Para o teste da Nova Experiência, fui além do Figma. Usei o Kiro com Claude para montar um protótipo em código que calculava preço, taxa, cupom e cortesia de verdade, com login simulado, cartão recusado e PIX. Dava para testar regra de negócio, não só tela. Foram 4 rodadas em 9 dias, ajustando entre uma e outra.
 
-![Protótipo funcional: checkout com cortesia](https://vinisvinig.github.io/portfolio-vinicius/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
+![Protótipo funcional: checkout com cortesia](https://viniciusgirardi.com.br/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
 
 ## O custo
 
@@ -1302,7 +1302,7 @@ O DS é o que faz o passo 3 dar certo.
 
 ## Artigo: Wireframe na época da IA ainda vale a pena?
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/wireframe-na-era-da-ia/
+URL: https://viniciusgirardi.com.br/conteudos/wireframe-na-era-da-ia/
 Data: 2026-12-16
 
 Resposta curta: o wireframe de tela, desenhado caixinha por caixinha, vale bem menos. O wireframe como forma de pensar, não.
@@ -1313,7 +1313,7 @@ Hoje eu gero uma tela de alta fidelidade com o design system em minutos. Na Uhuu
 
 Se a tela bonita ficou barata, desenhar uma tela feia primeiro para "economizar" deixou de fazer sentido.
 
-![Confirmação de compra antes e depois, gerada com o design system](https://vinisvinig.github.io/portfolio-vinicius/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
+![Confirmação de compra antes e depois, gerada com o design system](https://viniciusgirardi.com.br/assets/img/AfNgiggrym4kZa9VXiGREuqkc.jpg)
 
 ## O que não mudou
 
@@ -1328,7 +1328,7 @@ E tem um risco novo: tela de alta fidelidade parece pronta. Quando você mostra 
 3. **IA gera a alta fidelidade.** A partir do DS e do fluxo.
 4. **Eu reviso tudo.** A IA usa a referência mas erra detalhe, e no protótipo em código alguns problemas do teste eram bug do protótipo, não do design.
 
-![Esboço gerado por IA a partir de referências, ponto de partida da Nova Experiência](https://vinisvinig.github.io/portfolio-vinicius/assets/img/lbB7le7PMKSsr9k877yuJcTKWyY.png)
+![Esboço gerado por IA a partir de referências, ponto de partida da Nova Experiência](https://viniciusgirardi.com.br/assets/img/lbB7le7PMKSsr9k877yuJcTKWyY.png)
 
 *Esboço gerado por IA a partir de referências, no brainstorm. Em vez de um wireframe clássico, ele foi o ponto de partida que eu refinei depois, seguindo o fluxo.*
 
@@ -1338,7 +1338,7 @@ Se wireframe para você é desenhar retângulo cinza, a IA vai fazer isso melhor
 
 ## Artigo: UX para B2B: quem compra não é quem usa
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/ux-para-b2b/
+URL: https://viniciusgirardi.com.br/conteudos/ux-para-b2b/
 Data: 2026-12-15
 
 No B2C, quem usa e quem paga costumam ser a mesma pessoa. No B2B, quase nunca. A empresa compra, o gestor acompanha, o funcionário usa, o administrador configura. Cada um quer uma coisa diferente, e às vezes essas coisas brigam.
@@ -1375,7 +1375,7 @@ A ideia inicial da Linha de Cuidados era uma unidade móvel na empresa. Na desco
 
 O WhatsApp foi escolha de consenso, porque a maioria dos trabalhadores já usava. Em B2B, colocar o produto onde as pessoas já estão quase sempre ganha de pedir que elas instalem mais uma coisa.
 
-![Linha de Cuidados: acesso pelo celular e acompanhamento pelo WhatsApp](https://vinisvinig.github.io/portfolio-vinicius/assets/img/62Nk8WgvUnS96KvpI9z77aW9C3w.png)![Linha de Cuidados: plano de cuidado com agenda](https://vinisvinig.github.io/portfolio-vinicius/assets/img/rFuxQI7H7aBQQYWVuIAfAF11U4.png)
+![Linha de Cuidados: acesso pelo celular e acompanhamento pelo WhatsApp](https://viniciusgirardi.com.br/assets/img/62Nk8WgvUnS96KvpI9z77aW9C3w.png)![Linha de Cuidados: plano de cuidado com agenda](https://viniciusgirardi.com.br/assets/img/rFuxQI7H7aBQQYWVuIAfAF11U4.png)
 
 ## 5. Valide com quem opera
 
@@ -1389,12 +1389,12 @@ B2B não é "B2C com mais tabelas". É desenhar para vários perfis com interess
 
 ## Artigo: Design system não é biblioteca de componentes
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/design-system/
+URL: https://viniciusgirardi.com.br/conteudos/design-system/
 Data: 2026-12-14
 
 Trabalhei com design system no time de produto do SESI-RS e criei do zero o da Uhuu. A lição que se repetiu nos dois: o difícil não é desenhar o botão. É fazer as pessoas usarem o mesmo botão.
 
-![Design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/G6JQwSHsFZMnIJ625rFqJfLOTNw.jpg)
+![Design system da Uhuu](https://viniciusgirardi.com.br/assets/img/G6JQwSHsFZMnIJ625rFqJfLOTNw.jpg)
 
 ## O que um DS resolve de verdade
 
@@ -1416,7 +1416,7 @@ Antes de componente, vem fundação. Na Uhuu:
 - **Tipografia:** Barlow Semi Condensed, 13 tamanhos em 4 pesos, 52 estilos.
 - **Contraste:** as escalas foram montadas mirando WCAG AA.
 
-![Escalas de cor do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)![Tipografia do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/RLrA19hFc9Uf8O00Ak11RgWoM.jpg)
+![Escalas de cor do design system da Uhuu](https://viniciusgirardi.com.br/assets/img/ARd8blS24hs2ftrHRXxgKVJ4a8k.jpg)![Tipografia do design system da Uhuu](https://viniciusgirardi.com.br/assets/img/RLrA19hFc9Uf8O00Ak11RgWoM.jpg)
 
 Quem pula essa parte e vai direto para os componentes acaba com 30 botões que parecem iguais e não são.
 
@@ -1424,7 +1424,7 @@ Quem pula essa parte e vai direto para os componentes acaba com 30 botões que p
 
 Não comecei do zero absoluto. Peguei componentes que já tinham variantes prontas e adaptei para a marca. Isso economizou semanas. O DS hoje tem mais de 2.600 componentes e variantes, e só os botões passam de 400 variações entre cor, estilo, estado e tamanho.
 
-![Variações de botão do design system da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/nKN1KjFInAns7MJnubZ0zIY0DY.jpg)
+![Variações de botão do design system da Uhuu](https://viniciusgirardi.com.br/assets/img/nKN1KjFInAns7MJnubZ0zIY0DY.jpg)
 
 ## O DS tem que existir no código
 
@@ -1434,7 +1434,7 @@ Um DS que só existe no Figma vira documentação que ninguém lê. Na Uhuu, os 
 
 No SESI-RS, o time de produto usava a ATLAS, um design system compartilhado entre os designers. Mesmo assim, cada produto tinha um contexto diferente: aplicativo para o público, sistema interno, plataforma de saúde. Em alguns, o DS foi completo. Em outros, como no Mentis360, ficou num style guide com cores, padrões e componentes reutilizáveis, sem chegar a um DS formal. E está tudo bem: o tamanho do DS acompanha o tamanho do problema.
 
-![Estados de botão na ATLAS - design system do time de produto do SESI-RS](https://vinisvinig.github.io/portfolio-vinicius/assets/img/bN9sEEb153usHjrtnYE5JaTlM4.png)
+![Estados de botão na ATLAS - design system do time de produto do SESI-RS](https://viniciusgirardi.com.br/assets/img/bN9sEEb153usHjrtnYE5JaTlM4.png)
 
 O ganho apareceu depois. Na Linha de Cuidados, reaproveitei dois design systems do SESI que já existiam.
 
@@ -1449,7 +1449,7 @@ Design system é infraestrutura. Quando funciona, ninguém fala dele. Só fica t
 
 ## Artigo: Teste com usuários: o problema quase sempre está na pergunta
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/teste-com-usuarios/
+URL: https://viniciusgirardi.com.br/conteudos/teste-com-usuarios/
 Data: 2026-12-14
 
 Se você pergunta "você usaria isso?", a resposta vai ser sim. As pessoas são educadas. Elas não querem te magoar, principalmente se você está sentado do lado delas com o protótipo aberto.
@@ -1489,7 +1489,7 @@ Algumas coisas que funcionaram:
 - **Protótipo ajustado entre rodadas.** O que caiu na rodada 1 já foi testado corrigido na 2.
 - **Separar problema de UX de bug do protótipo.** O protótipo era em código, e alguns problemas eram do protótipo, não do design. Misturar os dois distorce o resultado.
 
-![Painel de evidências por etapa da jornada](https://vinisvinig.github.io/portfolio-vinicius/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
+![Painel de evidências por etapa da jornada](https://viniciusgirardi.com.br/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
 
 ## O que a pessoa faz vale mais do que o que ela diz
 
@@ -1503,7 +1503,7 @@ Na quarta rodada, com o texto ajustado, outro participante entendeu o benefício
 
 ## Artigo: Matriz CSD: separar o que você sabe do que você acha
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/matriz-csd/
+URL: https://viniciusgirardi.com.br/conteudos/matriz-csd/
 Data: 2026-12-12
 
 Todo projeto começa com um monte de coisa que todo mundo "sabe". Metade é dado. A outra metade é opinião repetida tantas vezes que virou verdade. A Matriz CSD serve para separar as duas.
@@ -1522,7 +1522,7 @@ Três colunas:
 
 Na Nova Experiência, montei a CSD antes de desenhar qualquer tela, junto com o benchmark e o fluxo da jornada de compra. Alguns itens reais da matriz:
 
-![Matriz CSD da jornada de compra da Uhuu](https://vinisvinig.github.io/portfolio-vinicius/assets/img/kIaCqamEkVECpDAC43XHpPqxx0.png)
+![Matriz CSD da jornada de compra da Uhuu](https://viniciusgirardi.com.br/assets/img/kIaCqamEkVECpDAC43XHpPqxx0.png)
 
 **Certezas** (tinha dado ou relato)
 
@@ -1566,7 +1566,7 @@ A matriz não é entregável. É ponto de partida:
 
 ## Artigo: Heurísticas de Nielsen na prática: um checklist para antes do teste
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/heuristicas-de-nielsen/
+URL: https://viniciusgirardi.com.br/conteudos/heuristicas-de-nielsen/
 Data: 2026-12-11
 
 Heurística não substitui teste com usuário. Mas ela pega o problema óbvio antes, e aí o teste fica livre para achar o que você não veria sozinho.
@@ -1595,7 +1595,7 @@ As 10 heurísticas de Jakob Nielsen são de 1994 e continuam valendo porque não
 
 **10. Ajuda e documentação.** Muitas dúvidas que chegavam ao atendimento já tinham resposta no site. O problema não era falta de informação, era onde ela estava.
 
-![Home da Uhuu antes e depois](https://vinisvinig.github.io/portfolio-vinicius/assets/img/g8gDxhQcrt1uSwMN7bDgS8cTf8.jpg)![Checkout com o timer de reserva](https://vinisvinig.github.io/portfolio-vinicius/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
+![Home da Uhuu antes e depois](https://viniciusgirardi.com.br/assets/img/g8gDxhQcrt1uSwMN7bDgS8cTf8.jpg)![Checkout com o timer de reserva](https://viniciusgirardi.com.br/assets/img/F75TVLnpF0iZEd09389KuKBC9TI.jpg)
 
 ## Como eu uso
 
@@ -1610,7 +1610,7 @@ Heurística é opinião de especialista. Ela diz que algo pode ser problema, nã
 
 ## Artigo: O que é usabilidade e por que “bonito” não entra na conta
 
-URL: https://vinisvinig.github.io/portfolio-vinicius/conteudos/o-que-e-usabilidade/
+URL: https://viniciusgirardi.com.br/conteudos/o-que-e-usabilidade/
 Data: 2026-12-10
 
 Usabilidade é o quanto uma pessoa consegue fazer o que precisa, sem esforço desnecessário, e sai satisfeita. Não tem nada a ver com a tela ser bonita. Uma tela linda onde ninguém acha o botão de comprar tem usabilidade ruim.
@@ -1637,7 +1637,7 @@ Jakob Nielsen quebra usabilidade em cinco partes:
 
 O terceiro pesa muito em produtos de uso raro. No projeto de login da Uhuu, 92,3% dos cadastros de 2026 compraram no máximo uma vez. Quem compra tão pouco não lembra da senha. Por isso o acesso principal virou um código por e-mail ou telefone (Magic Link), sem senha.
 
-![Novo login da Uhuu com código de acesso](https://vinisvinig.github.io/portfolio-vinicius/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
+![Novo login da Uhuu com código de acesso](https://viniciusgirardi.com.br/assets/img/QP9KRqcsI9XUlexy8fuiqCgwJc.jpg)
 
 ## Como isso aparece num teste
 
@@ -1647,7 +1647,7 @@ No teste da Nova Experiência (8 pessoas, 4 rodadas):
 - **Erros:** três pessoas tocaram no mapa estático achando que dava para escolher o lugar. O mapa parecia clicável e não era.
 - **Satisfação:** a nota média de facilidade foi 4,2 de 5. O pagamento foi a parte mais fácil.
 
-![Painel de evidências do teste de usabilidade](https://vinisvinig.github.io/portfolio-vinicius/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
+![Painel de evidências do teste de usabilidade](https://viniciusgirardi.com.br/assets/img/tAN7NYPuKQcgjVwhz68mHlC4Ss.jpg)
 
 ## Usabilidade não é opinião
 
