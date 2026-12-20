@@ -9,9 +9,9 @@ imagem1: aMoQanbf9QFpW0g4pbyJsDRpU5g.png
 imagem1_alt: Dois e-mails da campanha Vem Comigo com fotos de gatos e cupom de desconto
 imagem2: 2S5L5jTKm8qXIUhJD3ELilFjKq4.jpg
 imagem2_alt: Landing page da campanha Vem Comigo com o cupom de desconto e o botão para os cursos
-imagem3: 9ERV3iX03emvs8DXNDXCOK8m65o.png
-imagem3_alt: E-mail de aniversário de 76 anos do SESI com cupom de 15% de desconto
-imagem3_pos: 50% 0%
+imagem5: 9ERV3iX03emvs8DXNDXCOK8m65o.png
+imagem5_alt: E-mail de aniversário de 76 anos do SESI com cupom de 15% de desconto
+imagem5_pos: 50% 0%
 ---
 
 ## Resumo
