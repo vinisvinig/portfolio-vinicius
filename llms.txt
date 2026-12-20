@@ -68,5 +68,5 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 ## Opcional
 
 - [Texto completo de projetos e artigos](https://viniciusgirardi.com.br/llms-full.txt)
-- [Currículo em PDF](https://raw.githubusercontent.com/vinisvinig/curriculo_vinicius/main/Vin%C3%ADcius%20Souza%20Girardi%20-%20Product%20Designer.pdf)
+- [Currículo em PDF](https://raw.githubusercontent.com/vinisvinig/portfolio-vinicius/main/assets/curriculo/Vinicius_Girardi_CV_design_v2.pdf)
 - [LinkedIn](https://www.linkedin.com/in/vinicius-souza-girardi)
