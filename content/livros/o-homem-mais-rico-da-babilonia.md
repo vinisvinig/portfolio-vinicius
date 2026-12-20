@@ -3,7 +3,7 @@ titulo: O homem mais rico da Babilônia
 autor: George S. Clason
 categorias: Dinheiro e finanças, Reflexão e vida
 ordem: 3
-capa: I6JfhKO0uhTrz2pHSfe06E8qBA.jpg
+capa: capa-br-o-homem-mais-rico-da-babilonia.jpg
 link_amazon: https://link.amazon/B0apSFYRn
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7538905865349697536/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7538905865349697536
