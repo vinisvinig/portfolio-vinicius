@@ -306,15 +306,62 @@ def fix_paths(doc):
     """Coloca o caminho base em todos os links internos (href="/..." e src="/...")."""
     if BASE:
         doc = re.sub(r'(href|src|content|action)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', doc)
+        doc = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + re.sub(r'(^|, )/(?!/)', lambda n: f"{n.group(1)}{BASE}/", m.group(1)) + '"', doc)
         doc = doc.replace('window.SITE_BASE=""', f'window.SITE_BASE="{BASE}"')
         doc = doc.replace(f'content="{BASE}{SITE_URL}', f'content="{SITE_URL}')
     return doc
 
 
+RESP_W = (1000, 1500, 2000)  # celular, celular de tela densa, computador
+RESP_DIR = ROOT / "assets" / "img" / "r"
+
+
+def resp_variants(name):
+    """Versões WebP (q90) de 1000px e 2000px de uma imagem de assets/img. Geradas uma vez e guardadas em assets/img/r."""
+    src = ROOT / "assets" / "img" / name
+    stem = name.rsplit(".", 1)[0]
+    out = []
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for w in RESP_W:
+        f = RESP_DIR / f"{stem}-{w}.webp"
+        if not f.exists():
+            if Image is None or not src.exists():
+                continue
+            im = Image.open(src)
+            if w > im.width and w != RESP_W[0]:
+                continue  # não amplia: só gera o tamanho que a imagem tem
+            tw = min(w, im.width)
+            if tw < im.width:
+                im = im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)
+            im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+            RESP_DIR.mkdir(parents=True, exist_ok=True)
+            im.save(f, "WEBP", quality=90, method=6)
+        real = Image.open(f).width if Image else w
+        out.append((f"/assets/img/r/{stem}-{w}.webp", real))
+    return out
+
+
+def responsive(doc):
+    def rep(m):
+        tag, name = m.group(0), m.group(1)
+        if "srcset=" in tag or name.startswith(("og-", "icon-", "apple-")) or name.endswith(".svg"):
+            return tag
+        v = resp_variants(name)
+        if not v:
+            return tag
+        srcset = ", ".join(f"{u} {w}w" for u, w in v)
+        tag = tag.replace(f'src="/assets/img/{name}"', f'src="{v[-1][0]}" srcset="{srcset}" sizes="(max-width:809px) 100vw, 1200px"', 1)
+        return tag
+    return re.sub(r'<img\b[^>]*?src="/assets/img/([^"/]+\.(?:png|jpe?g|webp))"[^>]*>', rep, doc)
+
+
 def write(path, doc):
     target = OUT / path.strip("/") / "index.html" if path not in ("/404",) else OUT / "404.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    doc = fix_paths(doc)
+    doc = fix_paths(responsive(doc))
     # canonical/og com URL completa não recebem BASE duas vezes
     if BASE:
         doc = doc.replace(f'"{BASE}{SITE_URL}', f'"{SITE_URL}')
