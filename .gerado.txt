@@ -49,6 +49,7 @@ llms.txt
 mentis-360/index.html
 meu-sesi-rs/index.html
 nova-experiencia-uhuu/index.html
+ortiz/index.html
 projetos/index.html
 redesign-de-fluxo-de-login-uhuu/index.html
 robots.txt
