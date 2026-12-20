@@ -98,6 +98,11 @@ main{min-height:100vh;padding-bottom:180px}
 .hero-in{position:relative;text-align:center;margin-top:-80px}
 .hero h1{font-size:50px;line-height:1.2}
 .hero .role{font:400 24px/1.2 "Gaegu Bold",sans-serif;color:var(--muted);margin-top:4px}
+/* entrada do texto do topo: só CSS e já começa um pouco visível (não atrasa o LCP) */
+@keyframes heroIn{from{opacity:.12;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero h1,.hero .role{animation:heroIn .9s cubic-bezier(.22,1,.36,1) both}
+.hero .role{animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .role{animation:none}}
 .hero .doodle{position:absolute;left:-121px;top:-125px;width:204px;height:242px;pointer-events:none}
 .hero .st1{width:130px;height:130px;background:var(--green);left:357px;top:152px;--r:16deg}
 .hero .st2{width:130px;height:130px;background:var(--yellow);left:462px;top:57px;--r:-6deg;font:700 52px/1.2 Poppins,sans-serif}

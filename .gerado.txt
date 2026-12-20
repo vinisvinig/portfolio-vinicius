@@ -22,6 +22,7 @@ conteudos/leis-da-psicologia-aplicadas-a-ux/index.html
 conteudos/libraslingo/index.html
 conteudos/livros/index.html
 conteudos/login-sem-senha/index.html
+conteudos/mapa-de-calor-na-home/index.html
 conteudos/matriz-csd/index.html
 conteudos/mostre-seu-trabalho/index.html
 conteudos/nao-me-faca-pensar/index.html
