@@ -196,10 +196,13 @@ def nav(current):
         cur = " cur" if href == current or (current == "/conteudos" and href == "/#conteudos") else ""
         btns.append(f'<a class="nb{cur}" href="{href}" aria-label="{label}">{icon(ic)}<span class="lbl">{label}</span><span class="dot"></span></a>')
     btns.append(f'<button class="nb js-search" type="button" aria-label="Busca">{icon("magnifying-glass")}<span class="lbl">Busca</span><span class="dot"></span></button>')
+    btns.append(f'<button class="nb js-theme" type="button" aria-label="Trocar modo claro/escuro"><span class="i-moon">{icon("moon")}</span><span class="i-sun">{icon("sun")}</span>'
+                '<span class="lbl"><span class="t-dark">Modo escuro</span><span class="t-light">Modo claro</span></span><span class="dot"></span></button>')
     btns.append('<span class="sep"></span>')
     btns.append(f'<a class="nb" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{icon("linkedin-logo")}<span class="lbl">LinkedIn</span><span class="dot"></span></a>')
     mob = "".join(f'<a href="{h}">{l}<span class="nb">{icon(i)}</span></a>' for l, i, h in NAV)
     mob += f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn<span class="nb">{icon("linkedin-logo")}</span></a>'
+    mob += f'<a href="#" class="js-theme" role="button" aria-label="Trocar modo claro/escuro"><span class="t-dark">Modo escuro</span><span class="t-light">Modo claro</span><span class="nb"><span class="i-moon">{icon("moon")}</span><span class="i-sun">{icon("sun")}</span></span></a>'
     return (f'<nav class="dock" aria-label="Navegação">{"".join(btns)}</nav>'
             f'<div class="mnav"><button class="mnav-btn" type="button" aria-label="Abrir menu" aria-expanded="false">'
             f'<span class="i-open">{icon("list")}</span><span class="i-close" hidden>{icon("x")}</span></button>'
@@ -292,7 +295,8 @@ def page(path, title, body, desc=None, current=None, image=None, og_type="websit
 <link rel="preload" href="/assets/fonts/gaegu-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
-<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";</script>
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t?t==="escuro":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}})();</script>
 {ga_tag}
 </head>
 <body>

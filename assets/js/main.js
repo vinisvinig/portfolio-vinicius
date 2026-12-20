@@ -381,3 +381,20 @@
     window.addEventListener("pageshow", function () { btn.disabled = false; if (btn.textContent === "Enviando...") btn.textContent = "Enviar"; });
   });
 })();
+
+/* ---------- Modo escuro: segue o sistema, botão troca e lembra ---------- */
+(function () {
+  var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function saved() { try { return localStorage.getItem("tema"); } catch (e) { return null; } }
+  function apply(dark) { root.classList.toggle("dark", dark); }
+  document.querySelectorAll(".js-theme").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var dark = !root.classList.contains("dark");
+      apply(dark);
+      try { localStorage.setItem("tema", dark ? "escuro" : "claro"); } catch (err) {}
+    });
+  });
+  var onSys = function (e) { if (!saved()) apply(e.matches); };
+  if (mq.addEventListener) mq.addEventListener("change", onSys); else if (mq.addListener) mq.addListener(onSys);
+})();

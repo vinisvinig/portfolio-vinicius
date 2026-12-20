@@ -462,3 +462,53 @@ main{min-height:100vh;padding-bottom:180px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---------- Botão de tema ---------- */
+.js-theme .i-sun,.js-theme .t-light{display:none}
+.js-theme .i-moon{display:grid;place-items:center}
+html.dark .js-theme .i-moon,html.dark .js-theme .t-dark{display:none}
+html.dark .js-theme .i-sun{display:grid;place-items:center}
+html.dark .js-theme .t-light{display:inline}
+
+/* ---------- Modo escuro (fundo #121212, pontilhado claro, contraste AA) ---------- */
+html.dark{
+  --text:#e6e6ea; --muted:#a9abbd; --accent:#8b8ef8; --accent-soft:#2b2c55;
+  --nav-icon:#8e91a8; --dot:#3a3a40; --surface:#1d1d21; --surface-2:#26262b; --line:#3a3a42;
+  --sticky-shadow:rgba(0,0,0,.55) 0 20px 10px -14px;
+  --nav-shadow:rgba(0,0,0,.5) 0 1px 2px, rgba(0,0,0,.35) 0 6px 18px, inset 0 0 0 1px rgba(255,255,255,.06);
+  --btn-shadow:rgba(0,0,0,.45) 0 2px 6px, inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -3px 3px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+html.dark body{background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle fill='%233a3a40' cx='3' cy='3' r='1.5'/%3E%3C/svg%3E") repeat}
+/* superfícies que eram brancas */
+html.dark .dock,html.dark .nb,html.dark .nb .lbl,html.dark .mnav-btn,html.dark .pcard,html.dark .label,html.dark .post,
+html.dark .tab,html.dark .pill,html.dark .pill .n,html.dark .video,html.dark .cta-box,html.dark .toc,
+html.dark .form input,html.dark .form textarea,html.dark .srch-box{background:var(--surface)}
+html.dark .dock .sep{background:rgba(255,255,255,.1)}
+html.dark .nb .dot{background:var(--text)}
+html.dark .mnav-menu{background:rgba(18,18,18,.92)}
+html.dark .srch{background:rgba(0,0,0,.6)}
+html.dark .srch-in{border-color:var(--line)}
+html.dark .srch-in input,html.dark .srch-res b{color:var(--text)}
+html.dark .srch-in svg,html.dark .srch-res small,html.dark .srch-empty{color:var(--muted)}
+html.dark .srch-res a:hover,html.dark .srch-res a.sel{background:var(--surface-2)}
+html.dark .post .tag,html.dark .opt-ft .n{background:var(--surface-2);border-color:var(--line)}
+html.dark .rich td,html.dark .rich th{border-color:var(--line)}
+html.dark .rich th{background:var(--surface-2)}
+html.dark .tab.on,html.dark .pill.on{background:#6366f1;border-color:#6366f1;color:#fff}
+html.dark .pill.on .n{background:#fff;color:#4f46e5}
+html.dark .btn-amz{background:#6366f1}
+html.dark .form input::placeholder,html.dark .form textarea::placeholder{color:#9a9cae}
+html.dark .form button{background:var(--text);color:#121212}
+html.dark .form button:hover{background:#fff}
+html.dark .form.err .form-msg{color:#ff8a8a}
+/* post-its: cores mantidas, texto escuro, um pouco menos brilho */
+html.dark .sticky{color:#2a2a2a;filter:brightness(.9)}
+/* rabiscos (SVG inline e Lottie) ficam claros */
+html.dark svg [stroke="#474747"]{stroke:var(--text)}
+html.dark svg [fill="#474747"]{fill:var(--text)}
+html.dark .lt{filter:invert(1) brightness(1.3)}
+/* prints e imagens dos cases não "acendem" no escuro */
+html.dark .pcard img,html.dark .rich img,html.dark .proj-hero img,html.dark .art-cover,html.dark .post .cover,html.dark .fig-cover{filter:brightness(.86) contrast(1.04)}
+html.dark .rich .tbl{background:linear-gradient(90deg,#121212 30%,rgba(18,18,18,0)) 0 0/40px 100% no-repeat local,linear-gradient(270deg,#121212 30%,rgba(18,18,18,0)) 100% 0/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(255,255,255,.12),transparent) 0 0/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(255,255,255,.12),transparent) 100% 0/12px 100% no-repeat scroll}
