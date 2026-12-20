@@ -5,9 +5,8 @@ rotulo: Landing Page
 destaque: nao
 rascunho: nao
 ordem: 12
-imagem1: cHofmGxWrSHm2NoQsAyZKn5MMc.png
-imagem1_alt: Topo da landing page Série As Habilidades do Futuro 2025, do Sistema FIERGS
-imagem1_pos: 78% 50%
+imagem1: habilidades-do-futuro-capa.jpg
+imagem1_alt: Título Série As Habilidades do Futuro 2025, do Sistema FIERGS, sobre fundo azul
 imagem2: ci6Uy7EG9hzaFkx3q9tG9KF89kQ.png
 imagem2_alt: Ilustração da página com um drone, uma turbina eólica e painéis solares
 imagem3: eBPd2yQrzNxCdncRSsYvQETvbM.png
@@ -16,6 +15,8 @@ imagem3_pos: 50% 0%
 imagem4: yoATHI89vVdhEEelb9HLIW9ktOw.png
 imagem4_alt: Formulário para receber o e-book As Habilidades do Futuro
 imagem4_pos: 20% 50%
+imagem5: cHofmGxWrSHm2NoQsAyZKn5MMc.png
+imagem5_alt: Topo da landing page Série As Habilidades do Futuro 2025, com a introdução da série
 ---
 
 ## Resumo

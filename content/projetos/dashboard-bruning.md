@@ -15,7 +15,7 @@ imagem4: bruning-dashboard-saude.jpg
 imagem4_alt: Aba Saúde com IMC médio, gestantes, dispersão de IMC e peso e evolução de dor de dente
 imagem5: B52sSJUW98q8taJi2N8yGbcdgc.png
 imagem5_alt: Tela de entrada com acesso separado para a empresa e para o SESI-RS
-imagem5_pos: 0% 50%
+imagem5_pos: 50% 0%
 ---
 
 ## Resumo
