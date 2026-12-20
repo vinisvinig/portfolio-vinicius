@@ -80,7 +80,7 @@ Planejei os testes com usuários e escrevi o roteiro, com perguntas extras da PO
 
 Antes de desenhar, revisei o design anterior, feito por outro designer cerca de três anos antes (análise de UX/UI em abril e análise crítica em junho) e acompanhei presencialmente os times de Operação, por 3h30, e de Relacionamento, por 2h.
 
-A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o Lorenzo, PO do Contas com experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.
+A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o PO do Contas, que tem experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.
 
 As decisões de negócio, como aprovar o combo automático, ficam com as áreas da Uhuu. Meu papel foi gerar as evidências para essa decisão.
 
@@ -416,7 +416,7 @@ Além da tela inicial, projetei todos os fluxos adjacentes para garantir uma exp
 
 - **Recuperação de Senha:** Fluxo dedicado, com feedback visual claro e redução de passos. 
 
-- **Perfil do Usuário:** Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. 
+- **Perfil do Usuário:** Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o PO do projeto, que tem experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. 
 
 - **Créditos:** a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas. 
 
@@ -734,6 +734,8 @@ Como tudo segue o mesmo padrão, o desenvolvimento também pode levar as telas e
 
 Não medi o tempo de forma controlada. Os números abaixo são minha estimativa, comparando com projetos anteriores.
 
+- **Escala:** cerca de 1.000 componentes e variantes no primeiro mês, feitos à mão, e mais de 2.600 hoje, já com apoio de IA. 
+
 - **Protótipos novos:** de 50% a 60% mais rápidos. Projetos que levavam meses passaram a levar semanas. 
 
 - **Redesigns:** ainda mais rápidos, porque a estrutura e os dados já existem. Na confirmação de compra, a IA gerou cerca de 90% das telas a partir de uma referência por plataforma. 
@@ -948,13 +950,13 @@ Liderança de Product Design em uma plataforma nacional de saúde mental no trab
 
 ## Resumo
 
-**Papel:** liderei o UX, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional.
+**Papel:** entrei como estagiário e assumi o UX do projeto, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional. No caminho, fui promovido a Product Designer.
 
 **O que fiz:** jornadas, resultados individuais, dashboards e calculadora de ROI, com acompanhamento da implementação junto a 5 a 7 desenvolvedores.
 
 **Resultado:** validado com ~300 trabalhadores da Fruki. Consolidado em 2024 como solução nacional do SESI Viva+, plataforma com 2,5 mi de trabalhadores, e em uso em vários estados.
 
-**Liderei a frente de Product Design do Mentis360 e estruturei a experiência final da plataforma do início ao fim. Estou no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. Fui o responsável por UX durante todo o desenvolvimento, das jornadas aos módulos centrais, até a entrega.**
+**Liderei a frente de Product Design do Mentis360 e estruturei a experiência final da plataforma do início ao fim. Entrei no projeto como estagiário, desde a proposta que venceu um edital de R$ 1 milhão, e assumi o UX. Em janeiro de 2023 fui promovido a Product Designer. Fui o responsável por UX durante todo o desenvolvimento, das jornadas aos módulos centrais, até a entrega.**
 
 **Transformei regras clínicas, necessidades de gestão e requisitos institucionais em um produto com diferentes experiências: uma jornada voluntária para trabalhadores, dashboards corporativos com indicadores por setor, um painel administrativo para gestão da plataforma e uma Calculadora de ROI voltada à tomada de decisão.**
 
@@ -977,7 +979,7 @@ Liderança de Product Design em uma plataforma nacional de saúde mental no trab
 
 O projeto Mentis360 foi iniciado institucionalmente em 2022, em parceria entre o SESI-RS e o Departamento Nacional. A solução foi criada para apoiar empresas no mapeamento da saúde mental de seus trabalhadores e na definição de ações preventivas. O produto precisava conciliar dois objetivos: oferecer ao trabalhador uma avaliação individual com orientações de cuidado e entregar à empresa indicadores agregados que apoiassem decisões organizacionais.
 
-Entrei no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. A proposta incluía um protótipo conceitual de alta fidelidade, mas ele não estabelecia a arquitetura final e não foi usado como base da solução implementada.
+Entrei no projeto como estagiário, desde o início, e participei da proposta que venceu um edital de R$ 1 milhão. Assumi o UX do projeto e, em janeiro de 2023, fui promovido a Product Designer. A proposta incluía um protótipo conceitual de alta fidelidade, mas ele não estabelecia a arquitetura final e não foi usado como base da solução implementada.
 
 Estruturei a experiência final a partir das premissas do projeto e dos alinhamentos com especialistas. O trabalho também incluiu necessidades que não estavam detalhadas no escopo inicial.
 
