@@ -4,7 +4,7 @@ descricao: Solução rápida e de baixo custo para atrair clientes para reformas
 rotulo: Landing Page
 destaque: nao
 rascunho: nao
-ordem: 8
+ordem: 15
 imagem1: jutPXCNlbrRqtd4eV1SRO8jNX0.png
 imagem1_alt: Site da Ortiz Gomes no computador, no tablet e no celular
 imagem2: qM2hB0cAF8h65KmwkYuw1Bk878.png

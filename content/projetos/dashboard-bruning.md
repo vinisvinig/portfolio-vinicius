@@ -1,41 +1,55 @@
 ---
 titulo: Dashboard Bruning
-descricao: Desenvolvimento de dashboard com visualização clara de dados estratégicos para a Bruning Tecnometal.
+descricao: Painel de saúde e perfil dos trabalhadores de uma indústria, em três abas.
 rotulo: Dashboard
 destaque: nao
-rascunho: sim
-ordem: 93
+rascunho: nao
+ordem: 9
 imagem1: ZULDwP6CwSBLdykenLK0gEOL0GE.png
-imagem2: T6ClV0ItSHEK42AKwuP3Nfhc5c.png
-imagem3: B52sSJUW98q8taJi2N8yGbcdgc.png
-imagem4: S5leZq96tNaOp96YKajcumpBVWE.png
-imagem5: 7ZUJn1ipBTPGvnlyMPcxpdrx0.png
+imagem1_alt: Capa do projeto com o logo da Bruning Tecnometal e o botão Acessar
+imagem2: bruning-dashboard-pessoal.jpg
+imagem2_alt: Aba Pessoal do dashboard com distribuição por idade, média e moda de idade, sexo e gênero
+imagem3: bruning-dashboard-profissional.jpg
+imagem3_alt: Aba Profissional com anos de casa, satisfação com o trabalho e principais motivos
+imagem4: bruning-dashboard-saude.jpg
+imagem4_alt: Aba Saúde com IMC médio, gestantes, dispersão de IMC e peso e evolução de dor de dente
+imagem5: B52sSJUW98q8taJi2N8yGbcdgc.png
+imagem5_alt: Tela de entrada com acesso separado para a empresa e para o SESI-RS
+imagem5_pos: 0% 50%
 ---
 
-## Introdução
+## Resumo
 
-O projeto consistiu no desenvolvimento de um dashboard focado na visualização clara de dados estratégicos para a Bruning Tecnometal. O objetivo era criar uma ferramenta que apoiasse a tomada de decisão em tempo real, com ênfase na usabilidade e na hierarquia de dados. A Bruning Tecnometal, fundada em Panambi em 1947, atua no ramo metalmecânico nos segmentos agrícola, automotivo, rodoviário e de construção, o que demandava uma solução robusta para gerenciar suas operações complexas.
+**Problema:** o SESI-RS coletava dados de saúde e de perfil dos trabalhadores da Bruning Tecnometal, uma indústria metalmecânica de Panambi, mas esses dados chegavam em planilhas. A empresa e o SESI precisavam de uma forma rápida de enxergar o todo e decidir onde agir.
 
-<!-- secao -->
+**O que fiz:** desenhei o dashboard em três abas (Pessoal, Profissional e Saúde), com filtros por métrica e período, a tela de entrada com acesso separado para a empresa e para o SESI-RS e os estilos de cor e gráficos para o Power BI.
 
-## Desafio
+<p class="sp0"></p>
 
-O principal desafio foi transformar grandes volumes de dados operacionais e estratégicos em informações visuais compreensíveis e acionáveis. Era crucial projetar um dashboard que não apenas apresentasse os dados de forma clara, mas que também permitisse aos usuários identificar tendências, gargalos e oportunidades rapidamente. A complexidade das operações da Bruning Tecnometal exigia uma solução que pudesse integrar diversas fontes de dados e oferecer uma visão consolidada para diferentes níveis de gestão, mantendo a performance e a precisão das informações.
-
-<p class="sp"></p>
-
-## Solução
-
-A solução foi o desenvolvimento de um dashboard personalizado, com um design intuitivo e uma arquitetura de dados otimizada. A interface foi cuidadosamente elaborada para garantir a usabilidade, com gráficos e indicadores que destacam as informações mais relevantes. A hierarquia de dados foi estabelecida para permitir que os usuários navegassem desde uma visão geral até detalhes específicos, facilitando a análise e o apoio à tomada de decisão. A ferramenta foi projetada para ser uma fonte confiável de inteligência de negócios, contribuindo para a eficiência operacional e estratégica da Bruning Tecnometal.
-
-<p class="sp"></p>
-
-![](/assets/img/4YEImxqpCjt6qjSxok51P1YSqU.png)
-
-*[Página dashboard completa]*
+| Visão geral | Informação |
+| --- | --- |
+| Cliente | Bruning Tecnometal, atendida pelo SESI-RS |
+| Escopo | Tela de entrada, três abas de dashboard, filtros e guia de cores e gráficos |
+| Dados nas imagens | Números alterados para valores fictícios |
 
 <!-- secao -->
 
-## Conclusão
+## Como o projeto começou
 
-O Dashboard Bruning é uma ferramenta essencial para a gestão estratégica da empresa, proporcionando uma visão clara e em tempo real do desempenho. Ao focar na usabilidade e na hierarquia de dados, o projeto entregou uma solução que capacita os tomadores de decisão a agir com mais agilidade e precisão. Este projeto demonstra a capacidade de transformar dados brutos em insights valiosos, impulsionando a eficiência e a competitividade da Bruning Tecnometal no mercado.
+As necessidades foram levantadas num PBB (Product Backlog Building). Dali saíram pontos que guiaram o design: acesso restrito com login, três perfis de usuário com visões diferentes, envio de dados por planilha padrão e a opção de gerar um PDF do painel.
+
+<p class="sp"></p>
+
+## O que eu fiz
+
+1. **Três abas por assunto:** separei os dados em Pessoal (idade, sexo, gênero), Profissional (anos de casa e satisfação com o trabalho) e Saúde (IMC, gestantes, peso, tabagismo e saúde bucal), para cada pessoa ir direto ao que precisa. <span class="lsp"></span>
+2. **Números grandes no topo:** os indicadores que respondem perguntas rápidas, como a média de idade ou o IMC médio, ficam em cards grandes. Os gráficos de distribuição ficam ao lado, para quem quer o detalhe. <span class="lsp"></span>
+3. **Filtros iguais em todas as abas:** métrica e período ficam sempre no mesmo lugar, então trocar de aba não muda a forma de filtrar. <span class="lsp"></span>
+4. **Entrada por perfil:** a tela inicial separa o acesso da empresa e do SESI-RS, porque cada um vê os dados com um objetivo diferente. <span class="lsp"></span>
+5. **Guia para o Power BI:** defini as cores e os modelos de gráfico para o painel ser montado no Power BI mantendo o layout.
+
+<!-- secao -->
+
+## Aprendizados
+
+Num dashboard, o mais difícil é escolher o que fica de fora. Organizar por pergunta, e não por planilha, deixou o painel mais curto e mais útil para quem decide.

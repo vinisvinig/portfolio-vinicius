@@ -1,92 +1,60 @@
 ---
-titulo: E-mail Marketing
-descricao: Campanhas de e-mail marketing que convertem leads e impulsionam resultados
-rotulo: EMMK
+titulo: E-mail Marketing SESI
+descricao: E-mails e landing pages de campanhas, desenhados e montados no RD Station.
+rotulo: E-mail Marketing
 destaque: nao
-rascunho: sim
-ordem: 100
-imagem1: AhaoJQz9BClowIhH5IUfZGpb7Q.png
-imagem1_alt: Capa emails marketing, bojack horseman deitado em uma boia na piscina com a legenda de promoção escrito "60% off"
-imagem2: aMoQanbf9QFpW0g4pbyJsDRpU5g.png
-imagem3: E4BNNmXCZGjbh1eIpLCl9Pg86c.jpg
-imagem4: 2S5L5jTKm8qXIUhJD3ELilFjKq4.jpg
-imagem5: D6nhYypeVJeKmdltiwJcqJAAN0.jpg
+rascunho: nao
+ordem: 13
+imagem1: aMoQanbf9QFpW0g4pbyJsDRpU5g.png
+imagem1_alt: Dois e-mails da campanha Vem Comigo com fotos de gatos e cupom de desconto
+imagem2: 2S5L5jTKm8qXIUhJD3ELilFjKq4.jpg
+imagem2_alt: Landing page da campanha Vem Comigo com o cupom de desconto e o botão para os cursos
+imagem3: 9ERV3iX03emvs8DXNDXCOK8m65o.png
+imagem3_alt: E-mail de aniversário de 76 anos do SESI com cupom de 15% de desconto
+imagem3_pos: 50% 0%
 ---
 
-## Introdução
+## Resumo
 
-E-mail Marketing foca na criação e execução de campanhas estratégicas desenhadas para converter leads e fortalecer o relacionamento com o cliente. A expertise abrange desde a concepção visual e textual até a segmentação de público e análise de métricas, garantindo que cada comunicação seja relevante e eficaz. O objetivo é transformar o e-mail em uma ferramenta poderosa de vendas e engajamento, alinhada aos objetivos de negócio e às melhores práticas do mercado.
+**Problema:** o SESI-RS tinha uma base grande de contatos que tinham parado de abrir os e-mails, e campanhas de cursos e eventos que precisavam de cliques, não só de aberturas.
 
-<!-- secao -->
+**O que fiz:** desenhei e montei no RD Station os e-mails e as landing pages das campanhas, desde a recuperação de contatos inativos até as campanhas de datas e de cursos.
 
-### Campanha: Recuperação de leads desengajados
+**Resultado:** a campanha de recuperação foi enviada para mais de 47 mil contatos inativos e teve 8,43% de abertura, segundo o relatório do RD Station da época.
 
-#### E-mail marketing
+<p class="sp0"></p>
 
-Utilizando imagens de afeto como cães e gatos os usuários tendem a se comover e voltar a serem leads aquecidos.
-
-![](/assets/img/aMoQanbf9QFpW0g4pbyJsDRpU5g.png)
-
-*[imagens de exemplo e-mails de recuperação]*
-
-![](/assets/img/E4BNNmXCZGjbh1eIpLCl9Pg86c.jpg)
-
-*[imagem de resultado do e-mails de recuperação]*
-
-Mais de 40.000 leads desengajados foram impactados fazendo com que 8% voltasse a engajar com nossos e-mails. Revertendo o que antes era considerado perda total, transformou-se em novas oportunidades de conversão.
-
-<p class="sp"></p>
-
-#### Landing Page
-
-Com um cupom de promoção e botão de direcionamento para comprar os cursos ofertados.
-
-![](/assets/img/2S5L5jTKm8qXIUhJD3ELilFjKq4.jpg)
-
-*[imagem de exemplo landing page de recuperação]*
-
-<p class="sp"></p>
-
-### Campanha: Eventos Promocionais
-
-#### E-mail marketing
-
-Foram desenvolvidos diversos e-mails promocionais com foco em cursos, eventos e cupons de desconto nos serviços oferecidos. O objetivo central sempre foi maximizar a taxa de cliques e, naturalmente, o número de aberturas.
-
-![](/assets/img/9ERV3iX03emvs8DXNDXCOK8m65o.png)
-
-*[imagem de exemplo e-mail de aniversário]*
-
-![](/assets/img/w6VoFPS0rBhrVCOWVdZZC1iE.png)
-
-*[imagem de resultado do e-mail de aniversário]*
-
-<p class="sp"></p>
-
-A utilização de Gifs ajuda a engajar os leads, resultando em mais cliques.
-
-![](/assets/img/D6nhYypeVJeKmdltiwJcqJAAN0.jpg)
-
-*[imagem de exemplo e-mail de promocional]*
-
-![](/assets/img/ycgnz6T2s7TqbBRUd5OgJjHSFs.jpg)
-
-*[imagem de resultado do e-mail promocional]*
-
-<p class="sp"></p>
-
-## Desafio
-
-O principal desafio no e-mail marketing é se destacar em caixas de entrada saturadas, garantindo que as mensagens sejam abertas, lidas e, mais importante, que gerem a ação desejada. Isso envolve a superação de obstáculos como baixas taxas de abertura, altas taxas de rejeição e a necessidade de criar conteúdo que ressoe com diferentes segmentos de público. Além disso, é fundamental manter-se atualizado com as constantes mudanças nas políticas de privacidade e nas tecnologias de entrega de e-mail para assegurar a eficácia das campanhas.
-
-<p class="sp"></p>
-
-## Solução
-
-A solução para campanhas de e-mail marketing eficazes reside em uma abordagem multifacetada que combina design atraente, copywriting persuasivo e segmentação inteligente. O processo inclui a criação de templates responsivos, a personalização de conteúdo com base no comportamento do usuário, a automação de fluxos de e-mail e a realização de testes A/B para otimização contínua. A análise de dados de performance é crucial para refinar as estratégias, garantindo que os e-mails não apenas cheguem ao destino, mas que também engajem o público e gerem conversões significativas.
+| Visão geral | Informação |
+| --- | --- |
+| Minha função | Design e montagem dos e-mails e das landing pages no RD Station |
+| Escopo | E-mails de recuperação, e-mails promocionais, e-mails de datas e landing pages com cupom |
 
 <!-- secao -->
 
-## Conclusão
+## Recuperação de contatos inativos
 
-As campanhas de e-mail marketing bem-sucedidas são um pilar fundamental para qualquer estratégia de marketing digital. Ao focar na relevância, personalização e otimização contínua, é possível construir um canal de comunicação direto e altamente eficaz com o público. Este projeto demonstra a capacidade de criar e gerenciar campanhas que não apenas convertem leads, mas também constroem relacionamentos duradouros e impulsionam o crescimento do negócio.
+A campanha Vem Comigo foi pensada para quem tinha parado de abrir os e-mails do SESI. Usei fotos de gatos com expressões exageradas, que chamam atenção na caixa de entrada, e um texto curto que leva direto para um cupom de 100% de desconto em cursos.
+
+O e-mail leva a uma landing page simples, com o cupom em destaque e um botão para os cursos, sem nenhum formulário no caminho.
+
+<p class="sp"></p>
+
+## Campanhas de datas e de cursos
+
+Para as campanhas de cursos e de datas, como o aniversário de 76 anos do SESI, montei e-mails longos em blocos: uma chamada principal, um bloco por curso ou benefício e um botão claro em cada bloco. Usei GIFs em alguns e-mails para chamar atenção para a chamada principal.
+
+<!-- secao -->
+
+## Resultados
+
+- **Recuperação:** mais de 47 mil e-mails enviados para contatos inativos, com 8,43% de abertura e 1,93% de cliques únicos. <span class="lsp"></span>
+- **Aniversário de 76 anos:** mais de 32 mil e-mails enviados, com 20,48% de abertura. <span class="lsp"></span>
+- **Cursos pagos:** mais de 34 mil e-mails enviados, com 19,65% de abertura.
+
+Números do relatório do RD Station de cada campanha. As de aniversário e de cursos pagos foram enviadas em julho de 2022.
+
+<p class="sp"></p>
+
+## Aprendizados
+
+Num e-mail para quem parou de abrir, o primeiro segundo decide tudo. Uma imagem que surpreende e uma oferta clara funcionaram melhor do que explicar muito.

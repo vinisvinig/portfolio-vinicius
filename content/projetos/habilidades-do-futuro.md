@@ -1,35 +1,51 @@
 ---
 titulo: Habilidades do Futuro
-descricao: Redesign completo da landing page das Habilidades do Futuro com foco em conversão e usabilidade
+descricao: Landing page de uma série de cursos e de um e-book, desenhada e desenvolvida no RD Station.
 rotulo: Landing Page
 destaque: nao
-rascunho: sim
-ordem: 97
-imagem1: ci6Uy7EG9hzaFkx3q9tG9KF89kQ.png
-imagem1_alt: Landing Page Habilidades do Futuro 2025
-imagem2: cHofmGxWrSHm2NoQsAyZKn5MMc.png
+rascunho: nao
+ordem: 12
+imagem1: cHofmGxWrSHm2NoQsAyZKn5MMc.png
+imagem1_alt: Topo da landing page Série As Habilidades do Futuro 2025, do Sistema FIERGS
+imagem1_pos: 78% 50%
+imagem2: ci6Uy7EG9hzaFkx3q9tG9KF89kQ.png
+imagem2_alt: Ilustração da página com um drone, uma turbina eólica e painéis solares
 imagem3: eBPd2yQrzNxCdncRSsYvQETvbM.png
-imagem5: yoATHI89vVdhEEelb9HLIW9ktOw.png
+imagem3_alt: Lista de habilidades com os cursos de cada uma em cards
+imagem3_pos: 50% 0%
+imagem4: yoATHI89vVdhEEelb9HLIW9ktOw.png
+imagem4_alt: Formulário para receber o e-book As Habilidades do Futuro
+imagem4_pos: 20% 50%
 ---
 
-## Introdução
+## Resumo
 
-O projeto envolveu o redesign completo da landing page "Habilidades do Futuro" do SESI, com o objetivo principal de otimizar a conversão e a usabilidade. A iniciativa visava modernizar a apresentação do conteúdo e melhorar a experiência do usuário, especialmente em dispositivos móveis. O foco era promover de forma eficiente um e-book exclusivo, destacando as habilidades essenciais para os profissionais da nova década, conforme estabelecido pelo Fórum Econômico Mundial.
+**Problema:** o SESI-RS tinha cursos EAD ligados às habilidades que o Fórum Econômico Mundial aponta como as mais importantes até 2030, mas eles estavam espalhados. A página precisava apresentar a série e captar contatos com um e-book.
+
+**O que fiz:** desenhei e desenvolvi a landing page no RD Station, com as 10 habilidades, os cursos de cada uma e o formulário do e-book.
+
+**Status:** a página segue no ar [[1]](https://conteudos.sesirs.org.br/habilidades-do-futuro).
+
+<p class="sp0"></p>
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | 2025 |
+| Minha função | Product Designer: design e desenvolvimento da página no RD Station |
+| Escopo | Estrutura da página, cards de cursos por habilidade, formulário do e-book e versão para celular |
+| Status | No ar [[1]](https://conteudos.sesirs.org.br/habilidades-do-futuro) |
 
 <!-- secao -->
 
-## Desafio
+## O que eu fiz
 
-O principal desafio foi transformar uma landing page existente em uma plataforma moderna e altamente eficaz, capaz de engajar o público-alvo e impulsionar as conversões do e-book. Isso exigiu a criação de um layout responsivo e otimizado para diversos dispositivos, garantindo que a experiência do usuário fosse impecável em qualquer tela. Além disso, era fundamental alinhar o design com as novas demandas sociais e as perspectivas de trabalho, comunicando de forma clara a importância das "habilidades do futuro" (soft skills) para a sociedade contemporânea.
-
-<p class="sp"></p>
-
-## Solução
-
-A solução implementada foi um redesign abrangente da landing page, resultando em um layout moderno, responsivo e otimizado para dispositivos móveis. A nova estrutura visual e de conteúdo foi cuidadosamente planejada para melhorar a experiência do usuário e facilitar a navegação, tornando a página mais atraente e intuitiva. O foco na conversão foi alcançado através de elementos de design estratégicos e uma comunicação clara sobre os benefícios do e-book, promovendo as habilidades do futuro de forma eficiente e alinhada com as tendências do mercado de trabalho.
+1. **Uma habilidade por bloco:** organizei a página nas 10 habilidades do relatório Future of Jobs 2025, do Fórum Econômico Mundial, como Inteligência Artificial e Big Data, Criatividade e Pensamento Analítico. Cada bloco mostra os cursos EAD do SESI-RS ligados àquela habilidade. <span class="lsp"></span>
+2. **Cards de curso iguais em toda a página:** o mesmo card se repete em todos os blocos, para que a pessoa compare os cursos sem reaprender a leitura a cada seção. <span class="lsp"></span>
+3. **E-book no fim da página:** o formulário pede só e-mail, nome e, de forma opcional, a profissão, para não afastar quem só quer o material. <span class="lsp"></span>
+4. **Desenvolvimento no RD Station:** montei a página na ferramenta, com ajustes em código onde o editor padrão não chegava, e cuidei da versão para celular.
 
 <!-- secao -->
 
-## Conclusão
+## Aprendizados
 
-O redesign da Landing Page "Habilidades do Futuro" do SESI resultou em uma plataforma digital mais engajadora e eficaz. A otimização para conversão e a usabilidade aprimorada garantem que o conteúdo sobre as habilidades do futuro seja acessível e impactante para um público mais amplo. Este projeto demonstra a capacidade de transformar um recurso digital em uma ferramenta poderosa para educação e desenvolvimento profissional, alinhando-se com as necessidades do mercado e as expectativas dos usuários.
+Uma página com muitos cursos corre o risco de virar um catálogo cansativo. Agrupar por habilidade deu um motivo para a pessoa continuar rolando: ela procura a habilidade que quer desenvolver e encontra os cursos ali.
