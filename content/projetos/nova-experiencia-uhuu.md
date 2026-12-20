@@ -90,7 +90,7 @@ Planejei os testes com usuários e escrevi o roteiro, com perguntas extras da PO
 
 Antes de desenhar, revisei o design anterior, feito por outro designer cerca de três anos antes (análise de UX/UI em abril e análise crítica em junho) e acompanhei presencialmente os times de Operação, por 3h30, e de Relacionamento, por 2h.
 
-A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o Lorenzo, PO do Contas com experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.
+A área de perfil do usuário faz parte do site, mas pertence ao projeto Contas. Comecei os layouts, e o PO do Contas, que tem experiência em design, finalizou as telas seguindo o design system. Eu revisei e aprovei a versão final.
 
 As decisões de negócio, como aprovar o combo automático, ficam com as áreas da Uhuu. Meu papel foi gerar as evidências para essa decisão.
 

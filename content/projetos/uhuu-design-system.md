@@ -63,6 +63,8 @@ Como tudo segue o mesmo padrão, o desenvolvimento também pode levar as telas e
 
 Não medi o tempo de forma controlada. Os números abaixo são minha estimativa, comparando com projetos anteriores.
 
+- **Escala:** cerca de 1.000 componentes e variantes no primeiro mês, feitos à mão, e mais de 2.600 hoje, já com apoio de IA. <span class="lgap"></span>
+
 - **Protótipos novos:** de 50% a 60% mais rápidos. Projetos que levavam meses passaram a levar semanas. <span class="lgap"></span>
 
 - **Redesigns:** ainda mais rápidos, porque a estrutura e os dados já existem. Na confirmação de compra, a IA gerou cerca de 90% das telas a partir de uma referência por plataforma. <span class="lgap"></span>

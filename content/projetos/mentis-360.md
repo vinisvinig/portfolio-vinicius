@@ -15,13 +15,13 @@ imagem5: 76r0Lvc7PFsx6lu2Sbdzv3EmZ4.png
 
 ## Resumo
 
-**Papel:** liderei o UX, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional.
+**Papel:** entrei como estagiário e assumi o UX do projeto, da proposta que venceu um edital de R$ 1 milhão até a entrega ao SESI Nacional. No caminho, fui promovido a Product Designer.
 
 **O que fiz:** jornadas, resultados individuais, dashboards e calculadora de ROI, com acompanhamento da implementação junto a 5 a 7 desenvolvedores.
 
 **Resultado:** validado com ~300 trabalhadores da Fruki. Consolidado em 2024 como solução nacional do SESI Viva+, plataforma com 2,5 mi de trabalhadores, e em uso em vários estados.
 
-**Liderei a frente de Product Design do Mentis360 e estruturei a experiência final da plataforma do início ao fim. Estou no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. Fui o responsável por UX durante todo o desenvolvimento, das jornadas aos módulos centrais, até a entrega.**
+**Liderei a frente de Product Design do Mentis360 e estruturei a experiência final da plataforma do início ao fim. Entrei no projeto como estagiário, desde a proposta que venceu um edital de R$ 1 milhão, e assumi o UX. Em janeiro de 2023 fui promovido a Product Designer. Fui o responsável por UX durante todo o desenvolvimento, das jornadas aos módulos centrais, até a entrega.**
 
 **Transformei regras clínicas, necessidades de gestão e requisitos institucionais em um produto com diferentes experiências: uma jornada voluntária para trabalhadores, dashboards corporativos com indicadores por setor, um painel administrativo para gestão da plataforma e uma Calculadora de ROI voltada à tomada de decisão.**
 
@@ -46,7 +46,7 @@ imagem5: 76r0Lvc7PFsx6lu2Sbdzv3EmZ4.png
 
 O projeto Mentis360 foi iniciado institucionalmente em 2022, em parceria entre o SESI-RS e o Departamento Nacional. A solução foi criada para apoiar empresas no mapeamento da saúde mental de seus trabalhadores e na definição de ações preventivas. O produto precisava conciliar dois objetivos: oferecer ao trabalhador uma avaliação individual com orientações de cuidado e entregar à empresa indicadores agregados que apoiassem decisões organizacionais.
 
-Entrei no projeto desde o início e participei da proposta que venceu um edital de R$ 1 milhão. A proposta incluía um protótipo conceitual de alta fidelidade, mas ele não estabelecia a arquitetura final e não foi usado como base da solução implementada.
+Entrei no projeto como estagiário, desde o início, e participei da proposta que venceu um edital de R$ 1 milhão. Assumi o UX do projeto e, em janeiro de 2023, fui promovido a Product Designer. A proposta incluía um protótipo conceitual de alta fidelidade, mas ele não estabelecia a arquitetura final e não foi usado como base da solução implementada.
 
 Estruturei a experiência final a partir das premissas do projeto e dos alinhamentos com especialistas. O trabalho também incluiu necessidades que não estavam detalhadas no escopo inicial.
 

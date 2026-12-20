@@ -125,7 +125,7 @@ Além da tela inicial, projetei todos os fluxos adjacentes para garantir uma exp
 
 - **Recuperação de Senha:** Fluxo dedicado, com feedback visual claro e redução de passos. <span class="lgap"></span>
 
-- **Perfil do Usuário:** Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o Lorenzo, PO do projeto e com experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. <span class="lgap"></span>
+- **Perfil do Usuário:** Gestão centralizada de dados, campos editáveis pelo usuário (modelo Spotify com ID fixo), link para suporte em campos restritos (CPF, data de nascimento), e fluxo de exclusão de conta em conformidade com a LGPD. Comecei os layouts do perfil; o PO do projeto, que tem experiência em design, finalizou as telas seguindo o design system, e eu revisei e aprovei. <span class="lgap"></span>
 
 - **Créditos:** a área de créditos da Uhuu ganhou hierarquia da informação mais clara, melhor usabilidade e a identidade visual nova. É uma melhoria de interface, sem impacto esperado em métricas. <span class="lgap"></span>
 
