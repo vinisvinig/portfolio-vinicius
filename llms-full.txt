@@ -1199,7 +1199,7 @@ Para pedir o crédito, a empresa informa CNPJ, nota fiscal, serviço contratado 
 2. **Landing page:** estruturei a página em poucos blocos: o que é o programa, como funciona em 3 passos, quais serviços geram crédito e onde usar. O formulário de adesão fica no meio da página, com campos agrupados por assunto. 
 3. **Formulário pensado para quem tem a nota na mão:** a nota fiscal pode ser informada pela chave de acesso ou pelos dados da DPS, porque cada empresa recebe a nota de um jeito. A pergunta "já quer informar onde usar o cashback?" deixa essa escolha para depois, sem travar o pedido. 
 4. **E-mails de retorno:** desenhei os e-mails que a empresa recebe em cada situação, como nota fiscal recusada, pedido duplicado, prazo expirando e empresa não elegível. 
-5. **Painel administrativo:** desenhei o perfil Administrador: a lista de adesões com busca e filtros por serviço e status, a carteira de vouchers de cada empresa com saldo e extrato e a auditoria, que registra quem aprovou, reprovou ou usou crédito, e quando. 
+5. **Painel administrativo:** desenhei o perfil Administrador: a lista de adesões com busca e filtros por serviço e status e a auditoria, que registra quem aprovou, reprovou ou usou crédito, e quando. 
 6. **Fechamento:** depois da ajuda da segunda UX, fiquei sozinho no projeto. Desenhei a jornada de estorno e ajustei os perfis Administrador e Assistente Técnico para o que os stakeholders pediram.
 
 ## Painel por dentro
