@@ -107,3 +107,10 @@ de confirmação para vini.girardi14@gmail.com: é só clicar em "Activate" uma 
 - `sitemap.xml` (com data dos artigos), `robots.txt`, `llms.txt` (resumo do site para IAs) e `llms-full.txt` (texto completo de projetos e artigos).
 - Ícones: favicon claro/escuro, `apple-touch-icon` (iPhone) e `site.webmanifest` com ícones 192/512 (Android).
 - robots.txt e llms.txt só valem na raiz de um domínio: funcionam de verdade depois do domínio próprio.
+
+## Cases em rascunho
+
+Os 10 cases que estavam em rascunho no Framer (o Ortiz já foi publicado) estão em `content/projetos/` com `rascunho: sim`.
+Com isso o build não gera página, não lista em Projetos nem na home e não põe no sitemap.
+Para publicar um, troque para `rascunho: nao` (e ajuste `ordem` e `destaque` se quiser).
+Atenção: o repositório é público, então esses textos e imagens podem ser lidos por quem abrir o repositório no GitHub.
