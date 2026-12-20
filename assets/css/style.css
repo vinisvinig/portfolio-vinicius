@@ -163,6 +163,9 @@ main{min-height:100vh;padding-bottom:180px}
 .form.shake{animation:shake .4s}
 .form-msg{grid-column:1/-1;text-align:center;font-size:20px}
 .form-msg:empty{display:none}
+.form.ok .form-msg{color:var(--accent)}
+.form.err .form-msg{color:#b4232c}
+.form.err .form-msg a{color:inherit;text-decoration:underline}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
 /* Cards de post */
@@ -319,13 +322,13 @@ main{min-height:100vh;padding-bottom:180px}
   .wrap{width:calc(100% - 48px)}
   .page-head{padding-top:234px}
   .page-head h1{font-size:32px;margin-top:64px}
-  .hero{height:auto;min-height:0;max-height:none;padding:290px 0 200px;flex-direction:column;justify-content:flex-start}
+  .hero{height:auto;min-height:0;max-height:none;padding:clamp(170px,34vh,250px) 0 200px;flex-direction:column;justify-content:flex-start}
   .hero-in{margin-top:0;width:calc(100% - 48px)}
   .hero h1{font-size:32px}
   .hero .doodle{display:none}
-  .hero .sts{position:relative;height:260px;width:100%;margin-top:60px}
-  .hero .st1{left:calc(50% - 106px);top:143px}
-  .hero .st2{left:calc(50% - 1px);top:48px}
+  .hero .sts{position:relative;height:240px;width:100%;margin-top:40px}
+  .hero .st1{left:calc(50% - 106px);top:100px}
+  .hero .st2{left:calc(50% - 1px);top:20px}
   .home-sec{padding-top:120px}
   #projetos{padding-top:186px}
   #projetos .pcards{margin-top:110px}

@@ -344,14 +344,6 @@
   }
 
   /* ---------- Formulário de contato ---------- */
-  if (/[?&]enviado=1/.test(location.search)) {
-    document.querySelectorAll(".form").forEach(function (form) {
-      var m = form.querySelector(".form-msg"), b = form.querySelector("button");
-      if (m) m.textContent = "Obrigado! Recebi tua mensagem e respondo em breve.";
-      if (b) b.textContent = "Enviado ✓";
-    });
-    history.replaceState(null, "", location.pathname + location.hash);
-  }
   document.querySelectorAll(".form").forEach(function (form) {
     var msg = form.querySelector(".form-msg");
     var btn = form.querySelector("button");
@@ -363,12 +355,28 @@
         msg.textContent = "Preencha nome, e-mail válido e mensagem.";
         return;
       }
-      /* Envio normal (sem ajax): o FormSubmit volta para esta página com ?enviado=1.
-         O envio por ajax ficava preso em "Enviando..." quando o FormSubmit não respondia. */
-      btn.disabled = true; btn.textContent = "Enviando...";
-      var next = form.querySelector('[name="_next"]');
-      if (next) next.value = location.href.split("#")[0].split("?")[0] + "?enviado=1#contato";
-      HTMLFormElement.prototype.submit.call(form);
+      /* Envio por ajax (formsubmit.co/ajax/): a pessoa continua no portfólio.
+         Antes travava em "Enviando..." porque o formulário ainda não estava ativado no FormSubmit
+         e o ajax não respondia. Agora tem limite de 15 s e mensagem de erro com o e-mail. */
+      btn.disabled = true; btn.textContent = "Enviando..."; msg.textContent = ""; form.classList.remove("ok", "err");
+      var mail = form.action.split("/").pop();
+      var ctrl = "AbortController" in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      var data = new FormData(form); data.delete("_next");
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST", headers: { Accept: "application/json" }, body: data, signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        clearTimeout(timer);
+        if (String(j.success) !== "true") throw new Error(j.message || "falhou");
+        form.reset(); form.classList.add("ok");
+        btn.textContent = "Enviado ✓";
+        msg.textContent = "Obrigado! Recebi tua mensagem e respondo em breve.";
+        setTimeout(function () { btn.disabled = false; btn.textContent = "Enviar"; form.classList.remove("ok"); }, 6000);
+      }).catch(function () {
+        clearTimeout(timer);
+        form.classList.add("err"); btn.disabled = false; btn.textContent = "Tentar de novo";
+        msg.innerHTML = 'Não consegui enviar agora. Tenta de novo ou escreve direto para <a href="mailto:' + mail + '">' + mail + "</a>.";
+      });
     });
     window.addEventListener("pageshow", function () { btn.disabled = false; if (btn.textContent === "Enviando...") btn.textContent = "Enviar"; });
   });

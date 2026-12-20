@@ -430,7 +430,6 @@ def contact_form():
 <input type="hidden" name="_subject" value="Nova mensagem pelo portfólio">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <input type="text" name="nome" placeholder="Seu Nome" required aria-label="Seu nome">
 <input type="email" name="email" placeholder="Endereço de E-mail" required aria-label="Seu e-mail">
