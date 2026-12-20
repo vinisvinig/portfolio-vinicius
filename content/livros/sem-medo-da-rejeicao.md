@@ -3,7 +3,7 @@ titulo: Sem medo da rejeição
 autor: Jia Jiang
 categorias: Comportamento e comunicação, Criatividade e carreira
 ordem: 13
-capa: uGVSDGWvfjXARdDxLMwjQCpXpo.jpg
+capa: capa-br-sem-medo-da-rejeicao.jpg
 link_amazon: https://link.amazon/B0iJjK4wD
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7523761632964100096/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7523761632964100096

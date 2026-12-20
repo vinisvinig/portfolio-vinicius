@@ -3,7 +3,7 @@ titulo: Sprint
 autor: Jake Knapp, com John Zeratsky e Braden Kowitz
 categorias: UX e Design, Negócios e estratégia
 ordem: 2
-capa: AC7GtkmtCzUrI7g5LNzvyxkYFk.jpg
+capa: capa-br-sprint.jpg
 link_amazon: https://link.amazon/B05LxfwVc
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7530422549109874688/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7530422549109874688

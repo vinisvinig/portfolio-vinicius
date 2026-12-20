@@ -3,7 +3,7 @@ titulo: O teste da mãe (The Mom Test)
 autor: Rob Fitzpatrick
 categorias: UX e Design, Negócios e estratégia
 ordem: 6
-capa: M95b3UT3R824OvRRiQVGu7KYCHg.jpg
+capa: capa-br-o-teste-da-mae.jpg
 link_amazon: https://link.amazon/B0hg57EBP
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7520922432447074304/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7520922432447074304

@@ -3,7 +3,7 @@ titulo: A vaca roxa
 autor: Seth Godin
 categorias: Negócios e estratégia, Criatividade e carreira
 ordem: 12
-capa: AK7NGAWQOq9kQkHiTYUoiQAMK34.jpg
+capa: capa-br-a-vaca-roxa.jpg
 link_amazon: https://link.amazon/B0hV1YRdz
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7526778357661900800/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7526778357661900800
