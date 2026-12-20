@@ -19,6 +19,13 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 - [Meu SESI RS](https://viniciusgirardi.com.br/meu-sesi-rs/): Pesquisa em campo com 300+ alunos e 500+ downloads no lançamento.
 - [Mentis360](https://viniciusgirardi.com.br/mentis-360/): Liderança de Product Design em uma plataforma nacional de saúde mental no trabalho.
 - [Catálogo Digital](https://viniciusgirardi.com.br/catalogo-digital/): Uma seleção completa de cursos, serviços e soluções do sistema FIERGS.
+- [Cashback SESI](https://viniciusgirardi.com.br/cashback-sesi/): Landing page e painel administrativo de um programa que devolve crédito à indústria.
+- [Dashboard Bruning](https://viniciusgirardi.com.br/dashboard-bruning/): Painel de saúde e perfil dos trabalhadores de uma indústria, em três abas.
+- [Liga Esportiva SESI](https://viniciusgirardi.com.br/liga-esportiva-sesi/): Landing pages de inscrição de um projeto social de esporte em 5 cidades do RS.
+- [Selo SESI-RS + GPTW](https://viniciusgirardi.com.br/selo-sesi-gptw/): Login, questionário e resultado da área das empresas no selo de boas práticas em saúde.
+- [Habilidades do Futuro](https://viniciusgirardi.com.br/habilidades-do-futuro/): Landing page de uma série de cursos e de um e-book, desenhada e desenvolvida no RD Station.
+- [E-mail Marketing SESI](https://viniciusgirardi.com.br/e-mail-marketing/): E-mails e landing pages de campanhas, desenhados e montados no RD Station.
+- [Rede Alerta](https://viniciusgirardi.com.br/rede-alerta/): Design Sprint de um app para reportar ocorrências em emergências climáticas.
 - [Ortiz](https://viniciusgirardi.com.br/ortiz/): Solução rápida e de baixo custo para atrair clientes para reformas de telhado e calhas.
 
 ## Artigos

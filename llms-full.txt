@@ -1164,6 +1164,296 @@ O Catálogo Digital da FIERGS representa um avanço significativo na forma como 
 - Melhor entendimento dos serviços ofertados por parte dos clientes.
 - Interface mais limpa, responsiva e compatível com diferentes dispositivos.
 
+## Projeto: Cashback SESI
+
+URL: https://viniciusgirardi.com.br/cashback-sesi/
+
+Landing page e painel administrativo de um programa que devolve crédito à indústria.
+
+## Resumo
+
+**Problema:** o SESI-RS queria transformar parte do que a indústria investe em saúde e segurança do trabalho em crédito para novos serviços. Faltava o lugar onde a empresa pede esse crédito e a ferramenta onde a equipe do SESI valida cada pedido.
+
+**O que fiz:** fui o designer do produto. Levantei os requisitos com os stakeholders junto com a QA/PO e o desenvolvedor e desenhei a landing page com o formulário de adesão, os e-mails e o painel administrativo. Uma UX que entrou no fim do projeto desenhou a primeira jornada do perfil Assistente Técnico, o que cortou o prazo pela metade.
+
+**Resultado:** entregamos no prazo e o programa foi lançado pelo Sistema FIERGS em 03/02/2026. A solicitação de crédito é feita pela página oficial [[1]](https://www.fiergs.org.br/noticia/sistema-fiergs-lanca-programa-de-cashback-para-servicos-de-saude-e-seguranca-do-trabalho-do) [[2]](https://programacashback.sesirs.org.br/).
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | Minha última entrega no SESI-RS, lançada em 03/02/2026 |
+| Minha função | Product Designer responsável pelo produto |
+| Time | Eu, QA/PO, desenvolvedores e, no fim, uma segunda UX no perfil Assistente Técnico |
+| Usuários | Empresas que contratam serviços do SESI-RS e a equipe interna que valida os pedidos |
+| Escopo | Landing page, formulário de adesão, e-mails de retorno, painel de adesões, estorno, carteira de vouchers e auditoria |
+| Status | Lançado em 03/02/2026 [[1]](https://www.fiergs.org.br/noticia/sistema-fiergs-lanca-programa-de-cashback-para-servicos-de-saude-e-seguranca-do-trabalho-do) |
+
+## Como o programa funciona
+
+A indústria contrata um serviço elegível do SESI-RS, como vacinação contra a gripe, programa nutricional em grupo ou gestão de academia corporativa. Parte desse valor volta como crédito, que pode ser usado em outros serviços de saúde e segurança. No lançamento, eram R$ 19 por dose de vacina, 15% no programa nutricional e 10% na gestão de academias [[1]](https://www.fiergs.org.br/noticia/sistema-fiergs-lanca-programa-de-cashback-para-servicos-de-saude-e-seguranca-do-trabalho-do).
+
+Para pedir o crédito, a empresa informa CNPJ, nota fiscal, serviço contratado e os dados de quem está fazendo o pedido. A equipe do SESI confere e valida cada solicitação.
+
+## O que eu fiz
+
+1. **Requisitos:** com a QA/PO e o desenvolvedor, conversei com os stakeholders e partimos das personas, dos fluxos e das necessidades que a área já tinha mapeado. O que era e o que não era escopo ficou definido antes do design. 
+2. **Landing page:** estruturei a página em poucos blocos: o que é o programa, como funciona em 3 passos, quais serviços geram crédito e onde usar. O formulário de adesão fica no meio da página, com campos agrupados por assunto. 
+3. **Formulário pensado para quem tem a nota na mão:** a nota fiscal pode ser informada pela chave de acesso ou pelos dados da DPS, porque cada empresa recebe a nota de um jeito. A pergunta "já quer informar onde usar o cashback?" deixa essa escolha para depois, sem travar o pedido. 
+4. **E-mails de retorno:** desenhei os e-mails que a empresa recebe em cada situação, como nota fiscal recusada, pedido duplicado, prazo expirando e empresa não elegível. 
+5. **Painel administrativo:** desenhei o perfil Administrador: a lista de adesões com busca e filtros por serviço e status, a carteira de vouchers de cada empresa com saldo e extrato e a auditoria, que registra quem aprovou, reprovou ou usou crédito, e quando. 
+6. **Fechamento:** depois da ajuda da segunda UX, fiquei sozinho no projeto. Desenhei a jornada de estorno e ajustei os perfis Administrador e Assistente Técnico para o que os stakeholders pediram.
+
+## Painel por dentro
+
+A auditoria mostra todo o histórico de ações do sistema, separado por aprovações, consumo de cashback, gerenciamento e acesso. Isso dá segurança para uma operação que mexe com dinheiro.
+
+![Tela de auditoria com o histórico de aprovações, reprovações e consumo de crédito](https://viniciusgirardi.com.br/assets/img/cashback-sesi-admin-auditoria.jpg)
+
+*[Auditoria: histórico completo de ações. Dados fictícios.]*
+
+## Resultados
+
+Foi a minha última entrega no SESI-RS, feita no prazo. O programa está no ar desde 03/02/2026, com crédito liberado para contratações feitas desde 01/01/2026 [[1]](https://www.fiergs.org.br/noticia/sistema-fiergs-lanca-programa-de-cashback-para-servicos-de-saude-e-seguranca-do-trabalho-do). O número de empresas que aderiram ainda não foi divulgado.
+
+## Aprendizados
+
+Desenhar a página pública e o painel interno ao mesmo tempo me ajudou a ver o pedido dos dois lados. Cada campo que a empresa preenche precisa ajudar quem valida do outro lado, e cada motivo de recusa no painel precisa virar um e-mail que a empresa entenda.
+
+## Projeto: Dashboard Bruning
+
+URL: https://viniciusgirardi.com.br/dashboard-bruning/
+
+Painel de saúde e perfil dos trabalhadores de uma indústria, em três abas.
+
+## Resumo
+
+**Problema:** o SESI-RS coletava dados de saúde e de perfil dos trabalhadores da Bruning Tecnometal, uma indústria metalmecânica de Panambi, mas esses dados chegavam em planilhas. A empresa e o SESI precisavam de uma forma rápida de enxergar o todo e decidir onde agir.
+
+**O que fiz:** desenhei o dashboard em três abas (Pessoal, Profissional e Saúde), com filtros por métrica e período, a tela de entrada com acesso separado para a empresa e para o SESI-RS e os estilos de cor e gráficos para o Power BI.
+
+| Visão geral | Informação |
+| --- | --- |
+| Cliente | Bruning Tecnometal, atendida pelo SESI-RS |
+| Escopo | Tela de entrada, três abas de dashboard, filtros e guia de cores e gráficos |
+| Dados nas imagens | Números alterados para valores fictícios |
+
+## Como o projeto começou
+
+As necessidades foram levantadas num PBB (Product Backlog Building). Dali saíram pontos que guiaram o design: acesso restrito com login, três perfis de usuário com visões diferentes, envio de dados por planilha padrão e a opção de gerar um PDF do painel.
+
+## O que eu fiz
+
+1. **Três abas por assunto:** separei os dados em Pessoal (idade, sexo, gênero), Profissional (anos de casa e satisfação com o trabalho) e Saúde (IMC, gestantes, peso, tabagismo e saúde bucal), para cada pessoa ir direto ao que precisa. 
+2. **Números grandes no topo:** os indicadores que respondem perguntas rápidas, como a média de idade ou o IMC médio, ficam em cards grandes. Os gráficos de distribuição ficam ao lado, para quem quer o detalhe. 
+3. **Filtros iguais em todas as abas:** métrica e período ficam sempre no mesmo lugar, então trocar de aba não muda a forma de filtrar. 
+4. **Entrada por perfil:** a tela inicial separa o acesso da empresa e do SESI-RS, porque cada um vê os dados com um objetivo diferente. 
+5. **Guia para o Power BI:** defini as cores e os modelos de gráfico para o painel ser montado no Power BI mantendo o layout.
+
+## Aprendizados
+
+Num dashboard, o mais difícil é escolher o que fica de fora. Organizar por pergunta, e não por planilha, deixou o painel mais curto e mais útil para quem decide.
+
+## Projeto: Liga Esportiva SESI
+
+URL: https://viniciusgirardi.com.br/liga-esportiva-sesi/
+
+Landing pages de inscrição de um projeto social de esporte em 5 cidades do RS.
+
+## Resumo
+
+**Problema:** a Liga Esportiva SESI abre turmas gratuitas de vôlei, basquete e futsal em 5 cidades, e cada cidade tem endereço, horários e vagas diferentes. Os pais precisavam achar a turma certa e se inscrever sem ligar para ninguém.
+
+**O que fiz:** desenhei e desenvolvi no RD Station as landing pages da Liga em três edições (2023, 2024 e 2025): uma página geral e uma página por cidade, com formulário de inscrição e lista de espera.
+
+**Resultado:** em 2025 o projeto teve mais de 1,4 mil matrículas, segundo o Relatório de Gestão do SESI-RS [[1]](https://www.sesirs.org.br/sites/default/reports/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202025.pdf). A página segue no ar e, na edição 2026, mostra as vagas como totalmente preenchidas [[2]](https://conteudos.sesirs.org.br/liga-esportiva-sesi).
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | 2023 a 2025 |
+| Minha função | Product Designer: design e desenvolvimento das landing pages no RD Station |
+| Público | Crianças e adolescentes de 7 a 17 anos e seus responsáveis |
+| Cidades | Canoas, Caxias do Sul, Santa Cruz do Sul, Santa Rosa e Panambi |
+| Escopo | Página geral, páginas por cidade, formulário de inscrição, lista de espera e dúvidas frequentes |
+| Status | No ar [[2]](https://conteudos.sesirs.org.br/liga-esportiva-sesi) |
+
+## O contexto
+
+A Liga Esportiva SESI é um projeto social do Sistema FIERGS, criado em 2021, voltado ao esporte de rendimento para crianças e adolescentes que estudam em escolas públicas ou privadas. Não tem custo para as famílias e o uniforme está incluso. Desde a criação, o projeto já atendeu mais de 4 mil jovens [[3]](https://difusora973fm.com.br/projeto-social-do-sesi-transforma-vidas-e-leva-jovens-as-selecoes-gaucha-e-brasileira/).
+
+Cada cidade tem modalidades, faixas etárias, endereço e horários próprios. A seleção é feita por ordem de inscrição, então a página precisava levar a família até a turma certa o mais rápido possível.
+
+## O que eu fiz
+
+1. **Estrutura por cidade:** organizei o site em uma página geral, que explica o projeto, e uma página para cada cidade, com as turmas por idade, os horários e o botão de inscrição de cada turma. 
+2. **Menu com as 5 cidades:** o RD Station aceita no máximo 4 itens no menu horizontal. Como eu venho do desenvolvimento, resolvi com código próprio dentro da página e coloquei a Liga e as 5 cidades no topo, sem esconder nenhuma. 
+3. **Formulário e lista de espera:** desenhei o formulário de inscrição e um caminho para quem não conseguiu vaga deixar o contato e ser avisado quando abrir uma nova turma. 
+4. **Dúvidas frequentes:** reuni as perguntas que mais chegavam (como funciona a seleção, como fazer a matrícula, se tem custo, quais os dias de treino) numa seção própria, para reduzir contatos repetidos. 
+5. **Nova identidade a cada edição:** atualizei as páginas com a identidade visual de cada ano, mantendo a mesma estrutura para quem já conhecia o site.
+
+## Resultados
+
+Os números abaixo são do projeto como um todo, publicados pelo SESI-RS e pela imprensa. A página é a porta de entrada das inscrições, mas não é a única responsável por eles.
+
+- **Mais de 1,4 mil matrículas em 2025**, nas 5 cidades [[1]](https://www.sesirs.org.br/sites/default/reports/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202025.pdf). 
+- **Mais de 7 mil participações em eventos esportivos e mais de 78 mil em treinos** no mesmo ano [[1]](https://www.sesirs.org.br/sites/default/reports/Relat%C3%B3rio%20de%20Gest%C3%A3o%20SESI%20RS%202025.pdf). 
+- **22 atletas convocados para seleções**, incluindo a seleção brasileira sub-17 de vôlei, segundo reportagem de 23/09/2025 [[3]](https://difusora973fm.com.br/projeto-social-do-sesi-transforma-vidas-e-leva-jovens-as-selecoes-gaucha-e-brasileira/). 
+- **Vagas de 2026 preenchidas:** a página da edição 2026 informa que as vagas estão totalmente preenchidas [[2]](https://conteudos.sesirs.org.br/liga-esportiva-sesi).
+
+## Aprendizados
+
+Trabalhar dentro de uma ferramenta limitada como o RD Station me ensinou a separar o que é limite real do que é só o padrão da ferramenta. Saber um pouco de código me deixou resolver o menu sem pedir exceção para ninguém e sem piorar a navegação para os pais.
+
+## Projeto: Selo SESI-RS + GPTW
+
+URL: https://viniciusgirardi.com.br/selo-sesi-gptw/
+
+Login, questionário e resultado da área das empresas no selo de boas práticas em saúde.
+
+## Resumo
+
+**Problema:** o SESI-RS e a Great Place to Work criaram um selo para reconhecer indústrias gaúchas que cuidam da saúde e do bem-estar dos trabalhadores. A página do selo e o wireframe já existiam, feitos por outro designer. Faltava a área onde a empresa entra, responde o questionário de boas práticas e vê o resultado.
+
+**O que fiz:** desenhei o login com as suas variantes, o questionário funcionando de ponta a ponta e a tela de resultado. Também passei a interface do azul para o verde, a cor do selo, e fiz ajustes no que já estava desenhado.
+
+**Resultado:** o selo virou um programa contínuo. O SESI-RS mantém a página do selo no ar, já com o ciclo 2025-2026 e um troféu para as empresas com as maiores notas [[1]](https://conteudos.sesirs.org.br/selo-sesi-rs).
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | Ciclo 2023 |
+| Minha função | Product Designer da área das empresas: login, questionário e resultado |
+| Parceria | SESI-RS e Great Place to Work (GPTW) |
+| O que já existia | Página do selo e wireframe, feitos por outro designer |
+| Status | O programa segue ativo; a página atual tem uma identidade visual nova [[1]](https://conteudos.sesirs.org.br/selo-sesi-rs) |
+
+## Como o selo funciona
+
+A indústria primeiro passa pela pesquisa de clima da GPTW. As empresas com nota 70 ou mais são convidadas para a segunda etapa: um questionário de boas práticas em saúde e bem-estar, aplicado pelo SESI-RS. Quem também tira 70 ou mais recebe o selo [[1]](https://conteudos.sesirs.org.br/selo-sesi-rs).
+
+## O que eu fiz
+
+1. **Login e primeiro acesso:** desenhei o login e as suas variantes, como usuário ou senha inválidos, criação de senha no primeiro acesso e confirmação. 
+2. **Introdução:** antes de começar, a empresa vê as regras do questionário e sabe que pode sair e voltar sem perder o que respondeu. 
+3. **Questionário:** são 50 perguntas em 4 dimensões, com escala de 0 a 4 e explicação em cada opção. A navegação lateral mostra em qual dimensão a empresa está, e os erros, como pergunta sem resposta, aparecem no lugar certo. 
+4. **Resultado:** ao terminar, a empresa vê a pontuação e, se passou de 70, baixa o kit do selo e o regulamento. 
+5. **Do azul para o verde:** a interface estava em azul. Passei tudo para o verde do selo, para a área das empresas conversar com a marca do reconhecimento.
+
+## Resultados
+
+O programa continua ativo depois do ciclo 2023. O ciclo 2025-2026 tem nota mínima de 70 pontos, quatro categorias por tamanho de empresa e um Troféu SESI-RS para as três melhores na classificação geral [[1]](https://conteudos.sesirs.org.br/selo-sesi-rs). O SESI-RS ainda não divulgou quantas empresas receberam o selo.
+
+## Aprendizados
+
+Entrar num projeto que já tinha página e wireframe me ensinou a continuar o trabalho de outra pessoa sem recomeçar do zero. Mantive o que funcionava e concentrei o esforço onde a empresa passa mais tempo: responder o questionário.
+
+## Projeto: Habilidades do Futuro
+
+URL: https://viniciusgirardi.com.br/habilidades-do-futuro/
+
+Landing page de uma série de cursos e de um e-book, desenhada e desenvolvida no RD Station.
+
+## Resumo
+
+**Problema:** o SESI-RS tinha cursos EAD ligados às habilidades que o Fórum Econômico Mundial aponta como as mais importantes até 2030, mas eles estavam espalhados. A página precisava apresentar a série e captar contatos com um e-book.
+
+**O que fiz:** desenhei e desenvolvi a landing page no RD Station, com as 10 habilidades, os cursos de cada uma e o formulário do e-book.
+
+**Status:** a página segue no ar [[1]](https://conteudos.sesirs.org.br/habilidades-do-futuro).
+
+| Visão geral | Informação |
+| --- | --- |
+| Período | 2025 |
+| Minha função | Product Designer: design e desenvolvimento da página no RD Station |
+| Escopo | Estrutura da página, cards de cursos por habilidade, formulário do e-book e versão para celular |
+| Status | No ar [[1]](https://conteudos.sesirs.org.br/habilidades-do-futuro) |
+
+## O que eu fiz
+
+1. **Uma habilidade por bloco:** organizei a página nas 10 habilidades do relatório Future of Jobs 2025, do Fórum Econômico Mundial, como Inteligência Artificial e Big Data, Criatividade e Pensamento Analítico. Cada bloco mostra os cursos EAD do SESI-RS ligados àquela habilidade. 
+2. **Cards de curso iguais em toda a página:** o mesmo card se repete em todos os blocos, para que a pessoa compare os cursos sem reaprender a leitura a cada seção. 
+3. **E-book no fim da página:** o formulário pede só e-mail, nome e, de forma opcional, a profissão, para não afastar quem só quer o material. 
+4. **Desenvolvimento no RD Station:** montei a página na ferramenta, com ajustes em código onde o editor padrão não chegava, e cuidei da versão para celular.
+
+## Aprendizados
+
+Uma página com muitos cursos corre o risco de virar um catálogo cansativo. Agrupar por habilidade deu um motivo para a pessoa continuar rolando: ela procura a habilidade que quer desenvolver e encontra os cursos ali.
+
+## Projeto: E-mail Marketing SESI
+
+URL: https://viniciusgirardi.com.br/e-mail-marketing/
+
+E-mails e landing pages de campanhas, desenhados e montados no RD Station.
+
+## Resumo
+
+**Problema:** o SESI-RS tinha uma base grande de contatos que tinham parado de abrir os e-mails, e campanhas de cursos e eventos que precisavam de cliques, não só de aberturas.
+
+**O que fiz:** desenhei e montei no RD Station os e-mails e as landing pages das campanhas, desde a recuperação de contatos inativos até as campanhas de datas e de cursos.
+
+**Resultado:** a campanha de recuperação foi enviada para mais de 47 mil contatos inativos e teve 8,43% de abertura, segundo o relatório do RD Station da época.
+
+| Visão geral | Informação |
+| --- | --- |
+| Minha função | Design e montagem dos e-mails e das landing pages no RD Station |
+| Escopo | E-mails de recuperação, e-mails promocionais, e-mails de datas e landing pages com cupom |
+
+## Recuperação de contatos inativos
+
+A campanha Vem Comigo foi pensada para quem tinha parado de abrir os e-mails do SESI. Usei fotos de gatos com expressões exageradas, que chamam atenção na caixa de entrada, e um texto curto que leva direto para um cupom de 100% de desconto em cursos.
+
+O e-mail leva a uma landing page simples, com o cupom em destaque e um botão para os cursos, sem nenhum formulário no caminho.
+
+## Campanhas de datas e de cursos
+
+Para as campanhas de cursos e de datas, como o aniversário de 76 anos do SESI, montei e-mails longos em blocos: uma chamada principal, um bloco por curso ou benefício e um botão claro em cada bloco. Usei GIFs em alguns e-mails para chamar atenção para a chamada principal.
+
+## Resultados
+
+- **Recuperação:** mais de 47 mil e-mails enviados para contatos inativos, com 8,43% de abertura e 1,93% de cliques únicos. 
+- **Aniversário de 76 anos:** mais de 32 mil e-mails enviados, com 20,48% de abertura. 
+- **Cursos pagos:** mais de 34 mil e-mails enviados, com 19,65% de abertura.
+
+Números do relatório do RD Station de cada campanha. As de aniversário e de cursos pagos foram enviadas em julho de 2022.
+
+## Aprendizados
+
+Num e-mail para quem parou de abrir, o primeiro segundo decide tudo. Uma imagem que surpreende e uma oferta clara funcionaram melhor do que explicar muito.
+
+## Projeto: Rede Alerta
+
+URL: https://viniciusgirardi.com.br/rede-alerta/
+
+Design Sprint de um app para reportar ocorrências em emergências climáticas.
+
+## Resumo
+
+**Problema:** a diretoria do SESI-RS pediu um aplicativo para que cidadãos e governo reportassem ocorrências em tempo real, como queda de árvore e alagamento, algo como um Waze de emergências. A ideia inicial era apresentar o app na COP30.
+
+**O que fiz:** participei do Design Sprint que definiu o app, propus a função de última localização salva, que entrou no produto, e desenhei e ajustei algumas telas.
+
+**Status:** no protótipo, o app ganhou o nome CUIDA RS (Comunidade Unida em Informação, Defesa e Apoio). Ele não foi para a COP30. O time tentou levar a solução para a Defesa Civil, e não encontrei registro público de que ele tenha sido lançado, nem como Rede Alerta nem como CUIDA RS.
+
+| Visão geral | Informação |
+| --- | --- |
+| Minha função | Participante do Design Sprint e apoio no design de telas |
+| O app previa | Alertas por SMS e WhatsApp, mapa com pontos de apoio e doações, trajetos seguros, botão SOS, reporte de ocorrências e notícias |
+| Minha principal contribuição | A função de última localização salva |
+| Status | Não lançado publicamente, até onde consegui verificar |
+
+## A ideia que eu propus
+
+Na enchente de 2024 no Rio Grande do Sul, muita gente ficou sem internet. Quem estava ilhado não conseguia avisar onde estava, e as famílias não sabiam se a pessoa tinha saído de casa.
+
+Propus que o app guardasse as últimas localizações da pessoa e as compartilhasse com quem ela escolhesse e com as equipes de resgate. Se a internet cair, a última localização fica lá: o resgate sabe onde procurar, e a família sabe, por exemplo, que a pessoa saiu de Canoas e foi para Novo Hamburgo.
+
+## O processo
+
+O app foi definido num Design Sprint, com pesquisa de soluções parecidas, inspirações, wireframes e um primeiro protótipo. Nesse protótipo, visitantes sem login veem alertas, mapa e informações; quem faz login personaliza o perfil, reporta ocorrências e acompanha o que reportou; e operadores do governo têm um painel para gerenciar os alertas.
+
+As animações do app foram feitas por uma designer de jogos que o time convidou. Eu desenhei algumas telas e ajustei outras. As telas desta página são do protótipo do time.
+
+## Aprendizados
+
+Nem todo projeto chega às pessoas. Mesmo assim, este me ensinou a partir de um problema real que eu conhecia de perto e a defender uma ideia simples que resolve uma dor concreta numa emergência.
+
 ## Projeto: Ortiz
 
 URL: https://viniciusgirardi.com.br/ortiz/
