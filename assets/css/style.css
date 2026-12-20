@@ -104,8 +104,8 @@ main{min-height:100vh;padding-bottom:180px}
 .hero .role{animation-delay:.12s}
 @media (prefers-reduced-motion:reduce){.hero h1,.hero .role{animation:none}}
 .hero .doodle{position:absolute;left:-121px;top:-125px;width:204px;height:242px;pointer-events:none}
-.hero .st1{width:130px;height:130px;background:var(--green);left:357px;top:152px;--r:16deg}
-.hero .st2{width:130px;height:130px;background:var(--yellow);left:462px;top:57px;--r:-6deg;font:700 52px/1.2 Poppins,sans-serif}
+.hero .st1{width:130px;height:130px;background:var(--green);left:auto;right:-28px;top:152px;--r:16deg}
+.hero .st2{width:130px;height:130px;background:var(--yellow);left:auto;right:-133px;top:57px;--r:-6deg;font:700 52px/1.2 Poppins,sans-serif}
 .home-sec{padding-top:200px}
 #projetos{padding-top:176px}
 #projetos .pcards{margin-top:108px}
@@ -332,8 +332,8 @@ main{min-height:100vh;padding-bottom:180px}
   .hero h1{font-size:32px}
   .hero .doodle{left:calc(50% - 207px);top:-92px;width:112px;height:133px}
   .hero .sts{position:relative;height:240px;width:100%;margin-top:40px}
-  .hero .st1{left:calc(50% - 106px);top:100px}
-  .hero .st2{left:calc(50% - 1px);top:20px}
+  .hero .st1{left:calc(50% - 106px);right:auto;top:100px}
+  .hero .st2{left:calc(50% - 1px);right:auto;top:20px}
   .home-sec{padding-top:120px}
   #projetos{padding-top:186px}
   #projetos .pcards{margin-top:110px}

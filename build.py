@@ -452,7 +452,7 @@ def contact_form():
 # ------------------------------------------------------------------ páginas
 def build_home():
     feat = [p for p in projetos if yes(p.get("destaque"))][:4]
-    st = [("8 mi de visitantes em 5 meses", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
+    st = [("Mais de 1,5 mi de visitantes por mês", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
           ("R$ 1M em edital", "orange", 24, 446, -7, 468), (PIN + "Brasil, RS Remoto", "blue", 138, 504, 115, 528),
           ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778),
           ("2,5 mi de trabalha&shy;dores no SESI Viva+", "yellow", 30, 820, 10, 870)]
@@ -462,7 +462,7 @@ def build_home():
   <div class="hero-in">
     {lottie("hero", "doodle", "data-play=load")}
     <h1>Olá, sou o Vinícius</h1>
-    <p class="role">Product Designer (UX/UI) Pleno na Uhuu.com<br>Redesign do uhuu.com: 8 mi de visitantes em 5 meses</p>
+    <p class="role">Product Designer (UX/UI) na Uhuu<br>Redesign da Uhuu: mais de 1,5 mi de visitantes por mês</p>
     <div class="sts">
       <div class="sticky st2 rv" data-now data-r="-6" data-enter="70,70,-34,0" data-d="1.4">👋</div>
       <div class="sticky st1 rv" data-now data-r="16" data-enter="-70,70,50,0" data-d="1.4">Disponível para contratação</div>
@@ -484,7 +484,7 @@ def build_home():
       <div class="blk"><h3 class="rv">Links</h3>{socials(["LinkedIn", "Figma", "Currículo em PDF"])}</div>
       <div class="blk"><h3 class="rv">Habilidades</h3><div class="chips">{chips(["Discovery","UX Research","Product Strategy","Usabilidade","Design Systems","Acessibilidade","Métricas de produto"], HOME_CHIP_D)}</div></div>
       <div class="blk"><h3 class="rv">Experiência</h3>
-        <div class="job rv"><h4>Uhuu.com</h4><p class="meta"><b>Product Designer</b><span>2026 - Atualmente</span></p><p>Único Product Designer do e-commerce de ingressos: Nova Experiência, autenticação e Design System criado do zero.</p></div>
+        <div class="job rv"><h4>Uhuu</h4><p class="meta"><b>Product Designer</b><span>2026 - Atualmente</span></p><p>Único Product Designer do e-commerce de ingressos: Nova Experiência, autenticação e Design System criado do zero.</p></div>
         <div class="job rv"><h4>SESI-RS</h4><p class="meta"><b>Product Designer (UX/UI)</b><span>2023 - 2026</span></p><p>Liderei o UX do Mentis360 (edital de R$ 1 mi, entregue ao SESI Nacional), app Meu SESI RS e 4 design systems, com pesquisa em campo.</p></div>
         <div class="cv rv">{txt_link("Baixar Currículo", CFG["curriculo"], True)}</div>
       </div>
