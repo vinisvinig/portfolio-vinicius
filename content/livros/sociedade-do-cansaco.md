@@ -4,7 +4,7 @@ autor: Byung-Chul Han
 categorias: Reflexão e vida
 ordem: 15
 capa: Owh5Idi6OSpxZwfpcqXDJfv0JA.jpg
-link_amazon: https://link.amazon/B0iIGXFYS
+link_amazon: https://www.amazon.com.br/dp/8532649963
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534463811647627264/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7534463811647627264
 sobre_o_autor: Filósofo nascido na Coreia do Sul que vive e ensina na Alemanha. Escreve livros curtos sobre cansaço, tecnologia e a sociedade de hoje.

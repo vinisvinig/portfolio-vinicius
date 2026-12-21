@@ -4,7 +4,7 @@ autor: Rob Fitzpatrick
 categorias: UX e UI, Negócios e estratégia
 ordem: 6
 capa: capa-br-o-teste-da-mae.jpg
-link_amazon: https://link.amazon/B0hg57EBP
+link_amazon: https://www.amazon.com.br/dp/B07QM7ZS7Q
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7520922432447074304/
 video_embed: https://www.linkedin.com/embed/feed/update/urn:li:activity:7520922432447074304
 sobre_o_autor: Empreendedor britânico que fundou startups e escreveu o livro a partir dos próprios erros ao conversar com clientes.

@@ -4,7 +4,7 @@ autor: Robin Williams
 categorias: UX e UI
 ordem: 11
 capa: capa-br-design-para-quem-nao-e-designer.jpg
-link_amazon: https://link.amazon/B03jSly5P
+link_amazon: https://www.amazon.com.br/dp/857416836X
 sobre_o_autor: Autora e professora americana de design e tipografia (não é o ator). Escreveu vários livros que ensinam design para iniciantes.
 ---
 

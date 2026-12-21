@@ -4,7 +4,7 @@ autor: Austin Kleon
 categorias: Criatividade e carreira
 ordem: 18
 capa: capa-br-mostre-seu-trabalho.jpg
-link_amazon: https://link.amazon/B06jVvEcu
+link_amazon: https://www.amazon.com.br/dp/8532530907
 sobre_o_autor: Escritor e artista americano. É o segundo livro da trilogia sobre criatividade que começa com "Roube como um artista".
 ---
 
