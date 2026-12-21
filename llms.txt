@@ -66,7 +66,7 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Arquivos Figma (gratuitos)
 
-- [Landing Page Limpeza](https://www.figma.com/community/file/1716632122704771620/landing-page-limpeza): Landing page de uma empresa de limpeza fictícia, com serviços, agendamento, avaliações e produtos. É a primeira de uma série de landing pages de serviços no mesmo layout.
+- [Service Landing Kit](https://www.figma.com/community/file/1716632122704771620/service-landing-kit): Kit com 10 landing pages de serviços no mesmo layout: limpeza, dedetização, jardinagem, pet shop, lavanderia, ar-condicionado, encanador, eletricista, estética automotiva e piscinas. Cada uma com…
 - [Figma Logo Motion](https://www.figma.com/community/file/1651822035818204711/figma-logo-motion): Animação do logo do Figma feita inteira no próprio Figma, com o recurso nativo de motion. Pode duplicar e usar de referência nos seus projetos de animação.
 - [Fontes para Jogos](https://www.figma.com/community/file/1423723543092166668/fontes-para-jogos): Sugestões de fontes originais e criativas para jogos.
 - [Fontes para Sites](https://www.figma.com/community/file/1423720850726741002/fontes-para-sites): Fontes pensadas para leitura em tela, com foco em legibilidade digital. Boas opções para sites.
