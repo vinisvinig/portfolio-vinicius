@@ -19,6 +19,7 @@ conteudos/funil-de-conversao/index.html
 conteudos/heuristicas-de-nielsen/index.html
 conteudos/hooked/index.html
 conteudos/index.html
+conteudos/landing-page-limpeza/index.html
 conteudos/leis-da-psicologia-aplicadas-a-ux/index.html
 conteudos/libraslingo/index.html
 conteudos/livros/index.html
