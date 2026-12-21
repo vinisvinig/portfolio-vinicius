@@ -30,6 +30,7 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Artigos
 
+- [Antes de desenhar, ouça quem atende o cliente](https://viniciusgirardi.com.br/conteudos/ouvir-o-atendimento/): Uma tarde com Operação e outra com Relacionamento mudaram o desenho do seguro, das informações do evento e do mapa de assentos na Uhuu.
 - [Mapa de calor não decide sozinho: como li os cliques da home](https://viniciusgirardi.com.br/conteudos/mapa-de-calor-na-home/): 17 botões de locais na área mais nobre da home da Uhuu somavam 983 de 34.698 cliques. O que fiz com isso e o que o dado não provava.
 - [Login sem senha: quando o Magic Link faz sentido](https://viniciusgirardi.com.br/conteudos/login-sem-senha/): 92,3% dos cadastros de 2026 na Uhuu compraram no máximo uma vez. Por isso o acesso principal virou um código, sem senha.
 - [Funil de conversão: onde as pessoas desistem antes do carrinho](https://viniciusgirardi.com.br/conteudos/funil-de-conversao/): Na Uhuu, a maior perda do funil acontecia antes do carrinho. Como li os números e o que eles mudaram no desenho.

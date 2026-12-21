@@ -33,6 +33,7 @@ conteudos/o-design-do-dia-a-dia/index.html
 conteudos/o-homem-mais-rico-da-babilonia/index.html
 conteudos/o-que-e-usabilidade/index.html
 conteudos/o-teste-da-mae/index.html
+conteudos/ouvir-o-atendimento/index.html
 conteudos/patinhas-de-amor/index.html
 conteudos/pense-de-novo/index.html
 conteudos/prototipo-com-design-system/index.html
