@@ -456,7 +456,7 @@ def build_home():
     st = [("Mais de 1,5 mi de visitantes por mês", "green", 45, 286, 4, 298), ("500+ downloads no lançamento", "pink", 182, 323, 152, 315),
           ("R$ 1M em edital", "orange", 24, 446, -7, 468), (PIN + "Brasil, RS Remoto", "blue", 138, 504, 115, 528),
           ("+5 anos", "purple", 89, 651, 61, 682), ("300+ pessoas em pesquisa de campo", "lemon", 177, 750, 155, 778),
-          ("2,5 mi de trabalha&shy;dores no SESI Viva+", "yellow", 30, 820, 10, 870)]
+          ("2,5 mi de trabalha&shy;dores no SESI Viva+", "yellow", 30, 820, 10, 840)]
     stickies = "".join(f'<div class="sticky rv" data-enter="-70,70,34,1" style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;background:var(--{c})">{t}</div>' for t, c, x, y, mx, my in st)
     body = f"""
 <section class="hero">
