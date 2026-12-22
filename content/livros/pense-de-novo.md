@@ -4,7 +4,7 @@ autor: Adam Grant
 categorias: Comportamento e comunicação, Reflexão e vida
 ordem: 1
 capa: capa-br-pense-de-novo.jpg
-link_amazon: https://www.amazon.com.br/dp/655564186X
+link_amazon: https://link.amazon/B028HHru2
 sobre_o_autor: Psicólogo organizacional e professor da Wharton School, na Universidade da Pensilvânia. Também escreveu "Originais" e "Dar e receber".
 ---
 
