@@ -9,6 +9,7 @@ conteudos/arquivos-figma/index.html
 conteudos/artigos/index.html
 conteudos/como-fazer-amigos-e-influenciar-pessoas/index.html
 conteudos/design-para-quem-nao-e-designer/index.html
+conteudos/design-sprint-na-pratica/index.html
 conteudos/design-system/index.html
 conteudos/enviesados/index.html
 conteudos/figma-logo-motion/index.html

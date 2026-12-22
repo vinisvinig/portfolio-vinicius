@@ -30,6 +30,7 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Artigos
 
+- [Design Sprint na prática: um app testado em campo com mais de 300 alunos](https://viniciusgirardi.com.br/conteudos/design-sprint-na-pratica/): Como o Meu SESI RS saiu de uma Design Sprint, foi testado com mais de 300 alunos da EJA e passou de 500 downloads no primeiro dia.
 - [Antes de desenhar, ouça quem atende o cliente](https://viniciusgirardi.com.br/conteudos/ouvir-o-atendimento/): Uma tarde com Operação e outra com Relacionamento mudaram o desenho do seguro, das informações do evento e do mapa de assentos na Uhuu.
 - [Mapa de calor não decide sozinho: como li os cliques da home](https://viniciusgirardi.com.br/conteudos/mapa-de-calor-na-home/): 17 botões de locais na área mais nobre da home da Uhuu somavam 983 de 34.698 cliques. O que fiz com isso e o que o dado não provava.
 - [Login sem senha: quando o Magic Link faz sentido](https://viniciusgirardi.com.br/conteudos/login-sem-senha/): 92,3% dos cadastros de 2026 na Uhuu compraram no máximo uma vez. Por isso o acesso principal virou um código, sem senha.
@@ -67,7 +68,7 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Arquivos Figma (gratuitos)
 
-- [Service Landing Kit](https://www.figma.com/community/file/1716632122704771620/service-landing-kit): Kit com 10 landing pages de serviços no mesmo layout: limpeza, dedetização, jardinagem, pet shop, lavanderia, ar-condicionado, encanador, eletricista, estética automotiva e piscinas. Cada uma com…
+- [Service Landing Kit](https://www.figma.com/community/file/1716632122704771620/service-landing-kit): Kit com 50 estruturas de landing page, cada uma em 10 cores: 500 páginas prontas pra editar. Nichos como limpeza, tecnologia, e-commerce, imobiliária, resort, restaurante, academia, advocacia e…
 - [Figma Logo Motion](https://www.figma.com/community/file/1651822035818204711/figma-logo-motion): Animação do logo do Figma feita inteira no próprio Figma, com o recurso nativo de motion. Pode duplicar e usar de referência nos seus projetos de animação.
 - [Fontes para Jogos](https://www.figma.com/community/file/1423723543092166668/fontes-para-jogos): Sugestões de fontes originais e criativas para jogos.
 - [Fontes para Sites](https://www.figma.com/community/file/1423720850726741002/fontes-para-sites): Fontes pensadas para leitura em tela, com foco em legibilidade digital. Boas opções para sites.
