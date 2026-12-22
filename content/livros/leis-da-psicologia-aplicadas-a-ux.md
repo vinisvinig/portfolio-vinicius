@@ -4,7 +4,7 @@ autor: Jon Yablonski
 categorias: UX e UI, Comportamento e comunicação
 ordem: 8
 capa: capa-br-leis-da-psicologia-aplicadas-a-ux.jpg
-link_amazon: https://www.amazon.com.br/dp/857522915X
+link_amazon: https://link.amazon/B03OxUIPT
 sobre_o_autor: Designer de produto americano, criador do site Laws of UX, que reúne princípios de psicologia para design e deu origem ao livro.
 ---
 

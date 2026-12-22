@@ -63,7 +63,7 @@ autor: Nome do autor
 categorias: UX e Design, Negócios e estratégia
 ordem: 20
 capa: capa-do-livro.jpg
-link_amazon: https://www.amazon.com.br/s?k=Nome+do+livro&i=stripbooks&tag=vinisvinig-20
+link_amazon: https://link.amazon/XXXXXXX   (link curto de associado que o Vinícius copia na SiteStripe da Amazon; não usar link com tag no fim)
 video_linkedin: (opcional) link do post no LinkedIn
 video_embed: (opcional) https://www.linkedin.com/embed/feed/update/urn:li:activity:ID
 sobre_o_autor: Um parágrafo sobre quem escreveu.
