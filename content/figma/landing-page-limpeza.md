@@ -6,4 +6,4 @@ capa: service-landing-kit.jpg
 link_figma: https://www.figma.com/community/file/1716632122704771620/service-landing-kit
 ---
 
-Kit com 10 landing pages de serviços no mesmo layout: limpeza, dedetização, jardinagem, pet shop, lavanderia, ar-condicionado, encanador, eletricista, estética automotiva e piscinas. Cada uma com cores, textos e fotos próprias, pronta pra editar.
+Kit com 50 estruturas de landing page, cada uma em 10 cores: 500 páginas prontas pra editar. Nichos como limpeza, tecnologia, e-commerce, imobiliária, resort, restaurante, academia, advocacia e fintech, cada um com layout próprio, pronto pra trocar cores, textos e fotos.
