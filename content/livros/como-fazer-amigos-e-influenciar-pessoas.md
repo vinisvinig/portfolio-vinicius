@@ -2,7 +2,7 @@
 titulo: Como fazer amigos e influenciar pessoas
 autor: Dale Carnegie
 categorias: Comportamento e comunicação
-ordem: 16
+ordem: 34
 capa: rtS3zL7WlARWd6S2fDrOHcXego.jpg
 link_amazon: https://link.amazon/B02rVNmqt
 sobre_o_autor: Escritor e professor americano (1888-1955) que criou cursos de oratória e relações humanas. O livro é de 1936 e continua entre os mais vendidos do mundo.

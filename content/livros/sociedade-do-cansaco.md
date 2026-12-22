@@ -2,7 +2,7 @@
 titulo: Sociedade do cansaço
 autor: Byung-Chul Han
 categorias: Reflexão e vida
-ordem: 18
+ordem: 36
 capa: Owh5Idi6OSpxZwfpcqXDJfv0JA.jpg
 link_amazon: https://link.amazon/B0iIGXFYS
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534463811647627264/

@@ -2,7 +2,7 @@
 titulo: Mostre seu trabalho!
 autor: Austin Kleon
 categorias: Criatividade e carreira
-ordem: 12
+ordem: 22
 capa: capa-br-mostre-seu-trabalho.jpg
 link_amazon: https://link.amazon/B06jVvEcu
 sobre_o_autor: Escritor e artista americano. É o segundo livro da trilogia sobre criatividade que começa com "Roube como um artista".

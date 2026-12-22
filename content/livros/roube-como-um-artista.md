@@ -2,7 +2,7 @@
 titulo: Roube como um artista
 autor: Austin Kleon
 categorias: Criatividade e carreira
-ordem: 11
+ordem: 21
 capa: yZKSEn2xkZrz82OFNgA6EQMKxE.jpg
 link_amazon: https://link.amazon/B05PMwrb2
 video_linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7519168711551963136/

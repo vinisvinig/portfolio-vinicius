@@ -2,7 +2,7 @@
 titulo: A arte da guerra
 autor: Sun Tzu
 categorias: Negócios e estratégia
-ordem: 15
+ordem: 33
 capa: capa-br-a-arte-da-guerra.jpg
 link_amazon: https://link.amazon/B0dTlQ9LD
 sobre_o_autor: General e estrategista da China antiga, a quem o livro é atribuído. Foi escrito há cerca de 2.500 anos e pouco se sabe com certeza sobre a vida dele.
