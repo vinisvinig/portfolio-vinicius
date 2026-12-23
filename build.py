@@ -296,7 +296,7 @@ def page(path, title, body, desc=None, current=None, image=None, og_type="websit
 <link rel="preload" href="/assets/fonts/solway-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
 <meta name="color-scheme" content="light dark">
-<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t?t==="escuro":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}})();</script>
+<script>document.documentElement.classList.remove("no-js");window.SITE_BASE="";(function(){{var t;try{{localStorage.removeItem("tema");t=sessionStorage.getItem("tema")}}catch(e){{}}if(t?t==="escuro":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}})();</script>
 {ga_tag}
 </head>
 <body>

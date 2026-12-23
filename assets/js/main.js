@@ -382,17 +382,17 @@
   });
 })();
 
-/* ---------- Modo escuro: segue o sistema, botão troca e lembra ---------- */
+/* ---------- Modo escuro: ao abrir segue o sistema; o botão vale só pra esta aba ---------- */
 (function () {
   var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
-  function saved() { try { return localStorage.getItem("tema"); } catch (e) { return null; } }
+  function saved() { try { return sessionStorage.getItem("tema"); } catch (e) { return null; } }
   function apply(dark) { root.classList.toggle("dark", dark); }
   document.querySelectorAll(".js-theme").forEach(function (b) {
     b.addEventListener("click", function (e) {
       e.preventDefault();
       var dark = !root.classList.contains("dark");
       apply(dark);
-      try { localStorage.setItem("tema", dark ? "escuro" : "claro"); } catch (err) {}
+      try { sessionStorage.setItem("tema", dark ? "escuro" : "claro"); } catch (err) {}
     });
   });
   var onSys = function (e) { if (!saved()) apply(e.matches); };
