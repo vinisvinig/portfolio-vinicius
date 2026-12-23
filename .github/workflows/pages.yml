@@ -7,8 +7,14 @@ on:
     branches: [main]
     paths: ["content/**", "assets/**", "build.py", "site.json"]
   schedule:
-    # todo dia às 9h (horário de Brasília) para publicar posts agendados
-    - cron: "0 12 * * *"
+    # Publica os posts agendados por volta das 9h (Brasília). O GitHub atrasa
+    # as rodadas agendadas, às vezes por horas, principalmente em hora cheia.
+    # Por isso há várias rodadas em minutos quebrados: 8h47, 9h17, 10h17 e
+    # 12h17 de Brasília. Rodada sem nada novo não faz commit.
+    - cron: "47 11 * * *"
+    - cron: "17 12 * * *"
+    - cron: "17 13 * * *"
+    - cron: "17 15 * * *"
   workflow_dispatch:
 
 permissions:
