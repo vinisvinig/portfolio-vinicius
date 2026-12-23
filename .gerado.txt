@@ -18,6 +18,7 @@ conteudos/blitzscaling/index.html
 conteudos/como-falar-em-publico-e-encantar-as-pessoas/index.html
 conteudos/como-fazer-amigos-e-influenciar-pessoas/index.html
 conteudos/confianca-criativa/index.html
+conteudos/conflito-entre-areas/index.html
 conteudos/design-para-quem-nao-e-designer/index.html
 conteudos/design-para-um-mundo-melhor/index.html
 conteudos/design-sprint-na-pratica/index.html
