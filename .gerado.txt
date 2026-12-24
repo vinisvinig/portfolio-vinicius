@@ -39,6 +39,7 @@ conteudos/libraslingo/index.html
 conteudos/livros/index.html
 conteudos/login-sem-senha/index.html
 conteudos/manual-do-desachismo/index.html
+conteudos/mapa-de-assentos/index.html
 conteudos/mapa-de-calor-na-home/index.html
 conteudos/matriz-csd/index.html
 conteudos/mestres-da-escala/index.html

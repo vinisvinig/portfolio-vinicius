@@ -30,6 +30,7 @@ Site pessoal em português (pt-BR). Brasil, RS, trabalho remoto. Contato pelo fo
 
 ## Artigos
 
+- [Regra de negócio também é design: o mapa de assentos que custava dinheiro](https://viniciusgirardi.com.br/conteudos/mapa-de-assentos/): Na Uhuu, o mapa interativo cobrava por assento até em área de pista. A saída foi um modelo híbrido, que já está no site atual.
 - [Quando o Risco diz não e o Jurídico diz sim](https://viniciusgirardi.com.br/conteudos/conflito-entre-areas/): No redesign das contas da Uhuu, duas áreas discordavam sobre o usuário editar o próprio nome. Um benchmark resolveu.
 - [Design Sprint na prática: um app testado em campo com mais de 300 alunos](https://viniciusgirardi.com.br/conteudos/design-sprint-na-pratica/): Como o Meu SESI RS saiu de uma Design Sprint, foi testado com mais de 300 alunos da EJA e passou de 500 downloads no primeiro dia.
 - [Antes de desenhar, ouça quem atende o cliente](https://viniciusgirardi.com.br/conteudos/ouvir-o-atendimento/): Uma tarde com Operação e outra com Relacionamento mudaram o desenho do seguro, das informações do evento e do mapa de assentos na Uhuu.
